@@ -9,7 +9,7 @@ export default {
         display: ["Cormorant Garamond", "Georgia", "serif"],
         body: ["Plus Jakarta Sans", "Outfit", "system-ui", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
-        tibetan: ["Noto Serif Tibetan", "serif"],
+        tibetan: ["Monlam Bodyig", "Noto Serif Tibetan", "serif"],
         "tibetan-scholarly": ["Jomolhari", "Noto Serif Tibetan", "serif"],
         "tibetan-display": ["Monlam Uni Ouchan3", "Noto Serif Tibetan", "serif"],
         headerLinks: ["Plus Jakarta Sans", "sans-serif"],

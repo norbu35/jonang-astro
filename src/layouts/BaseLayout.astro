@@ -12,7 +12,7 @@ import {
   type BreadcrumbItem,
 } from "../utils/seo";
 import cormorantFont from "../assets/fonts/CormorantGaramond-Medium.woff2";
-import notoSerifTibetanFont from "../assets/fonts/NotoSerifTibetan-Regular.woff2";
+import monlamBodyigFont from "../assets/fonts/MonlamBodyig-Regular.woff2";
 import "../../base.css";
 
 interface Props {
@@ -86,7 +86,7 @@ const jsonLdGraph = {
 
     <!-- Critical Canonical Font Preloads (Eliminates FOUT on first paint) -->
     <link rel="preload" href={cormorantFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={notoSerifTibetanFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monlamBodyigFont} as="font" type="font/woff2" crossorigin />
 
     <!-- Favicons & App Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

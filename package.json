@@ -20,28 +20,29 @@
     "dev:functions": "npx netlify-cli functions:serve"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6",
-    "@astrojs/preact": "^4.1.3",
-    "@playwright/test": "^1.62.1",
-    "astro": "^5.16.6",
-    "preact": "^10.28.1",
-    "serve": "^14.2.6",
-    "sharp": "^0.35.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/preact": "^6.1.6",
+    "@playwright/test": "^1.65.1",
+    "astro": "^7.4.13",
+    "preact": "^10.29.8",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.5",
     "typescript": "^5.9.3",
     "web-vitals": "^6.2.3"
   },
   "devDependencies": {
-    "@netlify/functions": "^6.0.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "eslint": "^10.10.0",
-    "eslint-plugin-astro": "^3.1.0",
-    "playwright": "^1.62.1",
-    "prettier": "^3.7.4",
+    "@netlify/functions": "^6.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.15.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwind": "^2.2.12",
-    "tailwindcss": "^4.1.18",
-    "tsx": "^4.23.13",
-    "typescript-eslint": "^8.70.0"
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.74.0"
   },
   "engines": {
     "node": ">=22.0.0"

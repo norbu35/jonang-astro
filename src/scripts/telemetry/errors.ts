@@ -142,7 +142,7 @@ export class ErrorTracker {
         [...document.fonts].some(
           (face) => face.family.replace(/["']/g, "") === family && face.status === "loaded"
         );
-      const families = ["Noto Serif Tibetan", "Jomolhari", "Monlam Uni Ouchan3"];
+      const families = ["Noto Serif Tibetan", "Jomolhari", "Monlam Uni Ouchan3", "Monlam Bodyig"];
       const required = [...document.querySelectorAll('[lang="bo"]')]
         .map((el) => getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/["']/g, ""))
         .filter((family) => families.includes(family));

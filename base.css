@@ -863,7 +863,7 @@
 
   /* Canonical Multi-Tier Tibetan Typography */
   .font-tibetan {
-    font-family: "Noto Serif Tibetan", serif;
+    font-family: "Monlam Bodyig", "Noto Serif Tibetan", serif;
     line-height: 1.6;
     letter-spacing: 0.01em;
   }

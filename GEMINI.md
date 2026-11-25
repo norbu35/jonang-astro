@@ -21,7 +21,7 @@ The project strictly decouples Latin typography from multi-tier Tibetan typograp
 | `font-display` / `font-serif` | `Cormorant Garamond`, `Georgia`, `serif`    | English section titles, chapter headings, and quotes.                                                                 |
 | `font-sans` / `font-body`     | `Plus Jakarta Sans`, `Outfit`, `sans-serif` | English UI labels, button text, and body copy.                                                                        |
 | `font-mono`                   | `JetBrains Mono`, `monospace`               | Kicker tags, chapter numbers, timestamps, dates.                                                                      |
-| `font-tibetan`                | `Noto Serif Tibetan`, `serif`               | **Default Tibetan:** UI labels, cards, master names, navigation, and bilingual subtitles (`line-height: 1.6`).        |
+| `font-tibetan`                | `Monlam Bodyig`, `Noto Serif Tibetan`, `serif` | **Default Tibetan:** UI labels, cards, master names, navigation, and bilingual subtitles (`line-height: 1.6`).        |
 | `font-tibetan-scholarly`      | `Jomolhari`, `Noto Serif Tibetan`, `serif`  | **Classical Scripture:** Root verses (_rtsa ba_), philosophical treatises, and pecha citations (`line-height: 1.85`). |
 | `font-tibetan-display`        | `Monlam Uni Ouchan3`, `serif`               | **Display Titles:** Hero banners and ornamental headline calligraphy (`line-height: 1.5`).                            |
 
