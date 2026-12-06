@@ -25,6 +25,7 @@ export interface FontHealthStatus {
   notoSerifTibetanLoaded: boolean;
   jomolhariLoaded: boolean;
   monlamUniLoaded: boolean;
+  monlamBodyigLoaded: boolean;
   status: "ok" | "degraded";
 }
 
@@ -37,6 +38,7 @@ export class ErrorTracker {
     notoSerifTibetanLoaded: false,
     jomolhariLoaded: false,
     monlamUniLoaded: false,
+    monlamBodyigLoaded: false,
     status: "ok",
   };
   private onErrorCallback: (errors: CapturedError[], fontHealth: FontHealthStatus) => void;
@@ -150,6 +152,7 @@ export class ErrorTracker {
         notoSerifTibetanLoaded: loaded(families[0]),
         jomolhariLoaded: loaded(families[1]),
         monlamUniLoaded: loaded(families[2]),
+        monlamBodyigLoaded: loaded(families[3]),
         status: required.some((family) => !loaded(family)) ? "degraded" : "ok",
       };
       this.onErrorCallback(this.capturedErrors, this.fontHealth);

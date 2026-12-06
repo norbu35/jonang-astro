@@ -76,6 +76,7 @@ export function normalizeRecord(raw: unknown): Data | null {
       "notoSerifTibetanLoaded",
       "jomolhariLoaded",
       "monlamUniLoaded",
+      "monlamBodyigLoaded",
       "status",
     ]),
   };

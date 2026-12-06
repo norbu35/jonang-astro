@@ -36,24 +36,35 @@ function schedule() {
       void flushTelemetry();
     }, 5000);
 }
-export async function flushTelemetry(unloading = false): Promise<void> {
-  if (timer) clearTimeout(timer);
-  timer = undefined;
-  if ((sending && !unloading) || !pending.length) return;
+function takeBatch(): Record<string, unknown>[] {
   const batch: Record<string, unknown>[] = [];
   while (pending.length && batch.length < MAX_RECORDS) {
     const next = pending[0];
     if (new Blob([JSON.stringify({ records: [...batch, next] })]).size > MAX_BYTES) break;
     batch.push(pending.shift()!);
   }
-  const body = JSON.stringify({ records: batch });
-  if (
-    unloading &&
-    navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "application/json" }))
-  ) {
+  return batch;
+}
+export async function flushTelemetry(unloading = false): Promise<void> {
+  if (timer) clearTimeout(timer);
+  timer = undefined;
+  if ((sending && !unloading) || !pending.length) return;
+  let batch = takeBatch();
+  if (unloading && navigator.sendBeacon) {
+    while (batch.length) {
+      const payload = new Blob([JSON.stringify({ records: batch })], {
+        type: "application/json",
+      });
+      if (!navigator.sendBeacon(ENDPOINT, payload)) {
+        pending = [...batch, ...pending].slice(0, 100);
+        break;
+      }
+      batch = takeBatch();
+    }
     schedule();
     return;
   }
+  const body = JSON.stringify({ records: batch });
   sending = true;
   try {
     const response = await fetch(ENDPOINT, {

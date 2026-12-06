@@ -140,6 +140,7 @@ export function initTelemetry() {
   documentPath = location.pathname;
   startPage();
   tracker = new ErrorTracker((errors, fontHealth) => {
+    const hasNewErrors = errors.length > previousErrorCount;
     for (const error of errors.slice(previousErrorCount)) {
       const clean = (value: unknown, limit: number) =>
         typeof value === "string"
@@ -160,7 +161,7 @@ export function initTelemetry() {
       });
     }
     previousErrorCount = errors.length;
-    record("font_health", { fontHealth });
+    if (!hasNewErrors) record("font_health", { fontHealth });
   });
   try {
     const observer = new PerformanceObserver((list) => {

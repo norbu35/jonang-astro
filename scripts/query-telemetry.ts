@@ -32,7 +32,7 @@ async function main() {
   }
   const results = [];
   for (const [name, apl] of Object.entries(queries)) {
-    const response = await fetch("https://api.axiom.co/v1/datasets/_apl", {
+    const response = await fetch("https://api.axiom.co/v1/datasets/_apl?format=tabular", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -43,8 +43,20 @@ async function main() {
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+      let detail = errorText.slice(0, 200);
+      try {
+        const parsed = JSON.parse(errorText) as { message?: string };
+        if (parsed.message) detail = parsed.message.split("\n")[0];
+      } catch {
+        /* Keep truncated plain text error body when non-JSON. */
+      }
+      if (response.status === 400 && detail.includes("invalid field")) {
+        console.warn(`\n${name}: skipped (HTTP 400: ${detail} — no matching records ingested yet)`);
+        continue;
+      }
       console.error(
-        `Axiom query failed: HTTP ${response.status}. Check dataset access for the query token.`
+        `Axiom query "${name}" failed: HTTP ${response.status}${detail ? ` (${detail})` : ""}. Check dataset access for the query token.`
       );
       process.exitCode = 1;
       return;

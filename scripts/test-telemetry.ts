@@ -114,6 +114,21 @@ try {
   assert.ok(!JSON.stringify(error).includes("token=secret"));
   assert.equal((error?.errors as Array<{ stack: string }>)[0].stack.length, 1000);
   assert.equal(normalizeRecord({ sessionId: "old", pathname: "/" })?.kind, "legacy_snapshot");
+  const fontHealthRecord = normalizeRecord({
+    ...base,
+    kind: "font_health",
+    fontHealth: {
+      notoSerifTibetanLoaded: false,
+      jomolhariLoaded: true,
+      monlamUniLoaded: false,
+      monlamBodyigLoaded: true,
+      status: "ok",
+    },
+  });
+  assert.equal(
+    (fontHealthRecord?.fontHealth as { monlamBodyigLoaded?: boolean })?.monlamBodyigLoaded,
+    true
+  );
   delete process.env.TELEMETRY_SALT;
   logs = [];
   await call(base);
