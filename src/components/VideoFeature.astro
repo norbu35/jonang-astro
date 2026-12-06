@@ -10,8 +10,8 @@ export interface KeyTheme {
 }
 
 interface Props {
-  videoId?: string;
-  title?: string;
+  videoId: string;
+  title: string;
   tibetanTitle?: string;
   subtitle?: string;
   summary?: string;
@@ -27,15 +27,15 @@ interface Props {
 }
 
 const {
-  videoId = "PKFl2_WiUd0",
-  title = "Dolpopa Biography Part 1: Early Realization & Jomonang",
-  tibetanTitle = "༄༅། །ཀུན་མཁྱེན་དོལ་པོ་པ་ཤེས་རབ་རྒྱལ་མཚན་གྱི་རྣམ་ཐར། །",
-  subtitle = "The Life of Kunkhyen Dölpopa & the Codification of Shentong Madhyamaka",
-  summary = "A biographical documentary chronicling the life of Kunkhyen Dölpopa Sherab Gyaltsen (1292–1361). From his early training in Dölpo through scholastic mastery at Sakya to his realization at Jomonang, this documentary details his formulation of the definitive Shentong view and the construction of the Great Kumbum.",
-  badge = "Biographical Documentary",
-  channelName = "Jonang Dharma Volunteers",
-  channelUrl = "https://www.youtube.com/@JonangDharma",
-  duration = "Part 1 · Documentary",
+  videoId,
+  title,
+  tibetanTitle,
+  subtitle,
+  summary,
+  badge = "Featured Video",
+  channelName,
+  channelUrl,
+  duration,
   keyThemes,
   actionHref,
   actionLabel,

@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../layouts/HeroSection.astro";
 import ChapterHeader from "../components/ui/ChapterHeader.astro";
 import { SITE_METADATA } from "../data/site";
+import mainEntranceImg from "../assets/images/main-entrance.webp";
 import studentsImage from "../assets/images/young-students.webp";
 import "../styles/homepage.css";
 
@@ -53,8 +54,10 @@ const milestones = [
 ---
 
 <BaseLayout
-  title="Main Jonang Takten Phuntsok Choeling | Tibetan Buddhist Monastery"
+  title="Main Jonang Takten Phuntsok Choeling | Shimla Monastery"
   description="Discover the Jonang Tibetan Buddhist monastery in Sanjauli, Shimla, India. Begin with the tradition, explore monastic life, and contact the monastery."
+  image={mainEntranceImg}
+  imageAlt="Monks gathered in front of Main Jonang Takten Phuntsok Choeling in Sanjauli, Shimla"
 >
   <main id="main-content" tabindex="-1" class="homepage focus:outline-none">
     <HeroSection />

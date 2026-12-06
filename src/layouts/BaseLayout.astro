@@ -1,16 +1,13 @@
 ---
 import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_METADATA } from "../data/site";
-import {
-  buildCanonicalUrl,
-  getGlobalKnowledgeGraph,
-  getBreadcrumbSchema,
-  getPageSpecificSchema,
-  type BreadcrumbItem,
-} from "../utils/seo";
+import { buildCanonicalUrl, buildPageJsonLd, type BreadcrumbItem } from "../utils/seo";
+import { PORTRAIT_OG_SOURCES } from "../pages/og/[slug].jpg";
+import defaultSocialImage from "../assets/images/main-entrance.webp";
 import cormorantFont from "../assets/fonts/CormorantGaramond-Medium.woff2";
 import monlamBodyigFont from "../assets/fonts/MonlamBodyig-Regular.woff2";
 import "../../base.css";
@@ -19,46 +16,91 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata | string;
+  imageAlt?: string;
   canonicalUrl?: string;
   type?: "website" | "article";
   breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
+  modifiedTime?: string;
+  keywords?: string;
 }
 
 const {
   title,
   description = SITE_METADATA.description,
-  image = "/logo512x512.jpg",
+  image,
+  imageAlt = SITE_METADATA.name,
   canonicalUrl: customCanonical,
   type = "website",
   breadcrumbs,
+  noindex = false,
+  modifiedTime = SITE_METADATA.lastModified,
+  keywords = SITE_METADATA.keywords,
 } = Astro.props;
 
 const pageTitle = title
   ? title.includes(SITE_METADATA.name) || title.includes(SITE_METADATA.shortName)
     ? title
     : `${title} | ${SITE_METADATA.shortName}`
-  : `${SITE_METADATA.name} | Tibetan Buddhist Monastery`;
+  : `${SITE_METADATA.name} | Shimla Monastery`;
 
 const canonicalUrl = customCanonical ?? buildCanonicalUrl(Astro.url.pathname);
+const cleanSlug = Astro.url.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
 
-const imageSrc = typeof image === "string" ? image : (image?.src ?? "/logo512x512.jpg");
-const resolvedImageUrl = new URL(imageSrc, SITE_METADATA.siteUrl).toString();
+// Normalize Open Graph / Twitter share cards to 1200x630 JPEG for broad crawler compatibility.
+// Portrait hero images use `/og/<slug>.jpg` padded onto Monastic Maroon so sacred art is never cropped.
+const resolvedSourceImage = image ?? defaultSocialImage;
+let resolvedImageUrl: string;
+let ogImageWidth = "";
+let ogImageHeight = "";
+let ogImageType = "image/jpeg";
+
+if (typeof resolvedSourceImage === "string") {
+  resolvedImageUrl = new URL(resolvedSourceImage, SITE_METADATA.siteUrl).toString();
+  ogImageType = resolvedSourceImage.endsWith(".png")
+    ? "image/png"
+    : resolvedSourceImage.endsWith(".webp")
+      ? "image/webp"
+      : "image/jpeg";
+} else if (resolvedSourceImage.height > resolvedSourceImage.width) {
+  const portraitEntry = PORTRAIT_OG_SOURCES[cleanSlug];
+  if (!portraitEntry || portraitEntry.image.src !== resolvedSourceImage.src) {
+    throw new Error(
+      `Portrait OG image for "${cleanSlug || "/"}" must match PORTRAIT_OG_SOURCES in src/pages/og/[slug].jpg.ts`
+    );
+  }
+  resolvedImageUrl = new URL(`/og/${cleanSlug}.jpg`, SITE_METADATA.siteUrl).toString();
+  ogImageWidth = "1200";
+  ogImageHeight = "630";
+} else {
+  const transformed = await getImage({
+    src: resolvedSourceImage,
+    width: 1200,
+    height: 630,
+    fit: "cover",
+    position: "center",
+    format: "jpeg",
+    quality: 82,
+  });
+  resolvedImageUrl = new URL(transformed.src, SITE_METADATA.siteUrl).toString();
+  ogImageWidth = String(transformed.attributes.width ?? "");
+  ogImageHeight = String(transformed.attributes.height ?? "");
+}
 
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 
-const globalGraph = getGlobalKnowledgeGraph();
-const breadcrumbSchema = breadcrumbs ? getBreadcrumbSchema(breadcrumbs) : null;
-const pageSchema = getPageSpecificSchema(Astro.url.pathname);
-
-const jsonLdGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    ...globalGraph,
-    ...(breadcrumbSchema ? [breadcrumbSchema] : []),
-    ...(pageSchema ? [pageSchema] : []),
-  ],
-};
+const jsonLdGraph = noindex
+  ? null
+  : buildPageJsonLd({
+      pathname: Astro.url.pathname,
+      canonicalUrl,
+      pageTitle,
+      description,
+      imageUrl: resolvedImageUrl,
+      breadcrumbs,
+      modifiedTime,
+    });
 ---
 
 <!doctype html>
@@ -68,27 +110,41 @@ const jsonLdGraph = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={SITE_METADATA.keywords} />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta name="keywords" content={keywords} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}
+    />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#500c0e" />
     <ClientRouter />
 
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 
-    <!-- Font Preconnect & Network Optimization -->
+    <!-- Font Preconnect & Non-Blocking Network Stylesheet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Jomolhari&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      media="print"
+      onload="this.setAttribute('media','all')"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Jomolhari&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      />
+    </noscript>
 
     <!-- Critical Canonical Font Preloads (Eliminates FOUT on first paint) -->
     <link rel="preload" href={cormorantFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monlamBodyigFont} as="font" type="font/woff2" crossorigin />
 
     <!-- Favicons & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -97,21 +153,34 @@ const jsonLdGraph = {
     <!-- Open Graph (Facebook / Messaging) -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:site_name" content={SITE_METADATA.name} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:image" content={resolvedImageUrl} />
+    {ogImageWidth && <meta property="og:image:width" content={ogImageWidth} />}
+    {ogImageHeight && <meta property="og:image:height" content={ogImageHeight} />}
+    <meta property="og:image:type" content={ogImageType} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_US" />
+    {
+      type === "article" && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )
+    }
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedImageUrl} />
-    <meta name="twitter:image:alt" content={SITE_METADATA.name} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Schema.org JSON-LD Knowledge Graph -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdGraph)} />
+    {
+      jsonLdGraph && (
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdGraph)} />
+      )
+    }
 
     <!-- Dark Mode & Color Scheme Declaration (Modern Web Guidance) -->
     <meta name="color-scheme" content="light dark" />

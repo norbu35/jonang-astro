@@ -1,1 +1,21 @@
-{"name":"","short_name":"","icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffffff","background_color":"#ffffff","display":"standalone"}
+{
+  "name": "Main Jonang Takten Phuntsok Choeling",
+  "short_name": "Jonang Monastery",
+  "description": "Official web resource of Main Jonang Takten Phuntsok Choeling, a Tibetan Buddhist monastery in Sanjauli, Shimla, India.",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#500c0e",
+  "background_color": "#faf6f4",
+  "display": "standalone"
+}

@@ -74,7 +74,7 @@ const sitemapSections = [
     category: "Community, Lexicon & Sponsorship",
     tibetan: "དགེ་འདུན་དང་ཚིག་མཛོད་ཞབས་འདེགས།",
     badge: "Sangha & Support",
-    gridClass: "grid-cols-1 md:grid-cols-3",
+    gridClass: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
     links: [
       {
         title: "Photo Gallery",
@@ -89,6 +89,12 @@ const sitemapSections = [
         desc: "Canonical bilingual glossary of Tibetan, Sanskrit, and English terminology for Shentong Madhyamaka, Kālacakra, and monastic life.",
       },
       {
+        title: "Global Sangha Readership",
+        href: STATIC_PAGE_PATHS.intelligence,
+        tibetan: "རྒྱལ་སྤྱིའི་ཀློག་པ་པོའི་ཁྱབ་ཁོངས།",
+        desc: "Privacy-respecting overview of international readership across nations, cities, and doctrinal topics.",
+      },
+      {
         title: "Support the Monastery",
         href: STATIC_PAGE_PATHS.donate,
         tibetan: "དགོན་པར་ཞབས་འདེགས།",
@@ -100,7 +106,8 @@ const sitemapSections = [
 ---
 
 <PageLayout
-  title="Monastic Site Directory & Index | Jonang Monastery"
+  title="Monastic Site Directory & Index"
+  seoTitle="Monastic Site Directory & Index | Jonang Monastery"
   tibetanTitle="དྲ་ཚིགས་ས་ཁྲ།"
   description="Complete index and sitemap of Main Jonang Takten Phuntsok Choeling monastery: pages on Shentong philosophy, Kalachakra Tantra, shedra curriculum, and teachers."
   image={sitemapBannerImg}

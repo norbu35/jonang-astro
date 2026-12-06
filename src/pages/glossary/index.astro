@@ -3,6 +3,7 @@ import PageLayout from "../../layouts/PageLayout.astro";
 import { getAllGlossaryEntries, GLOSSARY_CATEGORIES } from "../../data/glossary";
 import ChapterHeader from "../../components/ui/ChapterHeader.astro";
 import Dharmachakra from "../../components/icons/Dharmachakra.astro";
+import riteSutraImg from "../../assets/images/rite-sutra.webp";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 
 const terms = getAllGlossaryEntries();
@@ -12,9 +13,12 @@ const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))
 ---
 
 <PageLayout
-  title="Tibetan Buddhist Lexicon & Glossary | Jonang Monastery"
+  title="Tibetan Buddhist Lexicon & Glossary"
+  seoTitle="Tibetan Buddhist Lexicon & Glossary | Jonang Monastery"
   tibetanTitle="ཚིག་མཛོད།"
   description="Authoritative lexicon of Jonang Tibetan Buddhism: 67+ canonical terms across Shentong philosophy, Kalachakra completion yoga, and monastic terminology."
+  image={riteSutraImg}
+  imageAlt="Resident Jonang monk reciting canonical Tibetan pecha texts"
   breadcrumbs={[{ name: "Glossary", path: STATIC_PAGE_PATHS.glossary }]}
 >
   <div class="space-y-10 py-6 sm:py-8">

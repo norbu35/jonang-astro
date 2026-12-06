@@ -1,0 +1,67 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { STATIC_PAGE_PATHS } from "../data/staticPages";
+
+const recoveryLinks = [
+  {
+    href: "/",
+    title: "Sanctuary Home",
+    desc: "Return to the main overview of Main Jonang Takten Phuntsok Choeling.",
+  },
+  {
+    href: STATIC_PAGE_PATHS.introduction,
+    title: "Introduction to Jonang",
+    desc: "Begin with the foundational overview of the tradition, Shentong, and Kālacakra.",
+  },
+  {
+    href: STATIC_PAGE_PATHS.monastery,
+    title: "The Monastery",
+    desc: "Learn about the Sanjauli, Shimla seat, abbots, and monastic prayer schedule.",
+  },
+  {
+    href: STATIC_PAGE_PATHS.sitemap,
+    title: "Site Directory",
+    desc: "Browse all pages, philosophical treatises, glossary terms, and visual archives.",
+  },
+];
+---
+
+<PageLayout
+  title="Page Not Found"
+  seoTitle="Page Not Found (404) | Jonang Monastery"
+  tibetanTitle="ཤོག་ངོས་འདི་རྙེད་མ་སོང་།"
+  description="The requested page could not be found on Main Jonang Takten Phuntsok Choeling."
+  noindex={true}
+>
+  <div class="space-y-8 py-6">
+    <div class="surface-card p-6 sm:p-8 rounded-2xl border border-border space-y-4">
+      <p class="text-xs font-mono font-bold uppercase tracking-widest text-accent m-0">
+        Error 404 · Missing Path
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
+        This page has moved or does not exist
+      </h2>
+      <p class="text-sm sm:text-base text-muted font-serif leading-relaxed m-0 max-w-2xl">
+        If you followed an older bookmark, use one of the gateways below to continue exploring Main
+        Jonang Takten Phuntsok Choeling in Sanjauli, Shimla.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        recoveryLinks.map((link) => (
+          <a
+            href={link.href}
+            class="surface-card p-5 rounded-2xl border border-border hover:border-accent hover-lift flex flex-col justify-between gap-3 transition-all"
+          >
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-display font-bold text-ink m-0">{link.title}</h3>
+              <p class="text-sm text-muted font-serif leading-relaxed m-0">{link.desc}</p>
+            </div>
+            <span class="text-xs font-semibold text-accent">Visit page →</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</PageLayout>

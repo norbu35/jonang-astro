@@ -7,6 +7,7 @@ import type { BreadcrumbItem } from "../utils/seo";
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
   image?: ImageMetadata;
   imageAlt?: string;
@@ -14,10 +15,12 @@ interface Props {
   fullBleed?: boolean;
   canonicalUrl?: string;
   breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
 }
 
 const {
   title,
+  seoTitle,
   description,
   image,
   imageAlt,
@@ -25,15 +28,18 @@ const {
   fullBleed = false,
   canonicalUrl,
   breadcrumbs,
+  noindex = false,
 } = Astro.props;
 ---
 
 <BaseLayout
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   image={image}
+  imageAlt={imageAlt}
   canonicalUrl={canonicalUrl}
   breadcrumbs={breadcrumbs}
+  noindex={noindex}
 >
   <slot name="head" slot="head" />
 

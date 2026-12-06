@@ -1,6 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import { PRIMARY_NAVIGATION } from "../data/navigation";
 import ThemeToggle from "./ThemeToggle.astro";
+import logoImg from "../assets/icons/logo.webp";
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isActive = (href: string) => pathname === href;
 ---
@@ -8,7 +10,7 @@ const isActive = (href: string) => pathname === href;
 <header id="site-header" class="site-header">
   <div class="header-inner">
     <a href="/" class="header-brand" aria-label="Jonang Takten Phuntsok Choeling home">
-      <img src="/logo512x512.jpg" alt="" width="56" height="56" />
+      <Image src={logoImg} alt="" width={112} height={112} loading="eager" decoding="sync" />
       <span>Jonang Takten<br />Phuntsok Choeling</span>
     </a>
     <nav class="desktop-navigation" aria-label="Primary navigation">

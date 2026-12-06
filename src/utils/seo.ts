@@ -1,12 +1,31 @@
 import { SITE_METADATA } from "../data/site";
 import { GLOSSARY_ENTRIES } from "../data/glossary";
+import { TEACHERS } from "../data/teachers";
+import { GALLERY_ITEMS } from "../data/gallery";
+import { INTRODUCTION_FAQS } from "../data/faq";
+import { FEATURED_VIDEOS, type FeaturedVideoMeta } from "../data/videos";
 
 export interface BreadcrumbItem {
   name: string;
   path: string;
 }
 
-export function buildCanonicalUrl(pathname: string, siteUrl = SITE_METADATA.siteUrl): string {
+export interface PageJsonLdInput {
+  pathname: string;
+  canonicalUrl: string;
+  pageTitle: string;
+  description: string;
+  imageUrl: string;
+  breadcrumbs?: BreadcrumbItem[];
+  modifiedTime?: string;
+}
+
+const SITE_URL = SITE_METADATA.siteUrl;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const MONASTERY_ID = `${SITE_URL}/#monastery`;
+
+/** Build a normalized canonical URL with no trailing slash (except root `/`). */
+export function buildCanonicalUrl(pathname: string, siteUrl: string = SITE_URL): string {
   if (!pathname || pathname === "/") {
     return `${siteUrl}/`;
   }
@@ -14,23 +33,43 @@ export function buildCanonicalUrl(pathname: string, siteUrl = SITE_METADATA.site
   return `${siteUrl}/${clean}`;
 }
 
+function buildVideoObjectSchema(video: FeaturedVideoMeta, pageUrl: string) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${pageUrl}#video-${video.videoId}`,
+    name: video.title,
+    description: video.summary,
+    thumbnailUrl: [video.thumbnailUrl],
+    uploadDate: video.uploadDate,
+    embedUrl: `https://www.youtube.com/embed/${video.videoId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${video.videoId}`,
+    publisher: {
+      "@type": "Organization",
+      name: video.channelName,
+      ...(video.channelUrl ? { url: video.channelUrl } : {}),
+    },
+    isPartOf: { "@id": `${pageUrl}#webpage` },
+  };
+}
+
+/** Global WebSite and BuddhistTemple/Organization Knowledge Graph nodes. */
 export function getGlobalKnowledgeGraph() {
   const websiteSchema = {
     "@type": "WebSite",
-    "@id": `${SITE_METADATA.siteUrl}/#website`,
-    url: `${SITE_METADATA.siteUrl}/`,
+    "@id": WEBSITE_ID,
+    url: `${SITE_URL}/`,
     name: SITE_METADATA.name,
     alternateName: [SITE_METADATA.tibetanName, SITE_METADATA.shortName, "Sanjauli Monastery"],
     description: SITE_METADATA.description,
     inLanguage: ["en", "bo"],
     publisher: {
-      "@id": `${SITE_METADATA.siteUrl}/#monastery`,
+      "@id": MONASTERY_ID,
     },
   };
 
-  const monasterySchema = {
+  const monasterySchema: Record<string, unknown> = {
     "@type": ["BuddhistTemple", "Place", "Organization"],
-    "@id": `${SITE_METADATA.siteUrl}/#monastery`,
+    "@id": MONASTERY_ID,
     name: SITE_METADATA.name,
     alternateName: [
       SITE_METADATA.tibetanName,
@@ -40,9 +79,10 @@ export function getGlobalKnowledgeGraph() {
       "ཇོ་ནང་མ་དགོན་རྟག་བརྟན་ཕུན་ཚོགས་ཆོས་གླིང་།",
     ],
     description: SITE_METADATA.description,
-    url: `${SITE_METADATA.siteUrl}/`,
-    logo: `${SITE_METADATA.siteUrl}/logo512x512.jpg`,
-    image: `${SITE_METADATA.siteUrl}/logo512x512.jpg`,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/logo512x512.jpg`,
+    image: `${SITE_URL}/logo512x512.jpg`,
+    foundingDate: SITE_METADATA.foundingDate,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Sanjauli",
@@ -51,8 +91,21 @@ export function getGlobalKnowledgeGraph() {
       postalCode: "171006",
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: SITE_METADATA.geo.latitude,
+      longitude: SITE_METADATA.geo.longitude,
+    },
     telephone: SITE_METADATA.contact.phone,
     email: SITE_METADATA.contact.email,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Monastery Office",
+      telephone: SITE_METADATA.contact.phone,
+      email: SITE_METADATA.contact.email,
+      areaServed: "Worldwide",
+      availableLanguage: ["English", "Tibetan"],
+    },
     knowsAbout: [
       "Jonang Tibetan Buddhism",
       "Shentong Madhyamaka",
@@ -65,20 +118,30 @@ export function getGlobalKnowledgeGraph() {
     ],
   };
 
+  if (SITE_METADATA.sameAs.length > 0) {
+    monasterySchema.sameAs = [...SITE_METADATA.sameAs];
+  }
+
   return [websiteSchema, monasterySchema];
 }
 
-export function getBreadcrumbSchema(breadcrumbs: BreadcrumbItem[]) {
+/** Build BreadcrumbList schema, guarding against duplicate root `/` entries. */
+export function getBreadcrumbSchema(breadcrumbs: BreadcrumbItem[], pageUrl?: string) {
   if (!breadcrumbs || breadcrumbs.length === 0) return null;
+
+  const filtered = breadcrumbs.filter(
+    (b) => b.path !== "/" && b.name.trim().toLowerCase() !== "home"
+  );
+  if (filtered.length === 0) return null;
 
   const itemListElement = [
     {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: `${SITE_METADATA.siteUrl}/`,
+      item: `${SITE_URL}/`,
     },
-    ...breadcrumbs.map((b, index) => ({
+    ...filtered.map((b, index) => ({
       "@type": "ListItem",
       position: index + 2,
       name: b.name,
@@ -88,224 +151,318 @@ export function getBreadcrumbSchema(breadcrumbs: BreadcrumbItem[]) {
 
   return {
     "@type": "BreadcrumbList",
+    ...(pageUrl ? { "@id": `${pageUrl}#breadcrumb` } : {}),
     itemListElement,
   };
 }
 
-export function getPageSpecificSchema(pathname: string) {
+/** Route-specific Schema.org nodes tailored to each canonical page's content. */
+export function getPageSpecificSchema(
+  pathname: string,
+  meta?: {
+    canonicalUrl?: string;
+    imageUrl?: string;
+    modifiedTime?: string;
+  }
+): Record<string, unknown>[] {
   const clean = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  const pageUrl = meta?.canonicalUrl ?? buildCanonicalUrl(pathname);
 
   if (clean === "glossary") {
-    return {
-      "@type": "DefinedTermSet",
-      "@id": `${SITE_METADATA.siteUrl}/glossary#terms`,
-      name: "Jonang Doctrinal & Philosophical Lexicon",
-      description:
-        "Canonical glossary of Tibetan, Sanskrit, and English terminology for Shentong Madhyamaka, Kālacakra Tantra, and monastic life.",
-      inLanguage: ["en", "bo", "sa"],
-      hasDefinedTerm: GLOSSARY_ENTRIES.map((entry) => ({
-        "@type": "DefinedTerm",
-        termCode: entry.id,
-        name: entry.termEn,
-        alternateName: [entry.termBo, entry.wylie, ...(entry.termSkt ? [entry.termSkt] : [])],
-        description: entry.shortDef,
-        inDefinedTermSet: `${SITE_METADATA.siteUrl}/glossary#terms`,
-        url: `${SITE_METADATA.siteUrl}/glossary#${entry.id}`,
-      })),
-    };
+    return [
+      {
+        "@type": "DefinedTermSet",
+        "@id": `${SITE_URL}/glossary#terms`,
+        name: "Jonang Doctrinal & Philosophical Lexicon",
+        description:
+          "Canonical glossary of Tibetan, Sanskrit, and English terminology for Shentong Madhyamaka, Kālacakra Tantra, and monastic life.",
+        inLanguage: ["en", "bo", "sa"],
+        hasDefinedTerm: GLOSSARY_ENTRIES.map((entry) => ({
+          "@type": "DefinedTerm",
+          termCode: entry.id,
+          name: entry.termEn,
+          alternateName: [entry.termBo, entry.wylie, ...(entry.termSkt ? [entry.termSkt] : [])],
+          description: entry.shortDef,
+          inDefinedTermSet: `${SITE_URL}/glossary#terms`,
+          url: `${SITE_URL}/glossary#${entry.id}`,
+        })),
+      },
+    ];
   }
 
   if (clean === "monastery") {
-    return {
-      "@type": "AboutPage",
-      "@id": `${SITE_METADATA.siteUrl}/monastery#about`,
-      url: `${SITE_METADATA.siteUrl}/monastery`,
-      name: "Main Jonang Takten Phuntsok Choeling Monastery",
-      description:
-        "History, sacred shrines, abbots, and sangha community of the Jonang seat in exile in Sanjauli, Shimla, India.",
-      mainEntity: {
-        "@id": `${SITE_METADATA.siteUrl}/#monastery`,
-      },
-    };
+    return [buildVideoObjectSchema(FEATURED_VIDEOS.monastery, pageUrl)];
   }
 
   if (clean === "doctrine") {
-    return {
-      "@type": "ScholarlyArticle",
-      "@id": `${SITE_METADATA.siteUrl}/doctrine#article`,
-      headline: "The Jonang Doctrine & Shentong View of Ultimate Buddha-Nature",
-      description:
-        "Comprehensive scholarly presentation of Shentong Great Madhyamaka, the Third Turning of the Dharma Wheel, and Dölpopa's Mountain Doctrine.",
-      author: {
-        "@id": `${SITE_METADATA.siteUrl}/#monastery`,
+    return [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": `${SITE_URL}/doctrine#article`,
+        headline: "The Jonang Doctrine & Shentong View of Ultimate Buddha-Nature",
+        description:
+          "Comprehensive scholarly presentation of Shentong Great Madhyamaka, the Third Turning of the Dharma Wheel, and Dölpopa's Mountain Doctrine.",
+        inLanguage: "en",
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        ...(meta?.imageUrl ? { image: meta.imageUrl } : {}),
+        ...(meta?.modifiedTime ? { dateModified: meta.modifiedTime } : {}),
+        author: { "@id": MONASTERY_ID },
+        publisher: { "@id": MONASTERY_ID },
+        about: [
+          "Shentong",
+          "Madhyamaka",
+          "Tathāgatagarbha",
+          "Dölpopa Sherab Gyaltsen",
+          "Rangtong vs Shentong",
+        ],
+        url: `${SITE_URL}/doctrine`,
       },
-      publisher: {
-        "@id": `${SITE_METADATA.siteUrl}/#monastery`,
-      },
-      about: [
-        "Shentong",
-        "Madhyamaka",
-        "Tathāgatagarbha",
-        "Dölpopa Sherab Gyaltsen",
-        "Rangtong vs Shentong",
-      ],
-      url: `${SITE_METADATA.siteUrl}/doctrine`,
-    };
+      buildVideoObjectSchema(FEATURED_VIDEOS.doctrine, pageUrl),
+    ];
   }
 
   if (clean === "kalachakra") {
-    return {
-      "@type": "ScholarlyArticle",
-      "@id": `${SITE_METADATA.siteUrl}/kalachakra#article`,
-      headline: "The Kālacakra Six-fold Vajrayoga in the Jonang Dro Transmission",
-      description:
-        "Doctrinal and contemplative manual of the Dro lineage completion stage: dark retreat three isolations and the Six-fold Vajrayoga (Sbyor drug).",
-      author: {
-        "@id": `${SITE_METADATA.siteUrl}/#monastery`,
+    return [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": `${SITE_URL}/kalachakra#article`,
+        headline: "The Kālacakra Six-fold Vajrayoga in the Jonang Dro Transmission",
+        description:
+          "Doctrinal and contemplative manual of the Dro lineage completion stage: dark retreat three isolations and the Six-fold Vajrayoga (Sbyor drug).",
+        inLanguage: "en",
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        ...(meta?.imageUrl ? { image: meta.imageUrl } : {}),
+        ...(meta?.modifiedTime ? { dateModified: meta.modifiedTime } : {}),
+        author: { "@id": MONASTERY_ID },
+        publisher: { "@id": MONASTERY_ID },
+        about: [
+          "Kālacakra Tantra",
+          "Six-fold Vajrayoga",
+          "Dro Lineage",
+          "Three Isolations (Mun khang)",
+          "Sahajakāya",
+        ],
+        url: `${SITE_URL}/kalachakra`,
       },
-      publisher: {
-        "@id": `${SITE_METADATA.siteUrl}/#monastery`,
-      },
-      about: [
-        "Kālacakra Tantra",
-        "Six-fold Vajrayoga",
-        "Dro Lineage",
-        "Three Isolations (Mun khang)",
-        "Sahajakāya",
-      ],
-      url: `${SITE_METADATA.siteUrl}/kalachakra`,
-    };
+    ];
   }
 
   if (clean === "curriculum") {
-    return {
-      "@type": "EducationalOccupationalProgram",
-      "@id": `${SITE_METADATA.siteUrl}/curriculum#program`,
-      name: "18-Year Jonang Monastic Curriculum & Dzamthang Shedra",
-      description:
-        "Rigorous 18-year progressive monastic degree syllabus spanning Tibetan grammar, Buddhist epistemology (Pramāṇa), the Five Great Treatises, and solitary Kālacakra retreat.",
-      provider: {
-        "@id": `${SITE_METADATA.siteUrl}/#monastery`,
+    return [
+      {
+        "@type": "EducationalOccupationalProgram",
+        "@id": `${SITE_URL}/curriculum#program`,
+        name: "18-Year Jonang Monastic Curriculum & Dzamthang Shedra",
+        description:
+          "Rigorous 18-year progressive monastic degree syllabus spanning Tibetan grammar, Buddhist epistemology (Pramāṇa), the Five Great Treatises, and solitary Kālacakra retreat.",
+        provider: { "@id": MONASTERY_ID },
+        educationalProgramMode: "Full-time monastic residency",
+        timeToComplete: "P18Y",
+        url: `${SITE_URL}/curriculum`,
       },
-      educationalProgramMode: "Full-time monastic residency",
-      timeToComplete: "P18Y",
-      url: `${SITE_METADATA.siteUrl}/curriculum`,
-    };
+    ];
   }
 
   if (clean === "teachers") {
-    return {
-      "@type": "ItemList",
-      "@id": `${SITE_METADATA.siteUrl}/teachers#masters`,
-      name: "Holders of the Jonang Lineage",
-      description:
-        "Historic and contemporary masters, abbots, and Vajra holders of the unbroken Jonang Dro transmission.",
-      itemListElement: [
-        {
+    const historicalMasters = [
+      {
+        name: "Dölpopa Sherab Gyaltsen",
+        alternateName: "དོལ་པོ་པ་ཤེས་རབ་རྒྱལ་མཚན།",
+        birthDate: "1292",
+        deathDate: "1361",
+        description: "The Omniscient Buddha from Dölpo, formulator of Shentong Madhyamaka.",
+        sameAs: "https://en.wikipedia.org/wiki/Dolpopa_Sherab_Gyaltsen",
+      },
+      {
+        name: "Jetsun Tāranātha",
+        alternateName: "རྗེ་བཙུན་ཏཱ་ར་ནཱ་ཐ།",
+        birthDate: "1575",
+        deathDate: "1635",
+        description: "Paramount Jonang historian, scholar, and master of Kālacakra Tantra.",
+        sameAs: "https://en.wikipedia.org/wiki/Taranatha",
+      },
+      {
+        name: "H.H. 9th Khalkha Jetsun Dampa",
+        alternateName: "འཇམ་དཔལ་རྣམ་གྲོལ་ཆོས་ཀྱི་རྒྱལ་མཚན།",
+        birthDate: "1933",
+        deathDate: "2012",
+        description: "Appointed head of the Jonang tradition in exile by H.H. the 14th Dalai Lama.",
+        sameAs: "https://en.wikipedia.org/wiki/Jampel_Namdrol_Ch%C3%B6kyi_Gyaltsen",
+      },
+    ];
+
+    const residentMasters = TEACHERS.map((teacher) => ({
+      name: teacher.name,
+      ...(teacher.tibetanName ? { alternateName: teacher.tibetanName } : {}),
+      jobTitle: teacher.roles.join(" · "),
+      description: teacher.portraitAlt,
+      url: `${SITE_URL}/teachers#${teacher.id}`,
+      image: new URL(teacher.portrait.src, SITE_URL).toString(),
+      affiliation: { "@id": MONASTERY_ID },
+    }));
+
+    const allPeople = [...historicalMasters, ...residentMasters];
+
+    return [
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/teachers#masters`,
+        name: "Holders of the Jonang Lineage",
+        description:
+          "Historic and contemporary masters, abbots, and Vajra holders of the unbroken Jonang Dro transmission.",
+        numberOfItems: allPeople.length,
+        itemListElement: allPeople.map((person, index) => ({
           "@type": "ListItem",
-          position: 1,
+          position: index + 1,
           item: {
             "@type": "Person",
-            name: "Dölpopa Sherab Gyaltsen",
-            alternateName: "དོལ་པོ་པ་ཤེས་རབ་རྒྱལ་མཚན།",
-            birthDate: "1292",
-            deathDate: "1361",
-            description: "The Omniscient Buddha from Dölpo, formulator of Shentong Madhyamaka.",
-            sameAs: "https://en.wikipedia.org/wiki/Dolpopa_Sherab_Gyaltsen",
+            ...person,
           },
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          item: {
-            "@type": "Person",
-            name: "Jetsun Tāranātha",
-            alternateName: "རྗེ་བཙུན་ཏཱ་ར་ནཱ་ཐ།",
-            birthDate: "1575",
-            deathDate: "1635",
-            description: "Paramount Jonang historian, scholar, and master of Kālacakra Tantra.",
-            sameAs: "https://en.wikipedia.org/wiki/Taranatha",
-          },
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          item: {
-            "@type": "Person",
-            name: "H.H. 9th Khalkha Jetsun Dampa",
-            alternateName: "འཇམ་དཔལ་རྣམ་གྲོལ་ཆོས་ཀྱི་རྒྱལ་མཚན།",
-            birthDate: "1933",
-            deathDate: "2012",
-            description:
-              "Appointed head of the Jonang tradition in exile by H.H. the 14th Dalai Lama.",
-            sameAs: "https://en.wikipedia.org/wiki/Jampel_Namdrol_Ch%C3%B6kyi_Gyaltsen",
-          },
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
-          item: {
-            "@type": "Person",
-            name: "Khenpo Choekyi Nangpa Rinpoche",
-            alternateName: "མཁན་པོ་ཆོས་ཀྱི་སྣང་བ།",
-            description: "Vajra Master (Dorje Lopön) and 2nd Jonang Gyaltsab (Regent).",
-          },
-        },
-        {
-          "@type": "ListItem",
-          position: 5,
-          item: {
-            "@type": "Person",
-            name: "Khenpo Kunga Choephel Rinpoche",
-            alternateName: "མཁན་པོ་ཀུན་དགའ་ཆོས་འཕེལ།",
-            description: "Fourth and incumbent abbot of Main Jonang Takten Phuntsok Choeling.",
-          },
-        },
-      ],
-    };
+        })),
+      },
+    ];
   }
 
   if (clean === "introduction") {
-    return {
-      "@type": "FAQPage",
-      "@id": `${SITE_METADATA.siteUrl}/introduction#faq`,
-      name: "Frequently Asked Questions About the Jonang Tradition",
-      mainEntity: [
-        {
+    return [
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/introduction#faq`,
+        name: "Frequently Asked Questions About the Jonang Tradition",
+        mainEntity: INTRODUCTION_FAQS.map((faq) => ({
           "@type": "Question",
-          name: "What is the Jonang tradition of Tibetan Buddhism?",
+          name: faq.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Jonang is one of the distinct historical schools of Tibetan Buddhism, formally recognized as the fifth tradition alongside Nyingma, Kagyu, Sakya, and Gelug. Founded in the 13th century by Kunpang Thukje Tsöndrü, Jonang is renowned as the primary custodian of the Shentong Madhyamaka philosophical view and the completion-stage Six-fold Vajrayoga of the Kālacakra Tantra.",
+            text: faq.answer,
           },
-        },
-        {
-          "@type": "Question",
-          name: "What is Shentong (Other-Emptiness)?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Shentong (Other-Emptiness) is a Great Madhyamaka view championed by the 14th-century Jonang master Dölpopa Sherab Gyaltsen. It asserts that conventional phenomena are empty of self-nature (rangtong), while ultimate reality—the unconditioned luminous awareness and Buddha-nature (Tathāgatagarbha)—is permanent, replete with enlightened qualities, and empty only of adventitious obscurations (āgantukamala).",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How does the Jonang Kālacakra transmission differ from other Tibetan schools?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "While other Tibetan schools preserved primarily the ritual and explanatory branches of the Ra lineage (rwa lugs), Jonang became the supreme guardian of the contemplative Dro lineage ('bro lugs). Jonang monks undergo intensive solitary three-year retreats practicing the completion-stage Six-fold Vajrayoga (Sbyor drug) in total darkness (mun khang).",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Where is the main Jonang monastery in exile?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The primary seat of the Jonang tradition in exile is Main Jonang Takten Phuntsok Choeling, located on the pine-covered ridge of Sanjauli in Shimla, Himachal Pradesh 171006, India.",
-          },
-        },
-      ],
-    };
+        })),
+      },
+    ];
   }
 
-  return null;
+  if (clean === "gallery") {
+    return [
+      {
+        "@type": "ImageGallery",
+        "@id": `${SITE_URL}/gallery#gallery`,
+        name: "Main Jonang Takten Phuntsok Choeling Photo Gallery",
+        description:
+          "Visual chronicle of daily monastic life, liturgical ceremonies, shedra study, and sacred art in Sanjauli, Shimla.",
+        url: `${SITE_URL}/gallery`,
+        publisher: { "@id": MONASTERY_ID },
+        associatedMedia: GALLERY_ITEMS.map((item) => ({
+          "@type": "ImageObject",
+          name: item.title,
+          caption: item.alt,
+          contentUrl: new URL(item.image.src, SITE_URL).toString(),
+          width: item.image.width,
+          height: item.image.height,
+        })),
+      },
+    ];
+  }
+
+  if (clean === "donate") {
+    return [
+      {
+        "@type": "DonateAction",
+        "@id": `${SITE_URL}/donate#action`,
+        name: "Support Main Jonang Takten Phuntsok Choeling",
+        description:
+          "Direct contributions sustaining monastic room, board, healthcare, and 18-year philosophical education in Shimla.",
+        recipient: { "@id": MONASTERY_ID },
+        target: `${SITE_URL}/donate`,
+      },
+    ];
+  }
+
+  if (clean === "living-tradition") {
+    return [
+      {
+        "@type": "Article",
+        "@id": `${SITE_URL}/living-tradition#article`,
+        headline: "The Living Tradition & Daily Monastic Life at Jonang Monastery",
+        description:
+          "Daily schedule, courtyard dialectical debate, sacred butter sculpture, and Himalayan stewardship at Sanjauli, Shimla.",
+        inLanguage: "en",
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        ...(meta?.imageUrl ? { image: meta.imageUrl } : {}),
+        ...(meta?.modifiedTime ? { dateModified: meta.modifiedTime } : {}),
+        author: { "@id": MONASTERY_ID },
+        publisher: { "@id": MONASTERY_ID },
+        url: `${SITE_URL}/living-tradition`,
+      },
+    ];
+  }
+
+  if (clean === "sitemap") {
+    return [];
+  }
+
+  if (clean === "intelligence") {
+    return [
+      {
+        "@type": "Dataset",
+        "@id": `${SITE_URL}/intelligence#dataset`,
+        name: "Global Sangha Readership & Geographic Reach",
+        description:
+          "Aggregate, privacy-preserving readership summary across nations, cities, and doctrinal routes on jonang.in.",
+        creator: { "@id": MONASTERY_ID },
+        url: `${SITE_URL}/intelligence`,
+        isAccessibleForFree: true,
+      },
+    ];
+  }
+
+  return [];
+}
+
+/** Assemble the complete Schema.org `@graph` payload for a rendered page. */
+export function buildPageJsonLd(input: PageJsonLdInput) {
+  const clean = input.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  const globalGraph = getGlobalKnowledgeGraph();
+  const breadcrumbSchema = input.breadcrumbs
+    ? getBreadcrumbSchema(input.breadcrumbs, input.canonicalUrl)
+    : null;
+  const pageSchemas = getPageSpecificSchema(input.pathname, {
+    canonicalUrl: input.canonicalUrl,
+    imageUrl: input.imageUrl,
+    modifiedTime: input.modifiedTime,
+  });
+
+  const webPageType =
+    clean === "monastery"
+      ? ["WebPage", "AboutPage"]
+      : clean === "sitemap"
+        ? ["WebPage", "CollectionPage"]
+        : "WebPage";
+
+  const webPageSchema: Record<string, unknown> = {
+    "@type": webPageType,
+    "@id": `${input.canonicalUrl}#webpage`,
+    url: input.canonicalUrl,
+    name: input.pageTitle,
+    description: input.description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": MONASTERY_ID },
+    ...(clean === "monastery" ? { mainEntity: { "@id": MONASTERY_ID } } : {}),
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: input.imageUrl,
+    },
+    ...(breadcrumbSchema ? { breadcrumb: { "@id": `${input.canonicalUrl}#breadcrumb` } } : {}),
+    ...(input.modifiedTime ? { dateModified: input.modifiedTime } : {}),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...globalGraph,
+      webPageSchema,
+      ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+      ...pageSchemas,
+    ],
+  };
 }

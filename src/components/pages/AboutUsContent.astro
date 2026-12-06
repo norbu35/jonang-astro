@@ -4,6 +4,7 @@ import Dharmachakra from "../icons/Dharmachakra.astro";
 import VideoFeature from "../VideoFeature.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
+import { FEATURED_VIDEOS } from "../../data/videos";
 
 import entranceImage from "../../assets/images/main-entrance.webp";
 
@@ -184,20 +185,7 @@ const annualActivities = [
   <!-- Ambient background glow elements -->
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <VideoFeature
-      videoId="pr00n4no4Vc"
-      title="First Day of Tara Puja at Shimla Jonang Monastery"
-      tibetanTitle="༄༅། །ཇོ་ནང་དགོན་པའི་འཕགས་མ་སྒྲོལ་མའི་ཚོགས་མཆོད། །"
-      subtitle="Annual Liturgical Assemblies, Sacred Chanting & Tara Puja at Main Jonang Takten Phuntsok Choeling"
-      summary="Archival ceremony recording the commencement of the annual Noble Tārā Puja (Drolma Tsokchod) at Main Jonang Takten Phuntsok Choeling in Sanjauli, Shimla. The assembly of resident Geshes, monastic scholars, and students gather in the main prayer hall to chant the Praises to the Twenty-One Tārās, sound ritual horns and instruments, and dedicate collective merit for the welfare of all beings."
-      badge="Monastic Liturgy"
-      channelName="Shimla Jonang Buddhist Monastery"
-      channelUrl="https://www.youtube.com/watch?v=pr00n4no4Vc"
-      duration="Live Assembly Ceremony"
-      actionHref="#weekly-schedule"
-      actionLabel="Monastery Liturgical Schedule"
-      id="monastery-video"
-    />
+    <VideoFeature {...FEATURED_VIDEOS.monastery} id="monastery-video" />
   </div>
 </section>
 

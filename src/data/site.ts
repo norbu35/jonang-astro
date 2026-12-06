@@ -10,6 +10,7 @@ export const SITE_METADATA = {
   keywords:
     "Jonang, Tibetan Buddhism, Kalachakra, Shentong, Shimla monastery, Dolpopa, Taranatha, Vajrayoga, Tibetan Monastery India",
   siteUrl: "https://jonang.in",
+  lastModified: "2026-12-07",
   locationBadge: "Sanjauli, Shimla",
 
   contact: {

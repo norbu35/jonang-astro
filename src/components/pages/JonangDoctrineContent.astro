@@ -5,6 +5,7 @@ import ShentongBibliography from "../ShentongBibliography.astro";
 import VideoFeature from "../VideoFeature.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
+import { FEATURED_VIDEOS } from "../../data/videos";
 
 const threeTurnings = [
   {
@@ -107,9 +108,9 @@ const masters = [
     class="surface-card p-6 sm:p-8 rounded-2xl border-l-4 border-l-gold bg-gradient-to-r from-surface to-surface-subtle shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6"
   >
     <div class="flex flex-col gap-2 max-w-2xl">
-      <h3 class="text-xl sm:text-2xl font-display text-ink font-bold m-0">
+      <h2 class="text-xl sm:text-2xl font-display text-ink font-bold m-0">
         Foundational Overview of the Jonang Lineage
-      </h3>
+      </h2>
       <p class="text-sm text-muted leading-relaxed m-0 font-serif">
         An introductory primer detailing foundational Buddhist tenets, the Five Tibetan Traditions,
         and the definitive Shentong view of ultimate Buddha-nature.
@@ -253,37 +254,7 @@ const masters = [
   </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <VideoFeature
-      videoId="PKFl2_WiUd0"
-      title="Dölpopa Biography Part 1: Realization & Jomonang"
-      tibetanTitle="༄༅། །ཀུན་མཁྱེན་དོལ་པོ་པ་ཤེས་རབ་རྒྱལ་མཚན་གྱི་རྣམ་ཐར། །"
-      subtitle="The Life of Kunkhyen Dölpopa & the Codification of Shentong Madhyamaka"
-      summary="A biographical documentary produced by Jonang Dharma Volunteers chronicling the life of Kunkhyen Dölpopa Sherab Gyaltsen (1292–1361). From his early training in Dölpo through scholastic mastery at Sakya to his breakthrough realization at Jomonang, this documentary details his formulation of the definitive Shentong view and the consecration of the Great Kumbum."
-      badge="Biographical Documentary"
-      channelName="Jonang Dharma Volunteers"
-      channelUrl="https://www.youtube.com/@JonangDharma"
-      duration="Part 1 · Documentary"
-      keyThemes={[
-        {
-          num: "01",
-          title: "Himalayan Origins & Sakya Scholasticism",
-          desc: "Early training in western Tibet and comprehensive mastery of Buddhist epistemological texts and Prajñāpāramitā.",
-        },
-        {
-          num: "02",
-          title: "The Shentong Realization",
-          desc: "Unfolding the definitive Third Turning view of Tathāgatagarbha and Kālacakra Six-fold Vajrayoga at Jomonang.",
-        },
-        {
-          num: "03",
-          title: "The Great Kumbum of Jomonang",
-          desc: "Architectural and spiritual consecration of the monumental multi-tiered stupa (1330–1333), embodying the cosmic mandala.",
-        },
-      ]}
-      actionHref="#shentong-bibliography"
-      actionLabel="Dölpopa Treatises in Bibliography"
-      id="dolpopa-documentary"
-    />
+    <VideoFeature {...FEATURED_VIDEOS.doctrine} id="dolpopa-documentary" />
   </div>
 </section>
 
