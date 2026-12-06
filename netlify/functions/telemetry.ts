@@ -2,6 +2,10 @@ import { getContext, type Handler } from "@netlify/functions";
 import { createHash, randomUUID } from "node:crypto";
 
 type Data = Record<string, unknown>;
+const BOT_UA_RE =
+  /(?:bot[\/;)]|crawler|spider|slurp|headless|lighthouse|pagespeed|pingdom|uptime|curl\/|wget\/|python-|httpx|aiohttp|go-http-client|okhttp|axios\/|node-fetch|undici|playwright|puppeteer|selenium|webdriver)/i;
+const ALERT_COOLDOWN_MS = 5 * 60_000;
+let lastAlertAt = 0;
 const object = (value: unknown): value is Data =>
   !!value && typeof value === "object" && !Array.isArray(value);
 const text = (value: unknown, limit = 200) =>
@@ -123,10 +127,11 @@ export const handler: Handler = async (event) => {
   const origin = event.headers.origin;
   const host = event.headers.host;
   if (
-    origin &&
-    origin !== "https://jonang.in" &&
-    origin !== `https://${host}` &&
-    origin !== `http://${host}`
+    (event.httpMethod === "POST" && !origin) ||
+    (origin &&
+      origin !== "https://jonang.in" &&
+      origin !== `https://${host}` &&
+      origin !== `http://${host}`)
   )
     return { statusCode: 403, body: "" };
   const headers = {
@@ -139,6 +144,7 @@ export const handler: Handler = async (event) => {
   const response = (statusCode: number) => ({ statusCode, headers, body: "" });
   if (event.httpMethod === "OPTIONS") return response(204);
   if (event.httpMethod !== "POST") return response(405);
+  if (BOT_UA_RE.test(event.headers["user-agent"] || "")) return response(204);
   if (!event.body) return response(400);
   if (event.body.length > 90_000) return response(413);
   const body = event.isBase64Encoded
@@ -182,16 +188,17 @@ export const handler: Handler = async (event) => {
     geo: geoFromHeader(edgeGeo || event.headers["x-nf-geo"]),
   }));
   enriched.forEach((record) => console.log(JSON.stringify(record)));
+  const ingestable = enriched.filter((record) => record.automated !== true);
   const token = process.env.AXIOM_TOKEN;
   const dataset = process.env.AXIOM_DATASET;
-  if (token && dataset) {
+  if (token && dataset && ingestable.length) {
     try {
       const result = await fetch(
         `https://api.axiom.co/v1/datasets/${encodeURIComponent(dataset)}/ingest`,
         {
           method: "POST",
           headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify(enriched),
+          body: JSON.stringify(ingestable),
           signal: AbortSignal.timeout(3000),
         }
       );
@@ -206,12 +213,14 @@ export const handler: Handler = async (event) => {
   }
   // Preserve the existing optional alert sink; failures do not discard analytics.
   if (process.env.WEBHOOK_ALERT_URL) {
-    const alert = enriched.find(
+    const alert = ingestable.find(
       (record) =>
         record.kind === "error" ||
         (object(record.fontHealth) && record.fontHealth.status === "degraded")
     );
-    if (alert)
+    const now = Date.now();
+    if (alert && now - lastAlertAt >= ALERT_COOLDOWN_MS) {
+      lastAlertAt = now;
       try {
         await fetch(process.env.WEBHOOK_ALERT_URL, {
           method: "POST",
@@ -230,6 +239,7 @@ export const handler: Handler = async (event) => {
       } catch {
         console.error("[Telemetry] Alert delivery failed");
       }
+    }
   }
   return response(204);
 };

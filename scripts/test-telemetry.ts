@@ -67,6 +67,11 @@ try {
       .statusCode,
     403
   );
+  assert.equal((await call(base, { headers: { host: "jonang.in" } })).statusCode, 403);
+  assert.equal(
+    (await call(null, { httpMethod: "OPTIONS", headers: { host: "jonang.in" } })).statusCode,
+    204
+  );
   logs = [];
   assert.equal(
     (
@@ -157,6 +162,45 @@ try {
     throw new Error("offline");
   };
   assert.equal((await call(base)).statusCode, 502);
+  let axiomCalls = 0;
+  globalThis.fetch = async () => {
+    axiomCalls++;
+    return new Response("", { status: 200 });
+  };
+  for (const ua of [
+    "curl/8.5.0",
+    "Mozilla/5.0 (compatible; Googlebot/2.1)",
+    "HeadlessChrome/120",
+  ]) {
+    assert.equal(
+      (
+        await call(base, {
+          headers: { host: "jonang.in", origin: "https://jonang.in", "user-agent": ua },
+        })
+      ).statusCode,
+      204
+    );
+  }
+  assert.equal((await call({ ...base, automated: true })).statusCode, 204);
+  assert.equal(axiomCalls, 0);
+  delete process.env.AXIOM_TOKEN;
+  delete process.env.AXIOM_DATASET;
+  process.env.WEBHOOK_ALERT_URL = "https://alerts.example/hook";
+  let alertCalls = 0;
+  globalThis.fetch = async () => {
+    alertCalls++;
+    return new Response("", { status: 200 });
+  };
+  const errorPayload = {
+    ...base,
+    kind: "error",
+    errors: [{ type: "runtime", message: "boom" }],
+  };
+  assert.equal((await call({ ...errorPayload, automated: true })).statusCode, 204);
+  assert.equal(alertCalls, 0);
+  assert.equal((await call(errorPayload)).statusCode, 204);
+  assert.equal((await call(errorPayload)).statusCode, 204);
+  assert.equal(alertCalls, 1);
 } finally {
   console.log = originalLog;
   globalThis.fetch = originalFetch;
