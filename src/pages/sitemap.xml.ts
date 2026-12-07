@@ -181,7 +181,7 @@ const entries: SitemapEntry[] = [
     ],
   },
   {
-    path: STATIC_PAGE_PATHS.intelligence,
+    path: STATIC_PAGE_PATHS.stats,
     changefreq: "monthly",
     priority: "0.65",
     lastmod: LAST_MODIFIED,

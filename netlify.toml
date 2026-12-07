@@ -28,7 +28,13 @@
 
 [[redirects]]
   from = "/telemetry"
-  to = "/intelligence"
+  to = "/stats"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/intelligence"
+  to = "/stats"
   status = 301
   force = true
 

@@ -83,7 +83,7 @@ const expectedPaths = [
   "https://jonang.in/glossary",
   "https://jonang.in/gallery",
   "https://jonang.in/donate",
-  "https://jonang.in/intelligence",
+  "https://jonang.in/stats",
   "https://jonang.in/sitemap",
 ];
 
@@ -210,8 +210,8 @@ const PAGES_TO_CHECK: PageCheck[] = [
     requiredSchemas: ["DonateAction"],
   },
   {
-    relPath: "intelligence/index.html",
-    expectedCanonical: "https://jonang.in/intelligence",
+    relPath: "stats/index.html",
+    expectedCanonical: "https://jonang.in/stats",
     expectedH1Contains: "Readership",
     requireBreadcrumbs: true,
     requiredSchemas: ["Dataset"],

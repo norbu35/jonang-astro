@@ -10,7 +10,8 @@ export default defineConfig({
   redirects: {
     "/about-us": "/monastery",
     "/jonang-doctrine": "/doctrine",
-    "/telemetry": "/intelligence",
+    "/telemetry": "/stats",
+    "/intelligence": "/stats",
   },
   integrations: [preact()],
   vite: {

@@ -400,16 +400,16 @@ export function getPageSpecificSchema(
     return [];
   }
 
-  if (clean === "intelligence") {
+  if (clean === "stats") {
     return [
       {
         "@type": "Dataset",
-        "@id": `${SITE_URL}/intelligence#dataset`,
+        "@id": `${SITE_URL}/stats#dataset`,
         name: "Global Sangha Readership & Geographic Reach",
         description:
           "Aggregate, privacy-preserving readership summary across nations, cities, and doctrinal routes on jonang.in.",
         creator: { "@id": MONASTERY_ID },
-        url: `${SITE_URL}/intelligence`,
+        url: `${SITE_URL}/stats`,
         isAccessibleForFree: true,
       },
     ];
