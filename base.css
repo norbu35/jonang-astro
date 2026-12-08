@@ -1,4 +1,7 @@
 @import "./src/assets/fonts/stylesheet.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 @config "./tailwind.config.mjs";
 @import "tailwindcss";
 
@@ -1152,183 +1155,7 @@
     box-shadow: 0 30px 60px -40px rgba(87, 0, 19, 0.24);
   }
 
-  /* Premium Tibetan Monastic Maroon Glassmorphic Navbar System */
-  .glass-header {
-    background: rgba(80, 12, 14, 0.88);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border-bottom: 1px solid rgba(253, 188, 45, 0.4);
-    box-shadow: 0 4px 24px -2px rgba(60, 8, 10, 0.35);
-    transform: translateY(0);
-    opacity: 1;
-    transition:
-      transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-      background 0.3s ease,
-      backdrop-filter 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.35s ease;
-  }
-
-  .glass-header.header--hidden {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-    box-shadow: none;
-  }
-
-  .glass-header.header--scrolled:not(.header--hidden) {
-    background: rgba(50, 8, 10, 0.96);
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    border-bottom-color: rgba(253, 188, 45, 0.55);
-    box-shadow:
-      0 12px 36px -4px rgba(40, 5, 7, 0.65),
-      0 2px 8px rgba(253, 188, 45, 0.15);
-  }
-
-  .nav-surface {
-    background: rgba(100, 18, 20, 0.78);
-    backdrop-filter: blur(16px) saturate(130%);
-    -webkit-backdrop-filter: blur(16px) saturate(130%);
-    border: 1px solid rgba(253, 188, 45, 0.45);
-    box-shadow:
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
-      0 4px 16px -2px rgba(40, 5, 7, 0.35);
-    border-radius: 9999px;
-    padding: 0.25rem 0.375rem;
-    transition: all 0.25s ease;
-  }
-
-  .nav-link {
-    @apply inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-white/95 transition-all;
-  }
-
-  .nav-link:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: var(--gold);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-  }
-
-  .nav-link-active {
-    background: linear-gradient(135deg, var(--maroon-light) 0%, var(--accent) 100%);
-    color: var(--gold);
-    border: 1px solid rgba(253, 188, 45, 0.5);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-      0 2px 8px rgba(123, 23, 26, 0.5);
-  }
-
-  .nav-dropdown-glass {
-    background: rgba(60, 10, 12, 0.98);
-    backdrop-filter: blur(28px) saturate(140%);
-    -webkit-backdrop-filter: blur(28px) saturate(140%);
-    border: 1px solid rgba(253, 188, 45, 0.5);
-    box-shadow:
-      0 24px 48px -8px rgba(40, 5, 7, 0.65),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
-    border-radius: 1.25rem;
-  }
-
-  .mobile-menu-glass {
-    background: rgba(60, 10, 12, 0.98);
-    backdrop-filter: blur(32px) saturate(140%);
-    -webkit-backdrop-filter: blur(32px) saturate(140%);
-    border: 1px solid rgba(253, 188, 45, 0.5);
-    box-shadow:
-      0 24px 64px -12px rgba(40, 5, 7, 0.75),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
-  }
-
-  .mobile-menu {
-    height: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      height 0.4s ease,
-      opacity 0.25s ease;
-  }
-
-  .mobile-menu--open {
-    height: calc(100% - 5rem);
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .accent-panel {
-    background-color: var(--accent);
-    background-image:
-      radial-gradient(
-        620px 280px at 18% 12%,
-        color-mix(in srgb, var(--gold) 22%, transparent),
-        transparent 58%
-      ),
-      linear-gradient(
-        145deg,
-        var(--accent),
-        color-mix(in srgb, var(--accent-soft) 90%, transparent) 60%,
-        var(--accent)
-      );
-  }
-
-  .ink-panel {
-    background-color: var(--ink);
-    background-image:
-      radial-gradient(
-        700px 320px at 12% 8%,
-        color-mix(in srgb, var(--gold) 15%, transparent),
-        transparent 60%
-      ),
-      radial-gradient(
-        700px 320px at 88% 6%,
-        color-mix(in srgb, var(--accent-soft) 14%, transparent),
-        transparent 62%
-      );
-  }
-
-  .amber-panel {
-    background-color: var(--accent);
-    background-image:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--ink) 45%, transparent),
-        transparent 38%,
-        color-mix(in srgb, var(--ink) 60%, transparent)
-      ),
-      radial-gradient(
-        780px 320px at 12% 8%,
-        color-mix(in srgb, var(--gold) 8%, transparent),
-        transparent 65%
-      ),
-      radial-gradient(
-        620px 260px at 88% 10%,
-        color-mix(in srgb, var(--saffron) 8%, transparent),
-        transparent 60%
-      ),
-      radial-gradient(
-        700px 320px at 50% 120%,
-        color-mix(in srgb, var(--ink) 60%, transparent),
-        transparent 60%
-      ),
-      linear-gradient(
-        150deg,
-        color-mix(in srgb, var(--accent) 98%, transparent),
-        color-mix(in srgb, var(--accent-soft) 82%, transparent) 55%,
-        color-mix(in srgb, var(--accent) 90%, transparent)
-      );
-  }
-
-  .hero-kenburns {
-    animation: heroKenBurns 24s ease-in-out infinite;
-    transform-origin: center;
-    will-change: transform;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .hero-kenburns {
-      animation: none;
-      transform: none;
-    }
     *,
     ::before,
     ::after {
@@ -1366,33 +1193,7 @@
   }
 }
 
-@keyframes heroKenBurns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.05) translate3d(-1.5%, -1%, 0);
-  }
-  100% {
-    transform: scale(1.08) translate3d(1%, 0.5%, 0);
-  }
-}
-
-@layer components {
-  @media (max-width: 640px) {
-    .pswp__top-bar {
-      top: auto !important;
-      bottom: 0 !important;
-      padding-bottom: env(safe-area-inset-bottom, 0.75rem);
-      padding-top: 0.5rem;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.45));
-    }
-
-    .pswp__counter {
-      margin-top: 0;
-    }
-  }
-}
+/* Dead keyframes and legacy gallery overrides removed */
 
 @layer utilities {
   .debug {

@@ -8,9 +8,19 @@ import { SITE_METADATA } from "../data/site";
 import { buildCanonicalUrl, buildPageJsonLd, type BreadcrumbItem } from "../utils/seo";
 import { PORTRAIT_OG_SOURCES } from "../pages/og/[slug].jpg";
 import defaultSocialImage from "../assets/images/main-entrance.webp";
+import plusJakartaLatinFont from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2";
 import cormorantFont from "../assets/fonts/CormorantGaramond-Medium.woff2";
 import monlamBodyigFont from "../assets/fonts/MonlamBodyig-Regular.woff2";
+import monlamBodyigBoldFont from "../assets/fonts/MonlamBodyig-Bold.woff2";
 import "../../base.css";
+
+interface LcpImagePreload {
+  src: ImageMetadata;
+  width: number;
+  widths: number[];
+  sizes: string;
+  quality?: number;
+}
 
 interface Props {
   title?: string;
@@ -23,6 +33,8 @@ interface Props {
   noindex?: boolean;
   modifiedTime?: string;
   keywords?: string;
+  preloadTibetanBold?: boolean;
+  lcpImage?: LcpImagePreload;
 }
 
 const {
@@ -36,6 +48,8 @@ const {
   noindex = false,
   modifiedTime = SITE_METADATA.lastModified,
   keywords = SITE_METADATA.keywords,
+  preloadTibetanBold = false,
+  lcpImage,
 } = Astro.props;
 
 const pageTitle = title
@@ -90,6 +104,16 @@ if (typeof resolvedSourceImage === "string") {
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 
+const lcpPreload = lcpImage
+  ? await getImage({
+      src: lcpImage.src,
+      width: lcpImage.width,
+      widths: lcpImage.widths,
+      format: "webp",
+      quality: lcpImage.quality ?? 78,
+    })
+  : null;
+
 const jsonLdGraph = noindex
   ? null
   : buildPageJsonLd({
@@ -123,25 +147,45 @@ const jsonLdGraph = noindex
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 
-    <!-- Font Preconnect & Non-Blocking Network Stylesheet -->
+    <!-- Scholarly Tibetan Scripture Font (Non-blocking; UI/body/mono fonts are self-hosted) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Jomolhari&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap"
       media="print"
       onload="this.setAttribute('media','all')"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Jomolhari&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap"
       />
     </noscript>
 
-    <!-- Critical Canonical Font Preloads (Eliminates FOUT on first paint) -->
+    <!-- Critical Canonical Font Preloads (Eliminates FOUT & font-swap CLS on first paint) -->
+    <link rel="preload" href={plusJakartaLatinFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={cormorantFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={monlamBodyigFont} as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href={preloadTibetanBold ? monlamBodyigBoldFont : monlamBodyigFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    {
+      lcpPreload && (
+        <link
+          rel="preload"
+          as="image"
+          href={lcpPreload.src}
+          imagesrcset={lcpPreload.srcSet.attribute}
+          imagesizes={lcpImage?.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
 
     <!-- Favicons & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

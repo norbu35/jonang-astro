@@ -4,18 +4,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Outfit", "system-ui", "-apple-system", "sans-serif"],
+        sans: [
+          "Plus Jakarta Sans Variable",
+          "Plus Jakarta Sans",
+          "Outfit",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
         serif: ["Cormorant Garamond", "Georgia", "serif"],
         display: ["Cormorant Garamond", "Georgia", "serif"],
-        body: ["Plus Jakarta Sans", "Outfit", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        body: [
+          "Plus Jakarta Sans Variable",
+          "Plus Jakarta Sans",
+          "Outfit",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+        mono: ["JetBrains Mono Variable", "JetBrains Mono", "monospace"],
         tibetan: ["Monlam Bodyig", "Noto Serif Tibetan", "serif"],
         "tibetan-scholarly": ["Jomolhari", "Noto Serif Tibetan", "serif"],
         "tibetan-display": ["Monlam Uni Ouchan3", "Noto Serif Tibetan", "serif"],
-        headerLinks: ["Plus Jakarta Sans", "sans-serif"],
+        headerLinks: ["Plus Jakarta Sans Variable", "Plus Jakarta Sans", "sans-serif"],
         siteTitle: ["Cormorant Garamond", "Georgia", "serif"],
         sectionTitle: ["Cormorant Garamond", "Georgia", "serif"],
-        button: ["Plus Jakarta Sans", "sans-serif"],
+        button: ["Plus Jakarta Sans Variable", "Plus Jakarta Sans", "sans-serif"],
         quote: ["Cormorant Garamond", "Georgia", "serif"],
       },
       colors: {

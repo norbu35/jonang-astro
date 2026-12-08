@@ -27,6 +27,12 @@
   force = true
 
 [[redirects]]
+  from = "/jonang-doctrine/beginners-introduction"
+  to = "/introduction"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/telemetry"
   to = "/stats"
   status = 301
@@ -38,16 +44,18 @@
   status = 301
   force = true
 
-# HTML pages: must revalidate so clients never execute stale HTML referencing purged hashes
+# HTML pages: browsers revalidate for deploy freshness, while Netlify Edge caches until next atomic deploy
 [[headers]]
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, durable, max-age=31536000"
 
 [[headers]]
   for = "/"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, durable, max-age=31536000"
 
 # Immutable long-term caching for hashed build assets and web fonts
 [[headers]]

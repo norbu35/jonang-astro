@@ -27,10 +27,13 @@ import { SITE_METADATA } from "../data/site";
       <Image
         src={mainEntranceImg}
         alt="Monks gathered in front of the monastery’s colourful entrance"
-        widths={[480, 800, 1200, 1600]}
+        width={1120}
+        widths={[480, 800, 1120]}
         sizes="(min-width: 900px) 50vw, 100vw"
+        quality={78}
         loading="eager"
         fetchpriority="high"
+        decoding="sync"
       />
       <figcaption>Sanjauli, Shimla · Main Jonang Takten Phuntsok Choeling</figcaption>
     </figure>
