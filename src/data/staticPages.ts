@@ -12,17 +12,9 @@ export const STATIC_PAGE_PATHS = {
   donate: "/donate",
   sitemap: "/sitemap",
   glossary: "/glossary",
-  stats: "/stats",
-  intelligence: "/stats",
-  telemetry: "/stats",
 } as const;
 
 export const STATIC_PAGE_BY_SLUG: Record<string, string> = {
-  stats: STATIC_PAGE_PATHS.stats,
-  intelligence: STATIC_PAGE_PATHS.stats,
-  telemetry: STATIC_PAGE_PATHS.stats,
-  analytics: STATIC_PAGE_PATHS.stats,
-  "sangha-reach": STATIC_PAGE_PATHS.stats,
   monastery: STATIC_PAGE_PATHS.monastery,
   "the-monastery": STATIC_PAGE_PATHS.monastery,
   "about-us": STATIC_PAGE_PATHS.monastery,

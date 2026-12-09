@@ -9,21 +9,31 @@ interface Props {
   class?: string;
 }
 
-const { dates, nameEn, nameBo, bio, tag, class: className = "" } = Astro.props;
+const { dates, nameEn, nameBo, bio, highlighted = false, tag, class: className = "" } = Astro.props;
+const cardClasses = highlighted
+  ? "border-gold/70 border-t-4 border-t-gold shadow-sm"
+  : "border-border";
+const metaColor = highlighted ? "text-accent-secondary" : "text-muted";
 ---
 
-<div class:list={["p-6 flex flex-col justify-between border border-border bg-surface", className]}>
+<div
+  class:list={[
+    "p-6 flex flex-col justify-between border bg-surface",
+    cardClasses,
+    className,
+  ]}
+>
   <div class="flex flex-col gap-2">
     {
       dates && (
-        <span class="text-xs sm:text-sm font-mono font-bold text-muted uppercase tracking-widest">
+        <span class:list={["text-xs sm:text-sm font-mono font-bold uppercase tracking-widest", metaColor]}>
           {dates}
         </span>
       )
     }
     {
       tag && !dates && (
-        <span class="text-xs sm:text-sm font-mono font-bold text-muted uppercase tracking-widest">
+        <span class:list={["text-xs sm:text-sm font-mono font-bold uppercase tracking-widest", metaColor]}>
           {tag}
         </span>
       )

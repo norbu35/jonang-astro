@@ -28,7 +28,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     termEn: "Shentong (Other-Emptiness)",
     termBo: "གཞན་སྟོང་།",
     wylie: "gzhan stong",
-    termSkt: "Paratantra-śūnyatā / Parasūnya",
+    termSkt: "Tib. gzhan stong (cf. RGV itarasya itareṇa śūnyatā)",
     category: "philosophy",
     shortDef:
       "The foundational Jonang philosophical view stating that the luminous ultimate nature of awareness is empty of adventitious defilements, but not empty of its own primordially enlightened qualities.",
@@ -222,7 +222,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   {
     id: "shambhala",
     termEn: "Shambhala",
-    termBo: "ཤambhala / ཤམ་བྷ་ལ།",
+    termBo: "ཤམ་བྷ་ལ།",
     wylie: "sham bha la",
     termSkt: "Śambhala",
     category: "kalachakra",
@@ -794,7 +794,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   },
   {
     id: "dul-tshon",
-    termEn: "Dul Tshon (Sand Mandala / Dul-tshon Dkyil-'khor)",
+    termEn: "Dul Tshon (Sand Mandala / rdul tshon dkyil 'khor)",
     termBo: "རྡུལ་ཚོན་དཀྱིལ་འཁོར།",
     wylie: "rdul tshon dkyil 'khor",
     category: "monastic",
@@ -889,15 +889,15 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   },
   {
     id: "kunpang",
-    termEn: "Kunpang Thukje Tsöndru",
+    termEn: "Kunpang Thukje Tsöndrü",
     termBo: "ཀུན་སྤངས་ཐུགས་རྗེ་བརྩོན་འགྲུས།",
     wylie: "kun spangs thugs rje brtson 'grus",
     category: "lineage",
     shortDef:
       "The great 13th-century master who unified seventeen distinct transmission lineages of the Kālacakra and founded Jonang Monastery.",
     fullDef:
-      "Kunpang Thukje Tsöndru (1243–1313) was the founder of the Jonang tradition as an independent monastic institution. After mastering all available Kālacakra commentary traditions in Tibet, he established the primary monastery at Jomonang in 1294, where the lineage took its name.",
-    aliases: ["Kunpangpa", "Thukje Tsondru", "Kun spangs pa"],
+      "Kunpang Thukje Tsöndrü (1243–1313) was the founder of the Jonang tradition as an independent monastic institution. After mastering all available Kālacakra commentary traditions in Tibet, he established the primary monastery at Jomonang in 1294, where the lineage took its name.",
+    aliases: ["Kunpangpa", "Thukje Tsondru", "Kunpang Thukje Tsöndru", "Kun spangs pa"],
     relatedIds: ["dolpopa", "kalachakra", "dro-lineage"],
   },
   {
@@ -909,7 +909,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The prolific 19th/20th-century Jonang polymath whose meditation manuals and commentary guides form the basis of the modern three-year retreat.",
     fullDef:
-      "Bamda Thupten Gelek Gyatso (1844–1904) was a master of the rimé (non-sectarian) movement and an authoritative commentator on the Kālacakra. His extensive multi-volume practice manual, 'A Ray of Sunlight' (Nyin byed snang ba), provides the detailed liturgical and physical guidance utilized to this day in Jonang retreat centers.",
+      "Bamda Thupten Gelek Gyatso (1844–1904) was a pivotal figure in the rimé (non-sectarian) movement and an authoritative commentator on Kālacakra and Shentong. His extensive completion-stage manual Sku bzhi'i rgyal sar bgrod pa'i shing rta ('The Chariot Advancing to the Domain of the Four Kāyas') remains a cornerstone guide utilized in modern Jonang three-year retreats.",
     aliases: ["Bamda Gelek", "Bamda Rinpoche", "Thupten Gelek Gyatso"],
     relatedIds: ["taranatha", "kalachakra", "drupdra"],
   },
@@ -922,22 +922,35 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The revered line of spiritual leaders of Mongolia, regarded as successive reincarnations of Jetsun Tāranātha.",
     fullDef:
-      "The Khalkha Jetsun Dampa (Bogd Gegeen) line originated when Zanabazar was recognized as the direct incarnation of Jetsun Tāranātha. The 9th Khalkha Jetsun Dampa (1933–2012) served as the supreme head of the Jonang tradition in exile, consecrating the Main Jonang Takten Phuntsok Choeling monastery in Sanjauli, Shimla.",
+      "The Khalkha Jetsun Dampa (Bogd Gegeen) line originated when Zanabazar was recognized as the direct incarnation of Jetsun Tāranātha. The 9th Khalkha Jetsun Dampa (1933–2012) served as the supreme head of the Jonang tradition in exile, overseeing the consecration of Main Jonang Takten Phuntsok Choeling in Sanjauli, Shimla.",
     aliases: ["Bogd Gegeen", "Jetsun Dampa Khutuktu", "Bogdo Gegen"],
-    relatedIds: ["taranatha", "kalu-rinpoche"],
+    relatedIds: ["taranatha", "lama-jinpa"],
   },
   {
     id: "kalu-rinpoche",
     termEn: "Kyabje Kalu Rinpoche",
-    termBo: "ཀརྨ་རང་བྱུང་ཀུན་ཁྱབ་ཕྲིན་ལས།",
-    wylie: "kar ma rang byung kun khyab phrin las",
+    termBo: "སྐྱབས་རྗེ་ཀ་ལུ་རིན་པོ་ཆེ།",
+    wylie: "skyabs rje ka lu rin po che",
     category: "lineage",
     shortDef:
-      "The 20th-century meditation master and Shangpa Kagyu lama who established the Jonang exile monastery in Shimla.",
+      "The 20th-century Shangpa Kagyu and Rimé meditation master who safeguarded and transmitted Jonang Kālacakra and Shentong lineages in Eastern Tibet, India, and internationally.",
     fullDef:
-      "Kyabje Kalu Rinpoche (1905–1989) was one of the earliest Tibetan masters to propagate Vajrayāna Buddhism to the West. Having trained in Jonang Kālacakra transmissions in Eastern Tibet, he assisted in preserving the Jonang transmissions and establishing its primary monastic seat in exile in India, acquiring and establishing the Sanjauli monastery in Shimla in the 1960s before placing it under the spiritual care of the Jonang order.",
+      "Kyabje Kalu Rinpoche (Karma Rangjung Künkhyab, 1905–1989) was one of the earliest Tibetan masters to transmit Vajrayāna Buddhism globally and a major steward of the Rimé (non-sectarian) synthesis. Trained extensively in Shangpa Kagyu and Jonang Kālacakra Six-fold Vajrayoga transmissions in Eastern Tibet, he established Sonada Monastery in Darjeeling and imparted Jonang Kālacakra empowerments, three-year retreat cycles, and Shentong teachings internationally.",
     aliases: ["Kalu Rinpoche", "Kyabje Kalu", "Dorje Chang Kalu Rinpoche"],
-    relatedIds: ["jetsun-dampa", "kalachakra"],
+    relatedIds: ["kalachakra", "six-branch-yoga", "shentong"],
+  },
+  {
+    id: "lama-jinpa",
+    termEn: "Lama Jinpa Gyatso",
+    termBo: "བླ་མ་སྦྱིན་པ་རྒྱ་མཚོ།",
+    wylie: "bla ma sbyin pa rgya mtsho",
+    category: "lineage",
+    shortDef:
+      "The Amdo Rebgong meditation master who established Sangye Choeling Monastery in Sanjauli, Shimla in 1962–1963 and offered it to H.H. the 14th Dalai Lama in 1990 as the main Jonang exile seat.",
+    fullDef:
+      "Originally from Rebgong (Repkong) in Amdo, Lama Jinpa Gyatso established a mountain hermitage named Sangye Choeling in Sanjauli, Shimla, in 1962–1963. On July 6, 1990—the birthday of His Holiness the 14th Dalai Lama—Lama Jinpa Gyatso formally offered the monastery to His Holiness, who consecrated it under the Jonang lineage and conferred the name Main Jonang Takten Phuntsok Choeling Monastery.",
+    aliases: ["Lama Jinpa", "Founder of Sangye Choeling"],
+    relatedIds: ["jetsun-dampa", "taranatha", "kalachakra"],
   },
 ];
 

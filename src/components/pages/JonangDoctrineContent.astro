@@ -4,8 +4,10 @@ import EndlessKnot from "../icons/EndlessKnot.astro";
 import ShentongBibliography from "../ShentongBibliography.astro";
 import VideoFeature from "../VideoFeature.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
+import ChapterHeader from "../ui/ChapterHeader.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 import { FEATURED_VIDEOS } from "../../data/videos";
+import { SACRED_QUOTES } from "../../data/quotes";
 
 const threeTurnings = [
   {
@@ -88,7 +90,7 @@ const masters = [
   {
     name: "Jetsun Tāranātha",
     tibetanName: "རྗེ་བཙུན་ཏཱ་ར་ནཱ་ཐ།",
-    dates: "1575 – 1635",
+    dates: "1575 – 1634/1635",
     role: "Revitalizer & Tantric Polymath",
     body: "Prolific historian, artist, and tantric master who founded Takten Damchö Ling Monastery and composed the definitive practice commentaries for the Kālacakra completion stage.",
   },
@@ -100,17 +102,25 @@ const masters = [
     body: "Recognized as the immediate rebirth of Jetsun Tāranātha by the 5th Dalai Lama, establishing the historical transmission line between Jonang and Mongolian monastic institutions.",
   },
 ];
+const FEATURED_VERSE_IDS = new Set([
+  "66ed2605bd6f15dd70d9683c", // I.155
+  "66ed2801bd6f15dd70d96871", // I.154
+  "66ed1e5abd6f15dd70d9682b", // I.28
+]);
+
+const featuredQuotes = SACRED_QUOTES.filter((q) => FEATURED_VERSE_IDS.has(q.id));
+const remainingQuotes = SACRED_QUOTES.filter((q) => !FEATURED_VERSE_IDS.has(q.id));
 ---
 
 <div class="section-padding max-w-6xl mx-auto flex flex-col gap-12 sm:gap-16 pb-0">
-  <!-- Beginner's Primer Callout -->
+  <!-- Introductory Guide Callout -->
   <div
     class="surface-card p-6 sm:p-8 rounded-2xl border-l-4 border-l-gold bg-gradient-to-r from-surface to-surface-subtle shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6"
   >
     <div class="flex flex-col gap-2 max-w-2xl">
-      <h2 class="text-xl sm:text-2xl font-display text-ink font-bold m-0">
+      <div class="text-xl sm:text-2xl font-display text-ink font-bold m-0">
         Foundational Overview of the Jonang Lineage
-      </h2>
+      </div>
       <p class="text-sm text-muted leading-relaxed m-0 font-serif">
         An introductory primer detailing foundational Buddhist tenets, the Five Tibetan Traditions,
         and the definitive Shentong view of ultimate Buddha-nature.
@@ -120,7 +130,7 @@ const masters = [
       href={STATIC_PAGE_PATHS.introduction}
       class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white hover:bg-accent-hover font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md shrink-0 self-start md:self-center hover:-translate-y-0.5"
     >
-      <span>Introductory Primer</span>
+      <span>Introduction Guide</span>
       <span>→</span>
     </a>
   </div>
@@ -130,19 +140,11 @@ const masters = [
     id="shentong-view"
     class="surface-card p-6 sm:p-8 md:p-10 flex flex-col gap-6 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div class="flex flex-col gap-2.5">
-      <h2
-        class="text-2xl sm:text-3xl md:text-4xl font-display text-ink font-normal leading-tight m-0"
-      >
-        The Shentong View of Ultimate Reality
-      </h2>
-      <span
-        lang="bo"
-        class="font-tibetan text-base sm:text-lg text-accent font-bold block pt-0.5 leading-[1.6]"
-      >
-        དོན་དམ་གཞན་སྟོང་གི་ལྟ་བ།
-      </span>
-    </div>
+    <ChapterHeader
+      chapter="01 · Philosophical View"
+      title="The Shentong View of Ultimate Reality"
+      tibetanTitle="དོན་དམ་གཞན་སྟོང་གི་ལྟ་བ།"
+    />
 
     <p class="lead text-base sm:text-lg text-muted font-serif leading-relaxed m-0">
       The Jonang tradition articulates the <GlossaryTerm id="shentong">Shentong</GlossaryTerm>
@@ -173,23 +175,12 @@ const masters = [
 
   <!-- Interactive Three Turnings Matrix -->
   <div id="three-turnings" class="flex flex-col gap-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
-    <div class="flex flex-col gap-2.5">
-      <div class="flex items-center gap-3">
-        <Dharmachakra class="w-6 h-6 sm:w-7 sm:h-7 text-gold shrink-0" />
-        <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-          The Three Turnings of the Dharma Wheel
-        </h3>
-      </div>
-      <span
-        lang="bo"
-        class="font-tibetan text-sm sm:text-base text-accent font-bold block pt-0.5 leading-[1.6]"
-      >
-        ཆོས་ཀྱི་འཁོར་ལོ་རིམ་པ་གསུམ།
-      </span>
-      <p class="text-base sm:text-lg text-muted font-serif leading-relaxed m-0 max-w-3xl pt-1">
-        The Mahāyāna sūtras are classified across three progressive hermeneutical cycles.
-      </p>
-    </div>
+    <ChapterHeader
+      chapter="02 · Canonical Hermeneutics"
+      title="The Three Turnings of the Dharma Wheel"
+      tibetanTitle="ཆོས་ཀྱི་འཁོར་ལོ་རིམ་པ་གསུམ།"
+      lede="The Mahāyāna sūtras are classified across three progressive hermeneutical cycles."
+    />
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-2">
       {
@@ -208,9 +199,9 @@ const masters = [
 
               {/* Titles & Tibetan Script */}
               <div class="flex flex-col gap-1.5">
-                <h4 class="font-display text-xl sm:text-2xl font-bold text-ink leading-snug m-0">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-ink leading-snug m-0">
                   {t.theme}
-                </h4>
+                </h3>
                 <span
                   lang="bo"
                   class="text-base sm:text-lg text-accent-secondary font-tibetan font-bold block pt-1 leading-[1.6]"
@@ -254,7 +245,7 @@ const masters = [
   </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <VideoFeature {...FEATURED_VIDEOS.doctrine} id="dolpopa-documentary" />
+    <VideoFeature {...FEATURED_VIDEOS.doctrine} id="dolpopa-video" />
   </div>
 </section>
 
@@ -264,26 +255,18 @@ const masters = [
     id="comparative-matrix"
     class="surface-card p-6 sm:p-8 md:p-10 flex flex-col gap-6 sm:gap-8 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div class="flex flex-col gap-2.5">
-      <div class="flex items-center gap-3">
-        <Dharmachakra class="w-6 h-6 sm:w-7 sm:h-7 text-gold shrink-0" />
-        <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-          Comparative Framework: Rangtong and Shentong
-        </h3>
-      </div>
-      <span
-        lang="bo"
-        class="font-tibetan text-sm sm:text-base text-accent font-bold block pt-0.5 leading-[1.6]"
-      >
-        རང་སྟོང་དང་གཞན་སྟོང་གི་ལྟ་བའི་ཁྱད་པར།
-      </span>
+    <ChapterHeader
+      chapter="04 · Hermeneutical Contrast"
+      title="Comparative Framework: Rangtong and Shentong"
+      tibetanTitle="རང་སྟོང་དང་གཞན་སྟོང་གི་ལྟ་བའི་ཁྱད་པར།"
+    >
       <p class="text-base sm:text-lg text-muted leading-relaxed m-0 font-serif max-w-3xl pt-1">
         Jonang treatises synthesize <GlossaryTerm id="prajnaparamita">Prajñāpāramitā</GlossaryTerm> teachings
         on emptiness with the Third Turning <GlossaryTerm id="tathagatagarbha"
           >Tathāgatagarbha</GlossaryTerm
         > sūtras.
       </p>
-    </div>
+    </ChapterHeader>
 
     <div class="overflow-x-auto rounded-xl border border-border/80">
       <table class="w-full text-left text-sm sm:text-base border-collapse">
@@ -330,26 +313,85 @@ const masters = [
     </div>
   </div>
 
+  <!-- Root Scriptural Verses (Ratnagotravibhāga) -->
+  <section
+    id="scriptural-verses"
+    class="flex flex-col gap-6 sm:gap-8 scroll-mt-[calc(var(--header-h)+4.5rem)]"
+  >
+    <ChapterHeader
+      chapter="05 · Canonical Scripture"
+      title="Root Verses of the Ratnagotravibhāga"
+      tibetanTitle="རྒྱུད་བླ་མའི་རྩ་བའི་ཚིགས་བཅད།"
+      lede="Selected bilingual root verses from Maitreya–Asaṅga’s Treatise on the Continuum of the Highest Vehicle (Uttaratantraśāstra), scriptural bedrock of Jonang Shentong Madhyamaka."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      {
+        featuredQuotes.map((q) => (
+          <article class="surface-card p-6 sm:p-7 rounded-2xl border border-border border-t-4 border-t-gold bg-surface flex flex-col justify-between gap-4 shadow-xs">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 border-b border-border/70 pb-2.5">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-secondary">
+                  {q.source}
+                </span>
+                <Dharmachakra class="w-4 h-4 text-gold shrink-0" />
+              </div>
+              <div
+                lang={q.originalQuoteLang}
+                class="pt-1 font-tibetan-scholarly text-base sm:text-lg text-accent font-medium leading-[1.85]"
+                set:html={q.originalQuoteHtml}
+              />
+              <div
+                class="font-serif text-sm sm:text-base text-ink/90 leading-relaxed border-t border-border/60 pt-3"
+                set:html={q.quoteHtml}
+              />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    {
+      remainingQuotes.length > 0 && (
+        <details class="surface-card rounded-2xl border border-border bg-surface-subtle/50 p-5 sm:p-6">
+          <summary class="cursor-pointer font-display text-lg font-bold text-ink hover:text-accent transition-colors select-none">
+            Browse Complete Anthology — {remainingQuotes.length} Additional Root Verses from
+            Ratnagotravibhāga
+          </summary>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-6">
+            {remainingQuotes.map((q) => (
+              <article class="p-5 rounded-xl border border-border bg-surface flex flex-col gap-3">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-secondary">
+                  {q.source}
+                </span>
+                <div
+                  lang={q.originalQuoteLang}
+                  class="pt-1 font-tibetan-scholarly text-base text-accent font-medium leading-[1.85]"
+                  set:html={q.originalQuoteHtml}
+                />
+                <div
+                  class="font-serif text-sm text-ink/90 leading-relaxed border-t border-border/60 pt-2.5"
+                  set:html={q.quoteHtml}
+                />
+              </article>
+            ))}
+          </div>
+        </details>
+      )
+    }
+  </section>
+
   <!-- Lineage Masters Archive (Balanced 3 + 2 Architecture) -->
   <div
     id="lineage-masters"
     class="flex flex-col gap-6 sm:gap-8 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div class="flex flex-col gap-2.5 pb-2">
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        Lineage Masters and Commentators
-      </h3>
-      <span
-        lang="bo"
-        class="font-tibetan text-sm sm:text-base text-accent font-bold block pt-0.5 leading-[1.6]"
-      >
-        བརྒྱུད་པའི་ཤིང་རྟའི་སྲོལ་འབྱེད་རྣམས་ཀྱི་མཛད་རྣམ།
-      </span>
-      <p class="text-sm sm:text-base text-muted leading-relaxed font-serif m-0 max-w-3xl pt-1">
-        Indian progenitors, translators, and Jonang omniscient masters who realized and codified the
-        unbroken transmission of the Shentong Great Madhyamaka.
-      </p>
-    </div>
+    <ChapterHeader
+      chapter="06 · Transmission Line"
+      title="Lineage Masters and Commentators"
+      tibetanTitle="བརྒྱུད་པའི་ཤིང་རྟའི་སྲོལ་འབྱེད་རྣམས་ཀྱི་མཛད་རྣམ།"
+      lede="Indian progenitors, translators, and Jonang omniscient masters who realized and codified the unbroken transmission of the Shentong Great Madhyamaka."
+    />
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
       {
@@ -363,7 +405,7 @@ const masters = [
             <div class="flex flex-col gap-2">
               <div class="flex justify-between items-start mb-1">
                 <div>
-                  <h4 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{m.name}</h4>
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{m.name}</h3>
                   {m.tibetanName && (
                     <span
                       lang="bo"
@@ -394,17 +436,11 @@ const masters = [
     id="dialectics-integration"
     class="surface-card p-6 sm:p-8 md:p-10 flex flex-col gap-5 border-l-4 border-l-accent scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div class="flex flex-col gap-2">
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        Integration of Dialectics & Kālacakra Completion Stage
-      </h3>
-      <span
-        lang="bo"
-        class="font-tibetan text-sm sm:text-base text-accent font-bold block pt-0.5 leading-[1.6]"
-      >
-        མཚན་ཉིད་དང་རྫོགས་རིམ་གྱི་ཟུང་འབྲེལ།
-      </span>
-    </div>
+    <ChapterHeader
+      chapter="07 · Practice Unity"
+      title="Integration of Dialectics & Kālacakra Completion Stage"
+      tibetanTitle="མཚན་ཉིད་དང་རྫོགས་རིམ་གྱི་ཟུང་འབྲེལ།"
+    />
     <p class="text-sm sm:text-base text-muted leading-relaxed m-0 font-serif">
       In the Jonang tradition, scholastic debate and deep yogic contemplation operate in inseparable
       tandem. Textual analysis of the Five Great Treatises and Buddhist epistemological logic (<GlossaryTerm

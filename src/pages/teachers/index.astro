@@ -3,10 +3,18 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BioCard from "../../components/BioCard.astro";
 import { TEACHERS } from "../../data/teachers";
+import { HISTORICAL_PROGENITORS, LINEAGE_HEAD } from "../../data/lineage";
+import ChapterHeader from "../../components/ui/ChapterHeader.astro";
+import MasterCard from "../../components/ui/MasterCard.astro";
 import GlossaryTerm from "../../components/ui/GlossaryTerm.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 
 import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
+
+const jetsunDampaBioHtml = [
+  ...LINEAGE_HEAD.narrativeParagraphs.map((p) => `<p>${p}</p>`),
+  `<p><strong>Key Pillars (${LINEAGE_HEAD.dates}):</strong> ${LINEAGE_HEAD.pillars.map((pillar) => `${pillar.kicker} — ${pillar.desc}`).join(" · ")}</p>`,
+].join("");
 ---
 
 <BaseLayout
@@ -94,8 +102,11 @@ import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
                   <span class="text-gold font-bold">•</span>
                   <span
                     ><strong>Dro Kālacakra Masters:</strong> Yumo Mikyö Dorje, <GlossaryTerm
+                      id="kunpang"
+                      class="text-white hover:text-gold border-gold/60">Kunpang Thukje Tsöndrü</GlossaryTerm
+                    >, <GlossaryTerm
                       id="dolpopa"
-                      class="text-white hover:text-gold border-gold/60">Dolpopa</GlossaryTerm
+                      class="text-white hover:text-gold border-gold/60">Dölpopa</GlossaryTerm
                     > & <GlossaryTerm
                       id="taranatha"
                       class="text-white hover:text-gold border-gold/60"
@@ -118,10 +129,18 @@ import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
             <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-4 pt-1 sm:pt-2">
               <a
-                href="#teachers-index"
+                href="#lineage-leadership"
                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold hover:bg-accent-secondary-hover text-ink font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-glow hover:-translate-y-1 active:scale-[0.97]"
               >
-                <span>Resident Masters</span>
+                <span>Historical & Exile Masters</span>
+                <span>↓</span>
+              </a>
+
+              <a
+                href="#teachers-index"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white hover:text-gold border border-white/25 hover:border-gold/60 font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all backdrop-blur-md active:scale-[0.97]"
+              >
+                <span>Resident Shimla Assembly</span>
                 <span>↓</span>
               </a>
 
@@ -199,19 +218,59 @@ import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
       </div>
     </section>
 
-    <div
+    <!-- Historical Progenitors & Supreme Exile Leadership -->
+    <section
+      id="lineage-leadership"
+      class="section-padding mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12 border-b border-border/60 reveal-on-scroll scroll-mt-24"
+    >
+      <ChapterHeader
+        chapter="I · Historical Progenitors & Supreme Head"
+        title="Founders & Exile Lineage Leadership"
+        tibetanTitle="སྔོན་བྱོན་རྒྱལ་བ་གོང་མ་དང་བཙན་བྱོལ་བསྟན་བདག"
+        lede="From the early Dro Kālacakra masters and omniscient Jonang patriarchs in Tibet to the 9th Khalkha Jetsun Dampa and Lama Jinpa Gyatso in Shimla."
+      />
+
+      <BioCard
+        id="jetsun-dampa"
+        img={LINEAGE_HEAD.portrait}
+        name={LINEAGE_HEAD.name}
+        tibetanName={LINEAGE_HEAD.tibetanName}
+        roles={["9th Jebtsundamba Khutuktu", "Jonang Supreme Head (1997–2012)"]}
+        bio={jetsunDampaBioHtml}
+        portraitAlt={LINEAGE_HEAD.portraitAlt}
+        headingTag="h3"
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          HISTORICAL_PROGENITORS.map((master) => (
+            <div id={master.id} class="scroll-mt-28 flex">
+              <MasterCard
+                dates={master.dates}
+                nameEn={master.nameEn}
+                nameBo={master.nameBo}
+                highlighted={Boolean(master.highlighted)}
+                bio={`${master.role}. ${master.bio}`}
+                class="w-full rounded-xl"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section
       id="teachers-index"
-      class="section-padding mx-auto flex w-full max-w-6xl flex-col gap-12 sm:gap-16 reveal-on-scroll"
+      class="section-padding mx-auto flex w-full max-w-6xl flex-col gap-12 sm:gap-16 reveal-on-scroll scroll-mt-24"
     >
       <!-- Filter Index for Resident Teachers -->
-      <div class="space-y-4 pt-4 sm:pt-8">
-        <div class="text-center">
-          <h2
-            class="text-3xl sm:text-4xl lg:text-5xl font-display text-ink font-normal leading-tight m-0"
-          >
-            Resident Abbots & Teachers
-          </h2>
-        </div>
+      <div class="space-y-6 pt-2">
+        <ChapterHeader
+          chapter="II · Resident Monastic Assembly"
+          title="Resident Abbots & Masters in Shimla"
+          tibetanTitle="རྟག་བརྟན་ཕུན་ཚོགས་ཆོས་གླིང་གི་མཁན་བླ་རྣམ་པ།"
+          lede="Lineage holders, former and current abbots, vajra masters, and geshes guiding monastic education and the Kālacakra three-year retreat at Sanjauli."
+        />
 
         <nav
           class="flex items-center justify-center border-t border-b border-border/40 py-5 sm:py-6"
@@ -220,6 +279,14 @@ import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
           <ul
             class="flex flex-wrap justify-center items-center gap-2 sm:gap-2.5 md:gap-3 text-sm text-ink/90 m-0 p-0"
           >
+            <li class="my-0 list-none">
+              <a
+                href="#jetsun-dampa"
+                class="inline-flex items-center justify-center rounded-full px-4 py-2 sm:py-2.5 min-h-[40px] bg-accent-secondary-subtle/70 hover:bg-surface border border-gold/50 hover:border-accent-secondary hover:text-accent-secondary transition-all text-xs sm:text-sm font-sans font-semibold text-ink shadow-xs hover:-translate-y-0.5"
+              >
+                {LINEAGE_HEAD.name}
+              </a>
+            </li>
             {
               TEACHERS.map((teacher) => (
                 <li class="my-0 list-none">
@@ -247,9 +314,10 @@ import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
             bio={teacher.bioHtml}
             id={teacher.id}
             portraitAlt={teacher.portraitAlt}
+            headingTag="h3"
           />
         ))
       }
-    </div>
+    </section>
   </main>
 </BaseLayout>

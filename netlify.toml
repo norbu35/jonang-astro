@@ -33,14 +33,20 @@
   force = true
 
 [[redirects]]
+  from = "/stats"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/telemetry"
-  to = "/stats"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/intelligence"
-  to = "/stats"
+  to = "/"
   status = 301
   force = true
 

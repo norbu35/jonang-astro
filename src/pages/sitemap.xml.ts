@@ -181,12 +181,6 @@ const entries: SitemapEntry[] = [
     ],
   },
   {
-    path: STATIC_PAGE_PATHS.stats,
-    changefreq: "monthly",
-    priority: "0.65",
-    lastmod: LAST_MODIFIED,
-  },
-  {
     path: STATIC_PAGE_PATHS.sitemap,
     changefreq: "monthly",
     priority: "0.5",

@@ -11,8 +11,9 @@ export default defineConfig({
     "/about-us": "/monastery",
     "/jonang-doctrine": "/doctrine",
     "/jonang-doctrine/beginners-introduction": "/introduction",
-    "/telemetry": "/stats",
-    "/intelligence": "/stats",
+    "/stats": "/",
+    "/telemetry": "/",
+    "/intelligence": "/",
   },
   integrations: [preact()],
   vite: {

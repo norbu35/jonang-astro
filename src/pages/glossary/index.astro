@@ -10,6 +10,14 @@ const terms = getAllGlossaryEntries();
 
 // Extract unique first letters for the alphabetical jump bar
 const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))).sort();
+
+const seenLetters = new Set<string>();
+const annotatedTerms = terms.map((term) => {
+  const firstLetter = term.termEn[0].toUpperCase();
+  const isFirstForLetter = !seenLetters.has(firstLetter);
+  if (isFirstForLetter) seenLetters.add(firstLetter);
+  return { term, firstLetter, isFirstForLetter };
+});
 ---
 
 <PageLayout
@@ -133,9 +141,7 @@ const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))
     <!-- Terminology Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" id="glossary-grid">
       {
-        terms.map((term) => {
-          const firstLetter = term.termEn[0].toUpperCase();
-          return (
+        annotatedTerms.map(({ term, firstLetter, isFirstForLetter }) => (
             <article
               id={term.id}
               data-term-id={term.id}
@@ -144,6 +150,9 @@ const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))
               data-search-corpus={`${term.termEn} ${term.termBo} ${term.wylie} ${term.termSkt || ""} ${term.aliases?.join(" ") || ""} ${term.shortDef} ${term.fullDef}`.toLowerCase()}
               class="glossary-card surface-card p-6 sm:p-7 rounded-2xl border border-border border-t-4 border-t-accent hover-lift flex flex-col justify-between h-full bg-surface shadow-xs scroll-mt-28 transition-all duration-300"
             >
+              {isFirstForLetter && (
+                <span id={`letter-${firstLetter}`} class="sr-only scroll-mt-28" aria-hidden="true" />
+              )}
               <div class="space-y-3">
                 {/* Card Header */}
                 <div class="flex items-baseline justify-between gap-2 border-b border-border/80 pb-3">
@@ -214,8 +223,7 @@ const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))
                 </div>
               )}
             </article>
-          );
-        })
+        ))
       }
     </div>
   </div>
@@ -331,14 +339,20 @@ const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))
       });
     });
 
-    // Handle hash anchoring with highlight flash
-    function handleAnchorHighlight() {
-      const hash = window.location.hash.slice(1);
+    // Handle hash anchoring (both `#term-id` and `#letter-X`) with filter auto-reset & highlight flash
+    function focusGlossaryHash(rawHash: string) {
+      const hash = rawHash.replace(/^#/, "");
       if (!hash) return;
-      const targetCard = document.getElementById(hash);
+
+      const targetEl = document.getElementById(hash);
+      const targetCard = targetEl?.classList.contains("glossary-card")
+        ? targetEl
+        : (targetEl?.closest(".glossary-card") as HTMLElement | null);
+
       if (targetCard) {
-        // If hidden by category filter, reset to "all" to reveal
-        if (targetCard.classList.contains("hidden")) {
+        if (currentCategory !== "all" || searchQuery.trim().length > 0 || targetCard.classList.contains("hidden")) {
+          if (searchInput) searchInput.value = "";
+          searchQuery = "";
           currentCategory = "all";
           updateCategoryButtons();
           filterCards();
@@ -350,7 +364,25 @@ const alphabet = Array.from(new Set(terms.map((t) => t.termEn[0].toUpperCase()))
           setTimeout(() => {
             targetCard.classList.remove("ring-2", "ring-accent", "ring-offset-4", "ring-offset-bg");
           }, 2500);
-        }, 100);
+        }, 80);
+      }
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>("#alphabet-bar a[href^='#letter-']").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href) return;
+        e.preventDefault();
+        if (window.location.hash !== href) {
+          history.replaceState(null, "", href);
+        }
+        focusGlossaryHash(href);
+      });
+    });
+
+    function handleAnchorHighlight() {
+      if (window.location.hash) {
+        focusGlossaryHash(window.location.hash);
       }
     }
 

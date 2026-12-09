@@ -1,6 +1,6 @@
 ---
-import Dharmachakra from "../icons/Dharmachakra.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
+import ChapterHeader from "../ui/ChapterHeader.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 
 const syllabusStages = [
@@ -37,7 +37,7 @@ const syllabusStages = [
     title: "Ritual Arts, Music & Completion Retreat",
     tibetan: "དཀྱིལ་ཆོག་དང་སྒྲུབ་པ།",
     curriculum:
-      "Sand mandala drafting, ritual instruments (dungchen, gyaling, nga, rolmo), chām mask dance, and the 3.5-year Kālacakra completion retreat.",
+      "Sand mandala drafting, ritual instruments (dungchen, gyaling, nga, rolmo), chām mask dance, and the ~3.5-year (lo gsum phyogs gsum) Kālacakra completion retreat.",
     focus: "Tantra & Realization",
   },
 ];
@@ -48,8 +48,8 @@ const sutraFoundations = [
     name: "Dudra (Collected Topics)",
     tibetan: "བསྡུས་གྲྭ།",
     duration: "2 Years",
-    mainText: "Bamda Gelek Gyatso’s Dudra",
-    partText: "Yongzin Rinpoche’s Text",
+    mainText: "Bamda Gelek Gyatso’s Dudra (1844–1904)",
+    partText: "Yongdzin Rinpoche’s Debate Primer",
     desc: "Foundational logic, definitions, classifications of phenomena, and formal Tibetan debating methodology.",
   },
   {
@@ -57,8 +57,8 @@ const sutraFoundations = [
     name: "Takrig (Signs & Reasoning)",
     tibetan: "རྟགས་རིགས།",
     duration: "1 Year",
-    mainText: "Tsoknyi Gyamtso’s Takrig",
-    partText: "Yongzin Rinpoche’s Text",
+    mainText: "Ngawang Tsoknyi Gyatso’s Takrig (1880–1940)",
+    partText: "Yongdzin Rinpoche’s Logic Primer",
     desc: "Classification of logical proofs, valid reasons, correct relationships, and fallacious arguments.",
   },
   {
@@ -66,8 +66,8 @@ const sutraFoundations = [
     name: "Lorig (Mind & Awareness)",
     tibetan: "བློ་རིག",
     duration: "1 Year",
-    mainText: "Bamda Gelek Gyatso’s Lorig",
-    partText: "Yongzin Rinpoche’s Text",
+    mainText: "Bamda Gelek Gyatso’s Lorig (1844–1904)",
+    partText: "Yongdzin Rinpoche’s Cognitive Primer",
     desc: "Epistemological study of consciousness, direct perception, inferential cognition, doubt, and cognitive errors.",
   },
 ];
@@ -178,25 +178,18 @@ const ritualArts = [
           >Culmination</span
         >
         <span class="text-2xl font-display font-bold text-ink block">3.5 Years</span>
-        <span class="text-xs text-muted block font-serif">Solitary Kālacakra Retreat</span>
+        <span class="text-xs text-muted block font-serif">3 Yrs, 3 Fortnights (~39 Mos)</span>
       </div>
     </div>
   </div>
 
   <!-- Interactive 18-Year Roadmap Timeline -->
   <div id="four-epochs" class="space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
-    <div class="flex items-center gap-3">
-      <Dharmachakra class="w-7 h-7 text-accent-secondary" />
-      <div>
-        <h3 class="text-2xl sm:text-3xl font-display text-ink m-0">The Four Academic Epochs</h3>
-        <span
-          lang="bo"
-          class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
-        >
-          བསླབ་གཞི་དུས་མཚམས་རིམ་པ་བཞི།
-        </span>
-      </div>
-    </div>
+    <ChapterHeader
+      chapter="01 · Progressive Syllabus"
+      title="The Four Academic Epochs"
+      tibetanTitle="བསླབ་གཞི་དུས་མཚམས་རིམ་པ་བཞི།"
+    />
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
       {
@@ -207,9 +200,9 @@ const ritualArts = [
                 <span class="font-bold text-accent">{s.stage}</span>
                 <span class="text-accent-secondary font-semibold font-mono">{s.years}</span>
               </div>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-ink leading-snug m-0">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink leading-snug m-0">
                 {s.title}
-              </h4>
+              </h3>
               <span
                 lang="bo"
                 class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
@@ -232,22 +225,20 @@ const ritualArts = [
     id="sutra-epistemology"
     class="surface-card p-6 sm:p-8 space-y-6 border-l-4 border-l-accent scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div>
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        Foundational Sūtra Epistemology: Logic, Mind & Dialectics
-      </h3>
-      <span
-        lang="bo"
-        class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
-      >
-        བསྡུས་གྲྭ་དང་ཚད་མའི་གཞུང་ལུགས།
-      </span>
-    </div>
+    <ChapterHeader
+      chapter="02 · Epistemology & Logic"
+      title="Foundational Sūtra Epistemology: Logic, Mind & Dialectics"
+      tibetanTitle="བསྡུས་གྲྭ་དང་ཚད་མའི་གཞུང་ལུགས།"
+    />
 
     <p class="text-sm sm:text-base text-muted leading-relaxed m-0 font-serif">
       Prior to undertaking the Five Great Treatises, students complete a four-year foundational
       sequence in logic, cognitive definitions, and debate methodology anchored in the canonical
-      textbooks of <GlossaryTerm id="bamda-gelek">Bamda Gelek Gyatso</GlossaryTerm>.
+      textbooks of <GlossaryTerm id="bamda-gelek">Bamda Gelek Gyatso</GlossaryTerm> (1844–1904) and his
+      principal disciple <strong>Ngawang Tsoknyi Gyatso</strong> (1880–1940), alongside classical
+      commentaries by Jonang luminaries such as <strong>Nyawon Kunga Pal</strong> and <strong
+        >Chogle Namgyal</strong
+      >.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 items-stretch">
@@ -259,7 +250,7 @@ const ritualArts = [
                 <span class="font-bold text-accent">Stage {item.sno}</span>
                 <span class="text-accent-secondary font-semibold font-mono">{item.duration}</span>
               </div>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{item.name}</h4>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{item.name}</h3>
               <span
                 lang="bo"
                 class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
@@ -295,17 +286,11 @@ const ritualArts = [
     id="five-treatises"
     class="surface-card p-6 sm:p-8 space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div>
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        The Five Great Treatises (<em>Gzhung Chen Bka' Pod Lnga</em>)
-      </h3>
-      <span
-        lang="bo"
-        class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
-      >
-        གཞུང་ཆེན་བཀའ་པོད་ལྔ།
-      </span>
-    </div>
+    <ChapterHeader
+      chapter="03 · Classical Canon"
+      title="The Five Great Treatises (Gzhung Chen Bka' Pod Lnga)"
+      tibetanTitle="གཞུང་ཆེན་བཀའ་པོད་ལྔ།"
+    />
 
     <p class="text-sm sm:text-base text-muted leading-relaxed m-0 font-serif">
       The scholastic core of the <GlossaryTerm id="shedra">shedra</GlossaryTerm> curriculum comprises
@@ -315,7 +300,8 @@ const ritualArts = [
       >, <GlossaryTerm id="madhyamaka">the Middle Way (Madhyamaka)</GlossaryTerm>, <GlossaryTerm
         id="abhidharma">phenomenology (Abhidharma)</GlossaryTerm
       >, and <GlossaryTerm id="vinaya">monastic discipline (Vinaya)</GlossaryTerm>, studied through
-      traditional loose-leaf <GlossaryTerm id="pecha">pecha</GlossaryTerm> folios.
+      traditional loose-leaf <GlossaryTerm id="pecha">pecha</GlossaryTerm> folios and commentaries by
+      <strong>Nyawon Kunga Pal</strong>, <strong>Chogle Namgyal</strong>, and <strong>Dölpopa</strong>.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
@@ -329,7 +315,7 @@ const ritualArts = [
           >
             <div class="flex flex-col gap-1.5">
               <div class="flex justify-between items-start gap-2 mb-1">
-                <h4 class="font-display text-base sm:text-lg font-bold text-ink m-0">{t.title}</h4>
+                <h3 class="font-display text-base sm:text-lg font-bold text-ink m-0">{t.title}</h3>
                 <span
                   lang="bo"
                   class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold shrink-0 pt-0.5 leading-[1.6]"
@@ -348,17 +334,11 @@ const ritualArts = [
 
   <!-- Liturgical Arts & Instruments -->
   <div id="ritual-arts" class="space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
-    <div>
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        Liturgical Arts and Ritual Music
-      </h3>
-      <span
-        lang="bo"
-        class="text-sm sm:text-base font-tibetan text-accent font-bold block pt-1 leading-[1.6]"
-      >
-        ཆོ་ག་ཕྱག་ལེན་དང་རོལ་མོའི་རིག་གནས།
-      </span>
-    </div>
+    <ChapterHeader
+      chapter="04 · Sacred Arts"
+      title="Liturgical Arts and Ritual Music"
+      tibetanTitle="ཆོ་ག་ཕྱག་ལེན་དང་རོལ་མོའི་རིག་གནས།"
+    />
 
     <p class="text-sm sm:text-base text-muted leading-relaxed m-0 font-serif">
       Complementing philosophical debate, monks master sacred tantric arts including ritual dance (<GlossaryTerm
@@ -373,7 +353,7 @@ const ritualArts = [
           <div class="p-6 rounded-xl bg-surface border border-border flex flex-col justify-between gap-2 shadow-xs hover-lift h-full">
             <div class="flex flex-col gap-1.5">
               <div class="flex justify-between items-center mb-1">
-                <h4 class="font-display text-base sm:text-lg font-bold text-ink m-0">{art.name}</h4>
+                <h3 class="font-display text-base sm:text-lg font-bold text-ink m-0">{art.name}</h3>
               </div>
               <span
                 lang="bo"
@@ -396,12 +376,14 @@ const ritualArts = [
   >
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h3 class="text-2xl sm:text-3xl font-display text-ink m-0">3.5-Year Kālacakra Retreat</h3>
+        <h2 class="text-2xl sm:text-3xl font-display text-ink m-0">
+          Three-Year, Three-Fortnight Kālacakra Retreat (~3.5 Years)
+        </h2>
         <span
           lang="bo"
           class="text-base sm:text-lg font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
         >
-          དུས་འཁོར་ལོ་ལོ་གསུམ་ཕྱོགས་གསུམ་གྱི་སྒྲུབ་པ།
+          དུས་འཁོར་ལོ་གསུམ་ཕྱོགས་གསུམ་གྱི་སྒྲུབ་པ།
         </span>
       </div>
       <a

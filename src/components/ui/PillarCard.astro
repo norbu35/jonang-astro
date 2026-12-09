@@ -8,14 +8,44 @@ interface Props {
   class?: string;
 }
 
-const { title, tibetanTitle, kicker, description, class: className = "" } = Astro.props;
+const {
+  title,
+  tibetanTitle,
+  kicker,
+  accent = "neutral",
+  description,
+  class: className = "",
+} = Astro.props;
+
+const ACCENT_STYLES: Record<
+  NonNullable<Props["accent"]>,
+  { border: string; kicker: string }
+> = {
+  accent: { border: "border-t-4 border-t-accent", kicker: "text-accent" },
+  gold: { border: "border-t-4 border-t-gold", kicker: "text-accent-secondary" },
+  secondary: { border: "border-t-4 border-t-accent-secondary", kicker: "text-accent-secondary" },
+  neutral: { border: "", kicker: "text-muted" },
+};
+
+const accentStyle = ACCENT_STYLES[accent];
 ---
 
-<div class:list={["p-6 flex flex-col justify-between border border-border bg-surface", className]}>
+<div
+  class:list={[
+    "p-6 flex flex-col justify-between border border-border bg-surface",
+    accentStyle.border,
+    className,
+  ]}
+>
   <div class="flex flex-col gap-2">
     {
       kicker && (
-        <span class="text-xs sm:text-sm font-mono font-bold text-muted uppercase tracking-widest">
+        <span
+          class:list={[
+            "text-xs sm:text-sm font-mono font-bold uppercase tracking-widest",
+            accentStyle.kicker,
+          ]}
+        >
           {kicker}
         </span>
       )

@@ -266,10 +266,20 @@ export function getPageSpecificSchema(
   if (clean === "teachers") {
     const historicalMasters = [
       {
+        name: "Kunpang Thukje Tsöndrü",
+        alternateName: "ཀུན་སྤངས་ཐུགས་རྗེ་བརྩོན་འགྲུས།",
+        birthDate: "1243",
+        deathDate: "1313",
+        url: `${SITE_URL}/teachers#kunpang`,
+        description:
+          "Unified seventeen Dro Kālacakra transmission currents and founded Jomonang Monastery (1294).",
+      },
+      {
         name: "Dölpopa Sherab Gyaltsen",
         alternateName: "དོལ་པོ་པ་ཤེས་རབ་རྒྱལ་མཚན།",
         birthDate: "1292",
         deathDate: "1361",
+        url: `${SITE_URL}/teachers#dolpopa`,
         description: "The Omniscient Buddha from Dölpo, formulator of Shentong Madhyamaka.",
         sameAs: "https://en.wikipedia.org/wiki/Dolpopa_Sherab_Gyaltsen",
       },
@@ -278,6 +288,7 @@ export function getPageSpecificSchema(
         alternateName: "རྗེ་བཙུན་ཏཱ་ར་ནཱ་ཐ།",
         birthDate: "1575",
         deathDate: "1635",
+        url: `${SITE_URL}/teachers#taranatha`,
         description: "Paramount Jonang historian, scholar, and master of Kālacakra Tantra.",
         sameAs: "https://en.wikipedia.org/wiki/Taranatha",
       },
@@ -286,8 +297,16 @@ export function getPageSpecificSchema(
         alternateName: "འཇམ་དཔལ་རྣམ་གྲོལ་ཆོས་ཀྱི་རྒྱལ་མཚན།",
         birthDate: "1933",
         deathDate: "2012",
+        url: `${SITE_URL}/teachers#jetsun-dampa`,
         description: "Appointed head of the Jonang tradition in exile by H.H. the 14th Dalai Lama.",
         sameAs: "https://en.wikipedia.org/wiki/Jampel_Namdrol_Ch%C3%B6kyi_Gyaltsen",
+      },
+      {
+        name: "Lama Jinpa Gyatso",
+        alternateName: "བླ་མ་སྦྱིན་པ་རྒྱ་མཚོ།",
+        url: `${SITE_URL}/teachers#lama-jinpa`,
+        description:
+          "Established Sangye Choeling Monastery in Sanjauli, Shimla (1962–1963) and offered it to H.H. the 14th Dalai Lama in 1990.",
       },
     ];
 
@@ -398,21 +417,6 @@ export function getPageSpecificSchema(
 
   if (clean === "sitemap") {
     return [];
-  }
-
-  if (clean === "stats") {
-    return [
-      {
-        "@type": "Dataset",
-        "@id": `${SITE_URL}/stats#dataset`,
-        name: "Global Sangha Readership & Geographic Reach",
-        description:
-          "Aggregate, privacy-preserving readership summary across nations, cities, and doctrinal routes on jonang.in.",
-        creator: { "@id": MONASTERY_ID },
-        url: `${SITE_URL}/stats`,
-        isAccessibleForFree: true,
-      },
-    ];
   }
 
   return [];

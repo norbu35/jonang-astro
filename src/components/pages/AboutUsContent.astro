@@ -3,31 +3,37 @@ import { Image } from "astro:assets";
 import Dharmachakra from "../icons/Dharmachakra.astro";
 import VideoFeature from "../VideoFeature.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
+import ChapterHeader from "../ui/ChapterHeader.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 import { FEATURED_VIDEOS } from "../../data/videos";
 
 import entranceImage from "../../assets/images/main-entrance.webp";
 
-const dalaiLamaVisits = [
+const institutionalMilestones = [
   {
-    year: "1990",
-    event: "Naming & Consecration",
-    desc: "His Holiness formally bestows the title 'Main Jonang Takten Phuntsok Choeling', establishing it as the official seat in exile.",
+    year: "1962 – 1963",
+    event: "Sangye Choeling Founded",
+    desc: "Rebgong meditation master Lama Jinpa Gyatso establishes the original hermitage of Sangye Choeling atop the Sanjauli ridge in Shimla.",
   },
   {
-    year: "1997",
-    event: "Prayer Assembly Blessing",
-    desc: "Presided over extensive liturgical assemblies and gave advice on preserving the unique Dro lineage transmissions.",
+    year: "July 6, 1990",
+    event: "Consecration & Bestowal of Name",
+    desc: "On his 55th birthday, Lama Jinpa Gyatso offers the monastery to H.H. the 14th Dalai Lama, who consecrates and names it Main Jonang Takten Phuntsok Choeling.",
   },
   {
-    year: "2002",
-    event: "Kalachakra Empowerment",
-    desc: "Conferred the Kālacakra initiation, affirming the monastery's custodianship of the completion-stage yogas in exile.",
+    year: "1997 – 2000",
+    event: "9th Jetsun Dampa & Inauguration",
+    desc: "His Holiness appoints the 9th Khalkha Jetsun Dampa as exile lineage head (1997), followed by the monastery inauguration (April 1998) and formal designation (May 2000).",
   },
   {
-    year: "2013",
-    event: "Monlam World Peace Prayer",
-    desc: "Blessed the international Jonang Monlam Chenmo assembly for world harmony, lineage longevity, and ethical education.",
+    year: "June 12, 2002",
+    event: "Dalai Lama Sanjauli Teachings",
+    desc: "His Holiness visits the Shimla seat and imparts doctrinal instructions on the Jonang Hundred Guidance Principles (Jo nang khrid brgya) and Kālacakra path.",
+  },
+  {
+    year: "March 18, 2014",
+    event: "Official Visit & Lineage Support",
+    desc: "Returns to Main Jonang Monastery to address the sangha, bless the assembly, and voice support for Jonang's institutional standing alongside its sister schools.",
   },
 ];
 
@@ -48,7 +54,7 @@ const abbots = [
     years: "2014 – 2019",
     name: "Geshe Kunga Tsamchung",
     role: "3rd Lineage Abbot",
-    note: "Directed monastic education, liturgical disciplines, 3.5-year dark retreat cycles, and community welfare during a period of steady growth.",
+    note: "Directed monastic education, liturgical disciplines, the traditional three-year, three-fortnight (~3.5-year) Kālacakra retreat cycles, and community welfare during steady growth.",
   },
   {
     years: "2019 – Present",
@@ -77,8 +83,8 @@ const weeklyPrayers = [
     day: "Wednesday",
     prayers: "Noble Tārā (Drolma), Sitātapatrā (Dukar) & Dharmapāla Tsokchod",
     purpose:
-      "Averting hindrances, protective deity supplications (Mahākāla & Palden Lhamo), and compassionate activity.",
-    tibetan: "སྒྲོལ་མ། གདུགས་དཀར། མགོན་པོ་དང་དཔལ་ལྡན་ལྷ་མོའི་ཚོགས་མཆོད།",
+      "Averting hindrances, protective deity supplications (Raudrāntaka Mahākāla / Gonpo Trakshe & Palden Lhamo), and compassionate activity.",
+    tibetan: "སྒྲོལ་མ། གདུགས་དཀར། མགོན་པོ་དྲག་ཤེད་དང་དཔལ་ལྡན་ལྷ་མོའི་ཚོགས་མཆོད།",
   },
   {
     day: "Thursday",
@@ -96,10 +102,10 @@ const weeklyPrayers = [
   },
   {
     day: "Weekend",
-    prayers: "Jonang Monlam Chenmo & Shedra Dialectical Debating",
+    prayers: "Weekly Aspiration Prayers (Smon lam) & Shedra Dialectical Debate",
     purpose:
-      "Universal peace aspiration prayers, Kalachakra protective mantras, and rigorous evening debate assemblies.",
-    tibetan: "ཇོ་ནང་སྨོན་ལམ་ཆེན་མོ་དང་རྩོད་པ།",
+      "Universal peace aspiration prayers, Kālacakra protective mantras, and rigorous evening shedra debate assemblies.",
+    tibetan: "སྨོན་ལམ་དང་བཤད་གྲྭའི་རྩོད་པ།",
   },
 ];
 
@@ -117,10 +123,10 @@ const annualActivities = [
     desc: "Solemn prayer festival commemorating the life, realization, and legacy of the 9th Khalkha Jetsun Dampa, spiritual head of the Jonang lineage.",
   },
   {
-    tibetanDate: "First Month (13th – 15th Days)",
+    tibetanDate: "First Month (Chötrul Dawa · 13th–15th Days)",
     gregorian: "Chötrul Düchen Days",
     event: "Tripiṭaka Chanting (Kangyur Recitation)",
-    desc: "The monastic assembly reads the 108 volumes of the canonical Kangyur in unison over three continuous days.",
+    desc: "Culminating on Chötrul Düchen (15th day, Days of Miracles), the monastic assembly recites the 108 volumes of the canonical Kangyur in unison.",
   },
   {
     tibetanDate: "Fourth Month (15th Day)",
@@ -149,11 +155,11 @@ const annualActivities = [
     id="monastery-overview"
     class="surface-card p-6 sm:p-8 md:p-10 space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <h2
-      class="text-2xl sm:text-3xl md:text-4xl font-display text-ink font-normal leading-tight m-0"
-    >
-      Preserving Lineage, Scholarship, and Contemplative Practice
-    </h2>
+    <ChapterHeader
+      chapter="01 · Sanctuary Foundation"
+      title="Preserving Lineage, Scholarship, and Contemplative Practice"
+      tibetanTitle="དགོན་གནས་བྱུང་རབས་དང་འཛིན་སྐྱོང་།"
+    />
 
     <p class="lead text-base sm:text-lg text-muted font-serif leading-relaxed m-0">
       Main Jonang Takten Phuntsok Choeling in Sanjauli, Shimla, serves as the central seat of the
@@ -164,15 +170,15 @@ const annualActivities = [
     </p>
 
     <p class="text-ink leading-relaxed text-sm sm:text-base font-serif m-0">
-      The monastery's origins trace back to the late 1960s through the tireless efforts of Lama
-      Jinpa Gyatso and the foresight of <GlossaryTerm id="kalu-rinpoche"
+      Founded as Sangye Choeling in 1962–1963 through the devotion of <GlossaryTerm id="lama-jinpa"
+        >Lama Jinpa Gyatso</GlossaryTerm
+      > of Rebgong, Amdo, the sanctuary was offered on July 6, 1990 to His Holiness the 14th Dalai
+      Lama, who consecrated it as <em>Main Jonang Takten Phuntsok Choeling</em>—the official seat of
+      the Jonang lineage in exile. It flourished under the supreme guidance of <GlossaryTerm
+        id="jetsun-dampa">H.H. the 9th Khalkha Jetsun Dampa Jampal Namdrol Chökyi Gyaltsen</GlossaryTerm
+      > (1933–2012), while contemporaries such as <GlossaryTerm id="kalu-rinpoche"
         >Kyabje Kalu Rinpoche</GlossaryTerm
-      >. In 1990, His Holiness the 14th Dalai Lama formally bestowed its enduring title—<em
-        >Main Jonang Takten Phuntsok Choeling</em
-      >—establishing it as a recognized home of monastic education. The monastery later developed
-      under the spiritual guidance of the <GlossaryTerm id="jetsun-dampa"
-        >9th Khalkha Jetsun Dampa Jampal Namdrol Chokyi Gyaltsen</GlossaryTerm
-      >, head of the Jonang tradition until his passing in 2012.
+      > safeguarded Jonang Kālacakra and Shentong transmissions worldwide.
     </p>
   </div>
 </div>
@@ -205,35 +211,36 @@ const annualActivities = [
     </div>
 
     <div class="flex flex-col gap-4">
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">Sanjauli, Shimla</h3>
+      <h2 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">Sanjauli, Shimla</h2>
       <p class="text-sm sm:text-base text-muted leading-relaxed font-serif m-0">
         Located in Sanjauli, Shimla (Himachal Pradesh, India), the monastery complex includes a main
         prayer hall (lhakhang), classrooms for the eighteen-year <GlossaryTerm id="shedra"
           >shedra</GlossaryTerm
-        >, a library of classical canonical texts, and retreat quarters for three-year Kālacakra <GlossaryTerm
-          id="mun-khang">dark retreat</GlossaryTerm
-        > practice.
+        >, a library of classical canonical texts, and retreat quarters for the traditional three-year,
+        three-fortnight Kālacakra <GlossaryTerm id="mun-khang">dark retreat</GlossaryTerm> practice.
       </p>
     </div>
   </div>
 
-  <!-- Historical Milestones: Four Visits of Dalai Lama -->
+  <!-- Institutional Milestones & Dalai Lama Visits -->
   <div
     id="dalai-lama-visits"
     class="surface-card p-6 sm:p-8 flex flex-col gap-6 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-      Four Historic Visits of His Holiness the 14th Dalai Lama
-    </h3>
+    <ChapterHeader
+      chapter="03 · Sanctuary Chronicles"
+      title="Founding Milestones & Visits of His Holiness the 14th Dalai Lama"
+      tibetanTitle="༸རྒྱལ་དབང་ཐམས་ཅད་མཁྱེན་པའི་ཆིབས་བསྒྱུར་དང་དགོན་གནས་བྱུང་རབས།"
+    />
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 pt-2">
       {
-        dalaiLamaVisits.map((v) => (
+        institutionalMilestones.map((v) => (
           <div class="p-5 rounded-xl bg-surface-subtle border border-border flex flex-col gap-2 hover-lift">
-            <span class="text-xl sm:text-2xl font-display font-bold text-accent block">
+            <span class="text-lg sm:text-xl font-display font-bold text-accent block">
               {v.year}
             </span>
-            <h4 class="font-display text-base font-bold text-ink m-0">{v.event}</h4>
+            <h3 class="font-display text-base font-bold text-ink m-0">{v.event}</h3>
             <p class="text-sm text-muted leading-relaxed m-0 font-serif">{v.desc}</p>
           </div>
         ))
@@ -244,10 +251,10 @@ const annualActivities = [
   <!-- Monastic Abbots Lineage Timeline -->
   <div id="abbots-lineage" class="flex flex-col gap-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
     <div class="flex items-center gap-3">
-      <Dharmachakra class="w-7 h-7 text-accent-secondary" />
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
+      <Dharmachakra class="w-7 h-7 text-accent-secondary shrink-0" />
+      <h2 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
         Succession of Lineage Abbots (Khenpo Rinpoches)
-      </h3>
+      </h2>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -258,13 +265,23 @@ const annualActivities = [
               <span class="text-xs font-mono font-bold text-accent uppercase tracking-wider block">
                 {abbot.years}
               </span>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{abbot.name}</h4>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{abbot.name}</h3>
               <span class="badge badge-neutral text-caption self-start mt-0.5">{abbot.role}</span>
               <p class="text-sm text-muted leading-relaxed font-serif m-0 pt-1">{abbot.note}</p>
             </div>
           </div>
         ))
       }
+    </div>
+
+    <div>
+      <a
+        href={`${STATIC_PAGE_PATHS.teachers}#jetsun-dampa`}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+      >
+        <span>Read full biographies of H.H. 9th Jetsun Dampa, Lama Jinpa Gyatso & Abbots</span>
+        <span>→</span>
+      </a>
     </div>
   </div>
 
@@ -273,9 +290,11 @@ const annualActivities = [
     id="resident-sangha"
     class="surface-card p-6 sm:p-8 md:p-10 space-y-6 border-l-4 border-l-accent-secondary scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-      Resident Sangha Demographics
-    </h3>
+    <ChapterHeader
+      chapter="05 · Resident Assembly"
+      title="Resident Sangha Demographics"
+      tibetanTitle="དགོན་སྡེའི་དགེ་འདུན་འདུས་སྡེ།"
+    />
 
     <p class="text-sm sm:text-base text-muted leading-relaxed font-serif m-0">
       The monastery provides lodging, healthcare, and monastic education for approximately <strong
@@ -286,16 +305,19 @@ const annualActivities = [
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
       <div class="p-5 rounded-xl bg-surface-subtle border border-border flex flex-col gap-2">
         <span class="text-2xl font-display font-bold text-accent block">~70 Monks</span>
-        <h4 class="font-display text-base sm:text-lg font-bold text-ink m-0">Assam & Mon Tawang</h4>
+        <h3 class="font-display text-base sm:text-lg font-bold text-ink m-0">
+          Mon Tawang, Assam & Border Regions
+        </h3>
         <p class="text-sm text-muted leading-relaxed font-serif m-0">
-          Students from Himalayan border communities enrolled in primary education and the
+          Students from Himalayan and Trans-Himalayan communities—including Mon Tawang (Arunachal
+          Pradesh), Assam, Pemako, Spiti, and Dolpo—enrolled in primary education and the
           eighteen-year shedra syllabus.
         </p>
       </div>
 
       <div class="p-5 rounded-xl bg-surface-subtle border border-border flex flex-col gap-2">
         <span class="text-2xl font-display font-bold text-accent-secondary block">~30 Monks</span>
-        <h4 class="font-display text-base sm:text-lg font-bold text-ink m-0">Mongolia</h4>
+        <h3 class="font-display text-base sm:text-lg font-bold text-ink m-0">Mongolia</h3>
         <p class="text-sm text-muted leading-relaxed font-serif m-0">
           Monks continuing the historical affiliation established under Jetsun Tāranātha and
           Zanabazar, including 12 students under full monastic care.
@@ -304,9 +326,9 @@ const annualActivities = [
 
       <div class="p-5 rounded-xl bg-surface-subtle border border-border flex flex-col gap-2">
         <span class="text-2xl font-display font-bold text-accent-tertiary block">~20 Monks</span>
-        <h4 class="font-display text-base sm:text-lg font-bold text-ink m-0">
+        <h3 class="font-display text-base sm:text-lg font-bold text-ink m-0">
           Tibet Lineage Scholars
-        </h4>
+        </h3>
         <p class="text-sm text-muted leading-relaxed font-serif m-0">
           Scholars from eastern Tibet (Amdo and Kham) who oversee philosophical instruction in
           Shentong Madhyamaka and Kālacakra ritual liturgy.
@@ -320,15 +342,18 @@ const annualActivities = [
     id="weekly-schedule"
     class="surface-card p-6 sm:p-8 space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-      Weekly Liturgical Assembly
-    </h3>
+    <ChapterHeader
+      chapter="06 · Weekly Schedule"
+      title="Weekly Liturgical Assembly"
+      tibetanTitle="གཟའ་འཁོར་རེ་རེའི་ཞལ་འདོན་དང་རྩོད་པ།"
+    />
 
     <p class="text-sm sm:text-base text-muted font-serif m-0">
       The resident sangha conducts communal liturgies according to the monastic calendar, including
       the severing of ego-grasping through Machik Labdrön’s <GlossaryTerm id="chod"
         >Chöd</GlossaryTerm
-      > praxis, the Dro transmission of the Kālacakra liturgy, and weekend dialectical debates.
+      > praxis, the Dro transmission of the Kālacakra liturgy, weekly aspiration prayers, and
+      shedra dialectical debates.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
@@ -339,9 +364,9 @@ const annualActivities = [
               <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent">
                 {w.day}
               </span>
-              <h4 class="font-display text-base sm:text-lg font-bold text-ink leading-snug m-0">
+              <h3 class="font-display text-base sm:text-lg font-bold text-ink leading-snug m-0">
                 {w.prayers}
-              </h4>
+              </h3>
               <span
                 lang="bo"
                 class="text-sm sm:text-base font-tibetan text-accent-secondary font-bold block pt-1 leading-[1.6]"
@@ -360,20 +385,21 @@ const annualActivities = [
 
   <!-- Annual Religious Activities -->
   <div id="annual-monlam" class="flex flex-col gap-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
-    <div class="flex flex-col gap-2">
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        Annual Ceremonies and Monlam Assemblies
-      </h3>
-      <p class="text-sm sm:text-base text-muted font-serif m-0">
-        Major liturgical observances, monlam prayer festivals, and sacred anniversaries conducted
-        according to the Tibetan lunar calendar, marked by 24-hour circumambulations (<GlossaryTerm
-          id="kora"><em>kora</em></GlossaryTerm
-        >), continuous <GlossaryTerm id="mar-me">butter lamp offerings</GlossaryTerm>, and the
-        construction of consecrated sand mandalas (<GlossaryTerm id="dul-tshon"
-          ><em>rdul tshon</em></GlossaryTerm
-        >).
-      </p>
-    </div>
+    <ChapterHeader
+      chapter="07 · Annual Observances"
+      title="Annual Ceremonies and Monlam Assemblies"
+      tibetanTitle="ལོ་འཁོར་དུས་ཆེན་ཁག་དང་སྨོན་ལམ་ཆེན་མོ།"
+    />
+
+    <p class="text-sm sm:text-base text-muted font-serif m-0">
+      Major seasonal festivals—culminating in the annual Jonang Monlam Chenmo world peace prayer
+      assembly—and sacred anniversaries marked by 24-hour circumambulations (<GlossaryTerm
+        id="kora"><em>kora</em></GlossaryTerm
+      >), continuous <GlossaryTerm id="mar-me">butter lamp offerings</GlossaryTerm>, and the
+      construction of consecrated sand mandalas (<GlossaryTerm id="dul-tshon"
+        ><em>rdul tshon</em></GlossaryTerm
+      >).
+    </p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {
@@ -383,7 +409,7 @@ const annualActivities = [
               <span class="text-xs font-mono font-bold text-accent uppercase tracking-wider block">
                 {a.tibetanDate}
               </span>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{a.event}</h4>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink m-0">{a.event}</h3>
               <span class="badge badge-neutral text-caption-xs self-start mt-0.5">
                 {a.gregorian}
               </span>
@@ -400,15 +426,12 @@ const annualActivities = [
     id="study-and-support"
     class="surface-card p-6 sm:p-8 space-y-6 border-l-4 border-l-accent scroll-mt-[calc(var(--header-h)+4.5rem)]"
   >
-    <div class="space-y-2">
-      <h3 class="text-2xl sm:text-3xl font-display text-ink font-normal m-0">
-        Monastic Study and Support
-      </h3>
-      <p class="text-sm sm:text-base text-muted leading-relaxed m-0 font-serif">
-        Detailed documentation of the eighteen-year shedra syllabus, teacher biographies, and
-        monastic sponsorship.
-      </p>
-    </div>
+    <ChapterHeader
+      chapter="08 · Further Exploration"
+      title="Monastic Study and Support"
+      tibetanTitle="བཤད་གྲྭའི་སློབ་གཉེར་དང་ཞབས་འདེགས།"
+      lede="Detailed documentation of the eighteen-year shedra syllabus, teacher biographies, and monastic sponsorship."
+    />
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
       <a
@@ -419,11 +442,11 @@ const annualActivities = [
           <span class="text-xs font-mono font-bold text-accent uppercase tracking-wider block"
             >Curriculum</span
           >
-          <h4
+          <h3
             class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition-colors m-0"
           >
             18-Year Syllabus →
-          </h4>
+          </h3>
           <p class="text-sm text-muted leading-relaxed m-0 font-serif">
             Tibetan grammar, Pramāṇa epistemology, the Five Great Treatises, and monastic ritual
             arts.
@@ -445,14 +468,14 @@ const annualActivities = [
             class="text-xs font-mono font-bold text-accent-secondary uppercase tracking-wider block"
             >Lineage</span
           >
-          <h4
+          <h3
             class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-accent-secondary transition-colors m-0"
           >
-            Resident Masters →
-          </h4>
+            Lineage & Teachers →
+          </h3>
           <p class="text-sm text-muted leading-relaxed m-0 font-serif">
-            Biographies and historical succession of the supreme lineage heads, abbots, and resident
-            teachers.
+            Biographies and historical succession of supreme lineage heads, founders, and resident
+            abbots.
           </p>
         </div>
         <span
@@ -471,11 +494,11 @@ const annualActivities = [
             class="text-xs font-mono font-bold text-accent-tertiary uppercase tracking-wider block"
             >Sponsorship</span
           >
-          <h4
+          <h3
             class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-accent-tertiary transition-colors m-0"
           >
             Monastic Giving →
-          </h4>
+          </h3>
           <p class="text-sm text-muted leading-relaxed m-0 font-serif">
             Information on meal sponsorship, healthcare funds, study materials, and direct bank wire
             transfers.

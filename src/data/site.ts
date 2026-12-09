@@ -10,7 +10,7 @@ export const SITE_METADATA = {
   keywords:
     "Jonang, Tibetan Buddhism, Kalachakra, Shentong, Shimla monastery, Dolpopa, Taranatha, Vajrayoga, Tibetan Monastery India",
   siteUrl: "https://jonang.in",
-  lastModified: "2026-12-07",
+  lastModified: "2026-12-09",
   locationBadge: "Sanjauli, Shimla",
 
   contact: {
@@ -40,8 +40,12 @@ export const SITE_METADATA = {
   sameAs: [],
 
   blessing: {
-    mantra: "OṂ ĀḤ HŪṂ HOḤ HA KṢA MA LA VA RA YA SVĀHĀ",
-    tibetanMantra: "༄༅། ཨོཾ་ཨཱཿཧཱུྃ་ཧོཿ ཧ་ཀྵ་མ་ལ་ཝ་ར་ཡ་སྭཱ་ཧཱ།",
+    mantra: "OṂ HKṢMLVRYAṂ SVĀHĀ · OṂ ĀḤ HŪṂ HOḤ HAṂ KṢA MA LA VA RA YA SVĀHĀ",
+    tibetanMantra: "༄༅། ཨོཾ་ཧྐྵྨླྺྼྻྃ་སྭཱ་ཧཱ། · ཨོཾ་ཨཱཿཧཱུྃ་ཧོཿ ཧཾ་ཀྵ་མ་ལ་ཝ་ར་ཡ་སྭཱ་ཧཱ།",
+    monogramMantra: "OṂ HKṢMLVRYAṂ SVĀHĀ",
+    monogramTibetanMantra: "ཨོཾ་ཧྐྵྨླྺྼྻྃ་སྭཱ་ཧཱ།",
+    heartMantra: "OṂ ĀḤ HŪṂ HOḤ HAṂ KṢA MA LA VA RA YA SVĀHĀ",
+    heartTibetanMantra: "ཨོཾ་ཨཱཿཧཱུྃ་ཧོཿ ཧཾ་ཀྵ་མ་ལ་ཝ་ར་ཡ་སྭཱ་ཧཱ།",
     tibetanMantraPrefix: "༄༅།",
     text: "Through the virtue of the glorious Kālacakra, may obstacles and discord be pacified, may the definitive Dharma flourish, and may all sentient beings attain supreme awakening.",
   },
