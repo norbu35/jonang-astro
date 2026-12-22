@@ -24,13 +24,21 @@ const SITE_URL = SITE_METADATA.siteUrl;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const MONASTERY_ID = `${SITE_URL}/#monastery`;
 
+/** Normalize Astro route pathname (strip trailing slash and `.html` emitted under build.format: "file"). */
+export function normalizeRoutePath(pathname: string): string {
+  if (!pathname || pathname === "/") return "/";
+  const clean = pathname
+    .replace(/^\/+/, "")
+    .replace(/\/+$/, "")
+    .replace(/\.html$/, "");
+  if (!clean || clean === "index") return "/";
+  return `/${clean}`;
+}
+
 /** Build a normalized canonical URL with no trailing slash (except root `/`). */
 export function buildCanonicalUrl(pathname: string, siteUrl: string = SITE_URL): string {
-  if (!pathname || pathname === "/") {
-    return `${siteUrl}/`;
-  }
-  const clean = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
-  return `${siteUrl}/${clean}`;
+  const normalized = normalizeRoutePath(pathname);
+  return `${siteUrl}${normalized}`;
 }
 
 function buildVideoObjectSchema(video: FeaturedVideoMeta, pageUrl: string) {
@@ -424,12 +432,13 @@ export function getPageSpecificSchema(
 
 /** Assemble the complete Schema.org `@graph` payload for a rendered page. */
 export function buildPageJsonLd(input: PageJsonLdInput) {
-  const clean = input.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  const normalizedPath = normalizeRoutePath(input.pathname);
+  const clean = normalizedPath.replace(/^\/+/, "");
   const globalGraph = getGlobalKnowledgeGraph();
   const breadcrumbSchema = input.breadcrumbs
     ? getBreadcrumbSchema(input.breadcrumbs, input.canonicalUrl)
     : null;
-  const pageSchemas = getPageSpecificSchema(input.pathname, {
+  const pageSchemas = getPageSpecificSchema(normalizedPath, {
     canonicalUrl: input.canonicalUrl,
     imageUrl: input.imageUrl,
     modifiedTime: input.modifiedTime,

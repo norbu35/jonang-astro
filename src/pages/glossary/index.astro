@@ -142,92 +142,99 @@ const annotatedTerms = terms.map((term) => {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" id="glossary-grid">
       {
         annotatedTerms.map(({ term, firstLetter, isFirstForLetter }) => (
-            <article
-              id={term.id}
-              data-term-id={term.id}
-              data-category={term.category}
-              data-first-letter={firstLetter}
-              data-search-corpus={`${term.termEn} ${term.termBo} ${term.wylie} ${term.termSkt || ""} ${term.aliases?.join(" ") || ""} ${term.shortDef} ${term.fullDef}`.toLowerCase()}
-              class="glossary-card surface-card p-6 sm:p-7 rounded-2xl border border-border border-t-4 border-t-accent hover-lift flex flex-col justify-between h-full bg-surface shadow-xs scroll-mt-28 transition-all duration-300"
-            >
-              {isFirstForLetter && (
-                <span id={`letter-${firstLetter}`} class="sr-only scroll-mt-28" aria-hidden="true" />
-              )}
-              <div class="space-y-3">
-                {/* Card Header */}
-                <div class="flex items-baseline justify-between gap-2 border-b border-border/80 pb-3">
-                  <span class="px-2.5 py-0.5 rounded bg-accent/10 text-accent font-mono text-xs font-bold uppercase tracking-wider">
-                    {term.category}
-                  </span>
-                  <a
-                    href={`#${term.id}`}
-                    class="text-xs text-muted hover:text-accent font-mono flex items-center gap-1 transition-colors"
-                    title="Permanent link to term"
-                    aria-label={`Link to ${term.termEn}`}
-                  >
-                    <span>#{term.id}</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
-                      />
-                    </svg>
-                  </a>
-                </div>
-
-                {/* Titles & Tibetan Script */}
-                <div class="space-y-1">
-                  <span
-                    lang="bo"
-                    class="text-lg sm:text-xl text-accent font-tibetan font-bold block pt-1 leading-[1.6]"
-                  >
-                    {term.termBo}
-                  </span>
-                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight m-0">
-                    {term.termEn}
-                  </h3>
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-mono text-muted pt-1">
-                    <span>
-                      Wylie: <strong class="text-ink/80 font-normal">{term.wylie}</strong>
-                    </span>
-                    {term.termSkt && (
-                      <span class="border-l border-border pl-3 italic font-sans text-ink/75">
-                        Skt: {term.termSkt}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Comprehensive Doctrinal Definition */}
-                <p class="text-base text-ink/85 leading-relaxed font-serif m-0 pt-2">
-                  {term.fullDef}
-                </p>
+          <article
+            id={term.id}
+            data-term-id={term.id}
+            data-category={term.category}
+            data-first-letter={firstLetter}
+            data-search-corpus={`${term.termEn} ${term.termBo} ${term.wylie} ${term.termSkt || ""} ${term.aliases?.join(" ") || ""} ${term.shortDef} ${term.fullDef}`.toLowerCase()}
+            class="glossary-card surface-card p-6 sm:p-7 rounded-2xl border border-border border-t-4 border-t-accent hover-lift flex flex-col justify-between h-full bg-surface shadow-xs scroll-mt-28 transition-[border-color,box-shadow] duration-200"
+          >
+            {isFirstForLetter && (
+              <span id={`letter-${firstLetter}`} class="sr-only scroll-mt-28" aria-hidden="true" />
+            )}
+            <div class="space-y-3">
+              {/* Card Header */}
+              <div class="flex items-baseline justify-between gap-2 border-b border-border/80 pb-3">
+                <span class="px-2.5 py-0.5 rounded bg-accent/10 text-accent font-mono text-xs font-bold uppercase tracking-wider">
+                  {term.category}
+                </span>
+                <a
+                  href={`#${term.id}`}
+                  class="text-xs text-muted hover:text-accent font-mono flex items-center gap-1 transition-colors"
+                  title="Permanent link to term"
+                  aria-label={`Link to ${term.termEn}`}
+                >
+                  <span>#{term.id}</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+                    />
+                  </svg>
+                </a>
               </div>
 
-              {/* Related Terminology Cross-Links */}
-              {term.relatedIds && term.relatedIds.length > 0 && (
-                <div class="pt-4 mt-6 border-t border-border/80 flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-mono uppercase text-muted font-semibold mr-1">
-                    Related:
+              {/* Titles & Tibetan Script */}
+              <div class="space-y-1">
+                <span
+                  lang="bo"
+                  class="text-lg sm:text-xl text-accent font-tibetan font-bold block pt-1 leading-[1.6]"
+                >
+                  {term.termBo}
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight m-0">
+                  {term.termEn}
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-mono text-muted pt-1">
+                  <span>
+                    Wylie: <strong class="text-ink/80 font-normal">{term.wylie}</strong>
                   </span>
-                  {term.relatedIds.map((rId) => (
-                    <a
-                      href={`#${rId}`}
-                      class="px-2.5 py-1 rounded bg-surface-subtle border border-border/80 hover:border-accent hover:text-accent text-xs font-mono text-ink/80 transition-colors min-h-[30px] inline-flex items-center"
-                    >
-                      {rId}
-                    </a>
-                  ))}
+                  {term.termSkt && (
+                    <span class="border-l border-border pl-3 italic font-sans text-ink/75">
+                      Skt: {term.termSkt}
+                    </span>
+                  )}
                 </div>
-              )}
-            </article>
+              </div>
+
+              {/* Comprehensive Doctrinal Definition */}
+              <p class="text-base text-ink/85 leading-relaxed font-serif m-0 pt-2">
+                {term.fullDef}
+              </p>
+            </div>
+
+            {/* Related Terminology Cross-Links */}
+            {term.relatedIds && term.relatedIds.length > 0 && (
+              <div class="pt-4 mt-6 border-t border-border/80 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono uppercase text-muted font-semibold mr-1">
+                  Related:
+                </span>
+                {term.relatedIds.map((rId) => (
+                  <a
+                    href={`#${rId}`}
+                    class="px-2.5 py-1 rounded bg-surface-subtle border border-border/80 hover:border-accent hover:text-accent text-xs font-mono text-ink/80 transition-colors min-h-[30px] inline-flex items-center"
+                  >
+                    {rId}
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
         ))
       }
     </div>
   </div>
 </PageLayout>
+
+<style>
+  .glossary-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+</style>
 
 <script>
   function setupGlossaryFilters() {
@@ -350,7 +357,11 @@ const annotatedTerms = terms.map((term) => {
         : (targetEl?.closest(".glossary-card") as HTMLElement | null);
 
       if (targetCard) {
-        if (currentCategory !== "all" || searchQuery.trim().length > 0 || targetCard.classList.contains("hidden")) {
+        if (
+          currentCategory !== "all" ||
+          searchQuery.trim().length > 0 ||
+          targetCard.classList.contains("hidden")
+        ) {
           if (searchInput) searchInput.value = "";
           searchQuery = "";
           currentCategory = "all";
@@ -368,17 +379,19 @@ const annotatedTerms = terms.map((term) => {
       }
     }
 
-    document.querySelectorAll<HTMLAnchorElement>("#alphabet-bar a[href^='#letter-']").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        const href = link.getAttribute("href");
-        if (!href) return;
-        e.preventDefault();
-        if (window.location.hash !== href) {
-          history.replaceState(null, "", href);
-        }
-        focusGlossaryHash(href);
+    document
+      .querySelectorAll<HTMLAnchorElement>("#alphabet-bar a[href^='#letter-']")
+      .forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href) return;
+          e.preventDefault();
+          if (window.location.hash !== href) {
+            history.replaceState(null, "", href);
+          }
+          focusGlossaryHash(href);
+        });
       });
-    });
 
     function handleAnchorHighlight() {
       if (window.location.hash) {

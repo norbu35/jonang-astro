@@ -5,7 +5,12 @@ import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_METADATA } from "../data/site";
-import { buildCanonicalUrl, buildPageJsonLd, type BreadcrumbItem } from "../utils/seo";
+import {
+  buildCanonicalUrl,
+  buildPageJsonLd,
+  normalizeRoutePath,
+  type BreadcrumbItem,
+} from "../utils/seo";
 import { PORTRAIT_OG_SOURCES } from "../pages/og/[slug].jpg";
 import defaultSocialImage from "../assets/images/main-entrance.webp";
 import plusJakartaLatinFont from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2";
@@ -31,6 +36,7 @@ interface Props {
   type?: "website" | "article";
   breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
+  pageStatus?: "404";
   modifiedTime?: string;
   keywords?: string;
   preloadTibetanBold?: boolean;
@@ -46,6 +52,7 @@ const {
   type = "website",
   breadcrumbs,
   noindex = false,
+  pageStatus,
   modifiedTime = SITE_METADATA.lastModified,
   keywords = SITE_METADATA.keywords,
   preloadTibetanBold = false,
@@ -58,8 +65,9 @@ const pageTitle = title
     : `${title} | ${SITE_METADATA.shortName}`
   : `${SITE_METADATA.name} | Shimla Monastery`;
 
-const canonicalUrl = customCanonical ?? buildCanonicalUrl(Astro.url.pathname);
-const cleanSlug = Astro.url.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+const normalizedPath = normalizeRoutePath(Astro.url.pathname);
+const canonicalUrl = customCanonical ?? buildCanonicalUrl(normalizedPath);
+const cleanSlug = normalizedPath.replace(/^\/+/, "");
 
 // Normalize Open Graph / Twitter share cards to 1200x630 JPEG for broad crawler compatibility.
 // Portrait hero images use `/og/<slug>.jpg` padded onto Monastic Maroon so sacred art is never cropped.
@@ -117,7 +125,7 @@ const lcpPreload = lcpImage
 const jsonLdGraph = noindex
   ? null
   : buildPageJsonLd({
-      pathname: Astro.url.pathname,
+      pathname: normalizedPath,
       canonicalUrl,
       pageTitle,
       description,
@@ -140,6 +148,7 @@ const jsonLdGraph = noindex
       content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}
     />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {pageStatus && <meta name="jonang-page-status" content={pageStatus} />}
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#500c0e" />
     <ClientRouter />
@@ -147,21 +156,7 @@ const jsonLdGraph = noindex
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 
-    <!-- Scholarly Tibetan Scripture Font (Non-blocking; UI/body/mono fonts are self-hosted) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap"
-      media="print"
-      onload="this.setAttribute('media','all')"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap"
-      />
-    </noscript>
+    <!-- All canonical fonts (including Jomolhari Tibetan scripture) are self-hosted via base.css -->
 
     <!-- Critical Canonical Font Preloads (Eliminates FOUT & font-swap CLS on first paint) -->
     <link rel="preload" href={plusJakartaLatinFont} as="font" type="font/woff2" crossorigin />

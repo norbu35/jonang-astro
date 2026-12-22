@@ -52,23 +52,29 @@
 
 # HTML pages: browsers revalidate for deploy freshness, while Netlify Edge caches until next atomic deploy
 [[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, durable, max-age=31536000"
+
+[[headers]]
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     Netlify-CDN-Cache-Control = "public, durable, max-age=31536000"
 
+# Non-hashed public media (must come BEFORE /_astro/* so hashed immutable assets win in Netlify merge order)
 [[headers]]
-  for = "/"
+  for = "/*.webp"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-    Netlify-CDN-Cache-Control = "public, durable, max-age=31536000"
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
 # Immutable long-term caching for hashed build assets and web fonts
-[[headers]]
-  for = "/_astro/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
 [[headers]]
   for = "/*.woff2"
   [headers.values]
@@ -80,12 +86,14 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/*.webp"
+  for = "/_astro/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 
+# Never cache serverless telemetry responses
 [[headers]]
-  for = "/*.svg"
+  for = "/api/telemetry"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "no-store"
+    Netlify-CDN-Cache-Control = "no-store"
 

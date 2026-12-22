@@ -220,9 +220,14 @@ const seenTitles = new Map<string, string>();
 const seenDescriptions = new Map<string, string>();
 
 for (const page of PAGES_TO_CHECK) {
-  const filePath = path.join(DIST_DIR, page.relPath);
+  const altRelPath = page.relPath.endsWith("/index.html")
+    ? page.relPath.replace(/\/index\.html$/, ".html")
+    : page.relPath;
+  const filePath = fs.existsSync(path.join(DIST_DIR, page.relPath))
+    ? path.join(DIST_DIR, page.relPath)
+    : path.join(DIST_DIR, altRelPath);
   if (!fs.existsSync(filePath)) {
-    fail(`Built file missing: ${page.relPath}`);
+    fail(`Built file missing: ${page.relPath} (or ${altRelPath})`);
     continue;
   }
 
@@ -444,6 +449,8 @@ for (const file of allHtmlFiles) {
   if (rel === "index.html") continue;
   if (rel.endsWith("/index.html")) {
     validRoutes.add("/" + rel.slice(0, -"/index.html".length));
+  } else if (rel.endsWith(".html")) {
+    validRoutes.add("/" + rel.slice(0, -".html".length));
   }
 }
 

@@ -19,11 +19,25 @@ let lastEngagement = "";
 const thresholds = new Set<number>();
 let tracker: ErrorTracker;
 let previousErrorCount = 0;
+let isNotFoundPage = false;
 
+function normalizePath(value: string): string {
+  const clean = value.split(/[?#]/)[0];
+  return clean.replace(/\/+$/, "") || "/";
+}
+function checkIs404(): boolean {
+  return (
+    document.querySelector('meta[name="jonang-page-status"]')?.getAttribute("content") === "404"
+  );
+}
+function releaseTag(): string | undefined {
+  const value = import.meta.env.PUBLIC_RELEASE as string | undefined;
+  return value && /^[\w.-]{1,40}$/.test(value) ? value : undefined;
+}
 function cleanReferrer(value: string): string {
   try {
     const url = new URL(value);
-    return url.origin === location.origin ? url.pathname : url.origin;
+    return url.origin === location.origin ? normalizePath(url.pathname) : url.origin;
   } catch {
     return "";
   }
@@ -32,6 +46,7 @@ function common() {
   return {
     schemaVersion: 2,
     automated: navigator.webdriver,
+    release: releaseTag(),
     sessionId: getSessionId(),
     pageViewId,
     documentId,
@@ -57,6 +72,7 @@ function updateEngagement() {
   visibleSince = document.visibilityState === "visible" ? now : 0;
 }
 function engagement() {
+  if (isNotFoundPage) return;
   measureDepth();
   updateEngagement();
   const data = {
@@ -74,6 +90,7 @@ function engagement() {
 function measureDepth() {
   if (scrollTimer) clearTimeout(scrollTimer);
   scrollTimer = undefined;
+  if (isNotFoundPage) return;
   const height = document.documentElement.scrollHeight - innerHeight;
   maxDepth = Math.max(
     maxDepth,
@@ -86,10 +103,12 @@ function measureDepth() {
     }
 }
 function startPage() {
-  if (pageViewId && pathname === location.pathname) return;
+  const currentPath = normalizePath(location.pathname);
+  if (pageViewId && pathname === currentPath) return;
   const referrer = pageViewId ? pathname : cleanReferrer(document.referrer);
-  pathname = location.pathname;
+  pathname = currentPath;
   pageViewId = newId();
+  isNotFoundPage = checkIs404();
   engagedMs = 0;
   maxDepth = 0;
   longTasks = 0;
@@ -98,6 +117,10 @@ function startPage() {
   thresholds.clear();
   lastActivity = performance.now();
   visibleSince = document.visibilityState === "visible" ? lastActivity : 0;
+  if (isNotFoundPage) {
+    record("not_found", { referrer });
+    return;
+  }
   const params = new URLSearchParams(location.search);
   const campaign: Record<string, string> = {};
   for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
@@ -137,32 +160,38 @@ export function initTelemetry() {
     return;
   initialized = true;
   documentId = newId();
-  documentPath = location.pathname;
+  documentPath = normalizePath(location.pathname);
+  isNotFoundPage = checkIs404();
+  tracker = new ErrorTracker(
+    (errors, fontHealth) => {
+      const hasNewErrors = errors.length > previousErrorCount;
+      for (const error of errors.slice(previousErrorCount)) {
+        const clean = (value: unknown, limit: number) =>
+          typeof value === "string"
+            ? value
+                .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, "[email]")
+                .replace(/(https?:\/\/[^\s?#]+)[?#][^\s]*/g, "$1")
+                .slice(0, limit)
+            : undefined;
+        record("error", {
+          errors: [
+            {
+              type: error.type,
+              message: clean(error.message, 300),
+              source: clean(error.source, 200),
+              tag: clean(error.tag, 20),
+              rel: clean(error.rel, 40),
+              stack: clean(error.stack, 1000),
+            },
+          ],
+        });
+      }
+      previousErrorCount = errors.length;
+      if (!hasNewErrors && !isNotFoundPage) record("font_health", { fontHealth });
+    },
+    { autoCheckFonts: false }
+  );
   startPage();
-  tracker = new ErrorTracker((errors, fontHealth) => {
-    const hasNewErrors = errors.length > previousErrorCount;
-    for (const error of errors.slice(previousErrorCount)) {
-      const clean = (value: unknown, limit: number) =>
-        typeof value === "string"
-          ? value
-              .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, "[email]")
-              .replace(/(https?:\/\/[^\s?#]+)[?#][^\s]*/g, "$1")
-              .slice(0, limit)
-          : undefined;
-      record("error", {
-        errors: [
-          {
-            type: error.type,
-            message: clean(error.message, 300),
-            source: clean(error.source, 200),
-            stack: clean(error.stack, 1000),
-          },
-        ],
-      });
-    }
-    previousErrorCount = errors.length;
-    if (!hasNewErrors) record("font_health", { fontHealth });
-  });
   try {
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
@@ -179,20 +208,21 @@ export function initTelemetry() {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
       documentId = newId();
-      documentPath = location.pathname;
+      documentPath = normalizePath(location.pathname);
       pageViewId = "";
       startPage();
     }
   });
-  collectVitals((metric) =>
+  collectVitals((metric) => {
+    if (isNotFoundPage) return;
     queueTelemetry({
       ...common(),
       pathname: documentPath,
       pageViewId: undefined,
       kind: "vital",
       metric,
-    })
-  );
+    });
+  });
   document.addEventListener("astro:before-swap", () => {
     engagement();
     void flushTelemetry();
@@ -243,11 +273,19 @@ export function initTelemetry() {
       trackEvent("contact_click", { action: target.protocol.slice(0, -1), section });
     else if (target.origin !== location.origin && ["http:", "https:"].includes(target.protocol))
       trackEvent("outbound_click", { destination: target.origin, section });
-    else if (target.origin === location.origin)
-      trackEvent(target.pathname === "/donate" ? "support_click" : "navigation_click", {
-        destination: target.pathname,
-        section,
-      });
+    else if (target.origin === location.origin) {
+      const targetPath = normalizePath(target.pathname);
+      const currentPath = normalizePath(location.pathname);
+      if (targetPath === "/donate") {
+        trackEvent("support_click", { destination: targetPath, section });
+      } else if (targetPath === currentPath) {
+        if (target.hash) {
+          trackEvent("anchor_click", { action: target.hash.slice(1, 60), section });
+        }
+      } else {
+        trackEvent("navigation_click", { destination: targetPath, section });
+      }
+    }
   });
   window.addEventListener("theme-change", (event) =>
     trackEvent("theme_change", { theme: (event as CustomEvent).detail?.theme })

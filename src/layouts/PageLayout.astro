@@ -17,6 +17,7 @@ interface Props {
   canonicalUrl?: string;
   breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
+  pageStatus?: "404";
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   canonicalUrl,
   breadcrumbs,
   noindex = false,
+  pageStatus,
 } = Astro.props;
 ---
 
@@ -41,6 +43,7 @@ const {
   canonicalUrl={canonicalUrl}
   breadcrumbs={breadcrumbs}
   noindex={noindex}
+  pageStatus={pageStatus}
   preloadTibetanBold={Boolean(tibetanTitle)}
   lcpImage={{
     src: image ?? vajraBellImg,

@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 
 type Data = Record<string, unknown>;
 const BOT_UA_RE =
-  /(?:bot[\/;)]|crawler|spider|slurp|headless|lighthouse|pagespeed|pingdom|uptime|curl\/|wget\/|python-|httpx|aiohttp|go-http-client|okhttp|axios\/|node-fetch|undici|playwright|puppeteer|selenium|webdriver)/i;
+  /(?:bot[\/;)]|crawler|spider|slurp|headless|lighthouse|pagespeed|pingdom|uptime|curl\/|wget\/|python-|httpx|aiohttp|go-http-client|okhttp|axios\/|node-fetch|undici|playwright|puppeteer|selenium|webdriver|phantomjs|scrapy|gptbot|oai-searchbot|claudebot|bytespider|perplexitybot|amazonbot|meta-externalagent|facebookexternalhit|twitterbot|slackbot|discordbot|linkedinbot|telegrambot|whatsapp|bingpreview|semrushbot|ahrefsbot|mj12bot|dotbot|dataforseo|petalbot)/i;
 const ALERT_COOLDOWN_MS = 5 * 60_000;
 let lastAlertAt = 0;
 const object = (value: unknown): value is Data =>
@@ -17,10 +17,21 @@ const text = (value: unknown, limit = 200) =>
     : undefined;
 const number = (value: unknown) =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : undefined;
-const path = (value: unknown) =>
-  typeof value === "string" && value.startsWith("/")
-    ? value.split(/[?#]/)[0].slice(0, 200)
-    : undefined;
+const path = (value: unknown) => {
+  if (typeof value !== "string" || !value.startsWith("/")) return undefined;
+  const clean = value.split(/[?#]/)[0].slice(0, 200);
+  return clean.replace(/\/+$/, "") || "/";
+};
+const stringArray = (value: unknown, maxItems = 10, maxLen = 60): string[] | undefined => {
+  if (!Array.isArray(value)) return undefined;
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .slice(0, maxItems)
+    .map((item) => text(item, maxLen) || "")
+    .filter(Boolean);
+};
+const releaseTag = (value: unknown): string | undefined =>
+  typeof value === "string" && /^[\w.-]{1,40}$/.test(value) ? value : undefined;
 function pick(value: unknown, keys: string[]): Data | undefined {
   if (!object(value)) return undefined;
   return Object.fromEntries(
@@ -48,7 +59,7 @@ function referrer(value: unknown) {
 }
 export function normalizeRecord(raw: unknown): Data | null {
   if (!object(raw) || !text(raw.sessionId, 80) || !path(raw.pathname)) return null;
-  const kinds = ["page_view", "engagement", "event", "vital", "error", "font_health"];
+  const kinds = ["page_view", "not_found", "engagement", "event", "vital", "error", "font_health"];
   const legacy = raw.schemaVersion !== 2;
   if (
     !legacy &&
@@ -60,6 +71,7 @@ export function normalizeRecord(raw: unknown): Data | null {
     schema_version: legacy ? "1.0" : "2.0",
     id: text(raw.id, 80) || randomUUID(),
     kind: legacy ? "legacy_snapshot" : raw.kind,
+    release: releaseTag(raw.release),
     session: text(raw.sessionId, 80),
     pageViewId: text(raw.pageViewId, 80),
     documentId: text(raw.documentId, 80),
@@ -76,13 +88,24 @@ export function normalizeRecord(raw: unknown): Data | null {
       "totalBlockingMs",
     ]),
     metric: pick(raw.metric, ["name", "value", "rating", "metricId", "navigationType"]),
-    fontHealth: pick(raw.fontHealth, [
-      "notoSerifTibetanLoaded",
-      "jomolhariLoaded",
-      "monlamUniLoaded",
-      "monlamBodyigLoaded",
-      "status",
-    ]),
+    fontHealth: object(raw.fontHealth)
+      ? {
+          ...pick(raw.fontHealth, [
+            "notoSerifTibetanLoaded",
+            "jomolhariLoaded",
+            "monlamUniLoaded",
+            "monlamBodyigLoaded",
+            "checkMs",
+            "status",
+          ]),
+          ...(Array.isArray(raw.fontHealth.requiredFamilies)
+            ? { requiredFamilies: stringArray(raw.fontHealth.requiredFamilies) }
+            : {}),
+          ...(Array.isArray(raw.fontHealth.missingFamilies)
+            ? { missingFamilies: stringArray(raw.fontHealth.missingFamilies) }
+            : {}),
+        }
+      : undefined,
   };
   if (object(raw.event))
     record.event = {
@@ -97,6 +120,8 @@ export function normalizeRecord(raw: unknown): Data | null {
         type: text(error.type, 30),
         message: text(error.message, 300),
         source: text(error.source, 200),
+        tag: text(error.tag, 20),
+        rel: text(error.rel, 40),
         stack: text(error.stack, 1000),
       }));
   // Legacy snapshots stay distinguishable from pageviews during rolling deploys.
@@ -183,7 +208,8 @@ export const handler: Handler = async (event) => {
     ...record,
     timestamp: new Date().toISOString(),
     site: "jonang.in",
-    release: process.env.COMMIT_REF?.slice(0, 7) || process.env.DEPLOY_ID || "dev",
+    release:
+      process.env.COMMIT_REF?.slice(0, 7) || process.env.DEPLOY_ID || record?.release || "dev",
     visitor,
     geo: geoFromHeader(edgeGeo || event.headers["x-nf-geo"]),
   }));

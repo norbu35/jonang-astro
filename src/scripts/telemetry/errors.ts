@@ -15,6 +15,8 @@ export interface CapturedError {
   message: string;
   stack?: string;
   source?: string;
+  tag?: string;
+  rel?: string;
   lineno?: number;
   colno?: number;
   type: "runtime" | "unhandledrejection" | "resource" | "font";
@@ -26,6 +28,9 @@ export interface FontHealthStatus {
   jomolhariLoaded: boolean;
   monlamUniLoaded: boolean;
   monlamBodyigLoaded: boolean;
+  requiredFamilies?: string[];
+  missingFamilies?: string[];
+  checkMs?: number;
   status: "ok" | "degraded";
 }
 
@@ -34,6 +39,7 @@ const MAX_BREADCRUMBS = 15;
 export class ErrorTracker {
   private breadcrumbs: Breadcrumb[] = [];
   private capturedErrors: CapturedError[] = [];
+  private fontCheckSeq = 0;
   private fontHealth: FontHealthStatus = {
     notoSerifTibetanLoaded: false,
     jomolhariLoaded: false,
@@ -43,11 +49,16 @@ export class ErrorTracker {
   };
   private onErrorCallback: (errors: CapturedError[], fontHealth: FontHealthStatus) => void;
 
-  constructor(onError: (errors: CapturedError[], fontHealth: FontHealthStatus) => void) {
+  constructor(
+    onError: (errors: CapturedError[], fontHealth: FontHealthStatus) => void,
+    options: { autoCheckFonts?: boolean } = {}
+  ) {
     this.onErrorCallback = onError;
     if (typeof window !== "undefined") {
       this.initListeners();
-      this.checkTibetanFontHealth();
+      if (options.autoCheckFonts !== false) {
+        this.checkTibetanFontHealth();
+      }
     }
   }
 
@@ -88,16 +99,19 @@ export class ErrorTracker {
           return;
         }
 
+        const tag = isResource ? target.tagName.toLowerCase() : undefined;
+        const rel =
+          isResource && tag === "link" ? (target as HTMLLinkElement).rel || undefined : undefined;
+        const resourceUrl = isResource ? (target as any).src || (target as any).href : undefined;
+
         const captured: CapturedError = {
           message:
             event.message ||
-            (isResource
-              ? `Resource load failed: ${(target as any).src || (target as any).href}`
-              : "Unknown Script Error"),
+            (isResource ? `Resource load failed: ${resourceUrl}` : "Unknown Script Error"),
           stack: event.error?.stack,
-          source:
-            event.filename ||
-            (isResource ? (target as any).src || (target as any).href : undefined),
+          source: event.filename || resourceUrl,
+          tag,
+          rel,
           lineno: event.lineno,
           colno: event.colno,
           type: isResource ? "resource" : "runtime",
@@ -137,23 +151,39 @@ export class ErrorTracker {
   public async checkTibetanFontHealth(): Promise<void> {
     if (!("fonts" in document)) return;
 
+    const seq = ++this.fontCheckSeq;
+    const start = performance.now();
+
     try {
       await document.fonts.ready;
+      if (document.visibilityState === "visible") {
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        await document.fonts.ready;
+      }
+      if (seq !== this.fontCheckSeq) return;
 
       const loaded = (family: string) =>
         [...document.fonts].some(
           (face) => face.family.replace(/["']/g, "") === family && face.status === "loaded"
         );
       const families = ["Noto Serif Tibetan", "Jomolhari", "Monlam Uni Ouchan3", "Monlam Bodyig"];
-      const required = [...document.querySelectorAll('[lang="bo"]')]
-        .map((el) => getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/["']/g, ""))
-        .filter((family) => families.includes(family));
+      const requiredFamilies = [
+        ...new Set(
+          [...document.querySelectorAll('[lang="bo"]')]
+            .map((el) => getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/["']/g, ""))
+            .filter((family) => families.includes(family))
+        ),
+      ];
+      const missingFamilies = requiredFamilies.filter((family) => !loaded(family));
       this.fontHealth = {
         notoSerifTibetanLoaded: loaded(families[0]),
         jomolhariLoaded: loaded(families[1]),
         monlamUniLoaded: loaded(families[2]),
         monlamBodyigLoaded: loaded(families[3]),
-        status: required.some((family) => !loaded(family)) ? "degraded" : "ok",
+        requiredFamilies,
+        missingFamilies,
+        checkMs: Math.round(performance.now() - start),
+        status: missingFamilies.length > 0 ? "degraded" : "ok",
       };
       this.onErrorCallback(this.capturedErrors, this.fontHealth);
     } catch {}

@@ -180,11 +180,10 @@ const categories = [
       >
         <img
           id="modal-image"
-          src=""
           alt=""
           width="1200"
           height="900"
-          class="max-h-[65vh] w-auto max-w-full object-contain rounded-lg shadow-lg transition-opacity duration-300"
+          class="hidden max-h-[65vh] w-auto max-w-full object-contain rounded-lg shadow-lg transition-opacity duration-300"
         />
 
         <!-- Navigation Buttons -->
@@ -271,8 +270,10 @@ const categories = [
         const titleBo = card.dataset.titleBo || "";
         const category = card.dataset.category || "";
 
+        if (!src) return;
         modalImg!.src = src;
         modalImg!.alt = alt;
+        modalImg!.classList.remove("hidden");
         if (modalTitle) modalTitle.textContent = title;
         if (modalTitleBo) modalTitleBo.textContent = titleBo;
         if (modalCategory) modalCategory.textContent = category;
@@ -317,6 +318,9 @@ const categories = [
 
       modal.addEventListener("close", () => {
         document.body.classList.remove("stop-scrolling");
+        modalImg.classList.add("hidden");
+        modalImg.removeAttribute("src");
+        modalImg.alt = "";
       });
     }
 

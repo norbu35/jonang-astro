@@ -109,7 +109,9 @@ try {
     kind: "error",
     errors: [
       {
-        type: "runtime",
+        type: "resource",
+        tag: "img",
+        rel: "stylesheet",
         message: "person@example.com https://example.com/file?token=secret",
         stack: "x".repeat(3000),
       },
@@ -118,6 +120,12 @@ try {
   assert.ok(!JSON.stringify(error).includes("person@example.com"));
   assert.ok(!JSON.stringify(error).includes("token=secret"));
   assert.equal((error?.errors as Array<{ stack: string }>)[0].stack.length, 1000);
+  assert.equal((error?.errors as Array<{ tag: string }>)[0].tag, "img");
+  assert.equal((error?.errors as Array<{ rel: string }>)[0].rel, "stylesheet");
+  assert.equal(normalizeRecord({ ...base, pathname: "/teachers/" })?.pathname, "/teachers");
+  assert.equal(normalizeRecord({ ...base, kind: "not_found" })?.kind, "not_found");
+  assert.equal(normalizeRecord({ ...base, release: "abc1234" })?.release, "abc1234");
+  assert.equal(normalizeRecord({ ...base, release: "bad value!" })?.release, undefined);
   assert.equal(normalizeRecord({ sessionId: "old", pathname: "/" })?.kind, "legacy_snapshot");
   const fontHealthRecord = normalizeRecord({
     ...base,
@@ -127,6 +135,9 @@ try {
       jomolhariLoaded: true,
       monlamUniLoaded: false,
       monlamBodyigLoaded: true,
+      requiredFamilies: ["Monlam Bodyig", 123],
+      missingFamilies: [],
+      checkMs: 42,
       status: "ok",
     },
   });
@@ -134,6 +145,11 @@ try {
     (fontHealthRecord?.fontHealth as { monlamBodyigLoaded?: boolean })?.monlamBodyigLoaded,
     true
   );
+  assert.deepEqual(
+    (fontHealthRecord?.fontHealth as { requiredFamilies?: string[] })?.requiredFamilies,
+    ["Monlam Bodyig"]
+  );
+  assert.equal((fontHealthRecord?.fontHealth as { checkMs?: number })?.checkMs, 42);
   delete process.env.TELEMETRY_SALT;
   logs = [];
   await call(base);
@@ -171,6 +187,8 @@ try {
     "curl/8.5.0",
     "Mozilla/5.0 (compatible; Googlebot/2.1)",
     "HeadlessChrome/120",
+    "Mozilla/5.0 (compatible; GPTBot/1.2)",
+    "facebookexternalhit/1.1",
   ]) {
     assert.equal(
       (
@@ -183,6 +201,21 @@ try {
   }
   assert.equal((await call({ ...base, automated: true })).statusCode, 204);
   assert.equal(axiomCalls, 0);
+  // Real browser UAs must still be ingested
+  assert.equal(
+    (
+      await call(base, {
+        headers: {
+          host: "jonang.in",
+          origin: "https://jonang.in",
+          "user-agent":
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        },
+      })
+    ).statusCode,
+    204
+  );
+  assert.equal(axiomCalls, 1);
   delete process.env.AXIOM_TOKEN;
   delete process.env.AXIOM_DATASET;
   process.env.WEBHOOK_ALERT_URL = "https://alerts.example/hook";
