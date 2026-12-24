@@ -73,9 +73,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     termSkt: "Kālacakra",
     category: "kalachakra",
     shortDef:
-      "The highest Anuttarayoga Tantra system encompassing Outer cycles (cosmology), Inner cycles (subtle body), and Alternative cycles (meditative transformation into supreme bliss and emptiness).",
+      "The 'Wheel of Time' tantra, which relates the outer world, the human being and the path to awakening.",
     fullDef:
-      "Kālacakra ('Wheel of Time') is an Anuttarayoga Tantra system central to the Jonang tradition. It synthesizes three interdependent realms: the Outer Kālacakra (the macrocosm, celestial motions, and astrology), the Inner Kālacakra (the human microcosm, subtle channels [nāḍī], winds [prāṇa], and drops [bindu]), and the Alternative Kālacakra (the mandalas, initiations, and meditation stages that purify body and mind into the indestructible union of great bliss and empty form).",
+      "Kālacakra ('Wheel of Time') is an Anuttarayoga Tantra central to the Jonang tradition. It has three interrelated parts: the Outer Kālacakra (the cosmos, celestial cycles and astrology), the Inner Kālacakra (the human being), and the Other or Alternative Kālacakra (the empowerments and stages of meditation that lead to awakening).",
     aliases: ["Wheel of Time", "Kalachakra Tantra", "dus 'khor"],
     relatedIds: ["six-branch-yoga", "dzogrim", "kyerim", "shambhala", "dro-lineage"],
   },
@@ -87,11 +87,11 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     termSkt: "Ṣaḍaṅgayoga",
     category: "kalachakra",
     shortDef:
-      "The distinctive completion stage (dzogrim) of the Kālacakra Tantra, consisting of six progressive meditative yogas that awaken primordial wisdom.",
+      "The distinctive completion stage (dzogrim) of the Kālacakra Tantra, made up of six progressive meditative yogas.",
     fullDef:
-      "The Six-Branch Yoga (Ṣaḍaṅgayoga) forms the core contemplative praxis preserved unbroken in the Jonang tradition. The six stages are: 1) Withdrawal (pratyāhāra / sor sdud), 2) Meditative Absorption (dhyāna / bsam gtan), 3) Breath Control (prāṇāyāma / srog rtsol), 4) Retention (dhāraṇā / 'dzin pa), 5) Recollection (anusmṛti / rjes dran), and 6) Meditative Concentration (samādhi / ting nge 'dzin). Through these branches, the meditator binds the karmic winds into the central channel, giving rise to empty forms and unchanging great bliss.",
+      "The Six-Branch Yoga (Ṣaḍaṅgayoga) is the core meditation practice preserved unbroken in the Jonang tradition. The six branches are: 1) Withdrawal (pratyāhāra / sor sdud), 2) Meditative Absorption (dhyāna / bsam gtan), 3) Breath Control (prāṇāyāma / srog rtsol), 4) Retention (dhāraṇā / 'dzin pa), 5) Recollection (anusmṛti / rjes dran), and 6) Meditative Concentration (samādhi / ting nge 'dzin). The instructions are given privately by a qualified teacher.",
     aliases: ["Six Yogas of Kalachakra", "Sixfold Yoga", "Sadangayoga"],
-    relatedIds: ["kalachakra", "dzogrim", "prana", "nadi", "bindu"],
+    relatedIds: ["kalachakra", "dzogrim"],
   },
   {
     id: "dharmadhatu",
@@ -129,9 +129,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     termSkt: "Utpattikrama",
     category: "practice",
     shortDef:
-      "The first main stage of Highest Yoga Tantra involving the visualization of the deity, divine retinue, and sacred palace to transform ordinary perception.",
+      "The first main stage of Highest Yoga Tantra, in which ordinary perception is transformed through deity meditation.",
     fullDef:
-      "Kyerim (Generation or Development Stage) is the meditative process of systematically constructing the visualization of oneself as the meditational deity (yidam) inside the sacred mandala palace. This practice purifies ordinary grasping at mundane birth, death, and intermediate states (bardo), training the mind in divine pride and clarity prior to entering the subtle body practices of the completion stage.",
+      "Kyerim (Generation or Development Stage) is the first of the two main stages of Highest Yoga Tantra and prepares the practitioner for the completion stage. It requires empowerment. The practice itself is taught privately by a qualified teacher.",
     aliases: ["Generation Stage", "Development Stage", "Creation Stage"],
     relatedIds: ["dzogrim", "kalachakra", "six-branch-yoga"],
   },
@@ -142,12 +142,11 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     wylie: "rdzogs rim",
     termSkt: "Niṣpannakrama / Sampannakrama",
     category: "practice",
-    shortDef:
-      "The advanced stage of tantric meditation working directly with the subtle energetic body (winds, channels, and drops) to actualize primordial wisdom.",
+    shortDef: "The second main stage of Highest Yoga Tantra, which follows the generation stage.",
     fullDef:
-      "Dzogrim (Completion Stage) is the phase of Anuttarayoga Tantra practice involving the subtle channels, winds, and drops. In the Kālacakra system, this is practiced as the Six-Branch Yoga, in which karmic winds are gathered into the central channel (avadhūti) to give rise to immutable bliss and empty form.",
+      "Dzogrim (Completion Stage) is the advanced phase of Anuttarayoga Tantra. In the Kālacakra system it is practised as the Six-Branch Yoga. It requires empowerment. The practice itself is taught privately by a qualified teacher.",
     aliases: ["Completion Stage", "Perfection Stage", "Dissolution Stage"],
-    relatedIds: ["kyerim", "six-branch-yoga", "kalachakra", "nadi", "prana", "bindu"],
+    relatedIds: ["kyerim", "six-branch-yoga", "kalachakra"],
   },
   {
     id: "rangrik",
@@ -178,48 +177,6 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     relatedIds: ["shentong", "tathagatagarbha"],
   },
   {
-    id: "nadi",
-    termEn: "Nāḍī (Subtle Channels)",
-    termBo: "རྩ།",
-    wylie: "rtsa",
-    termSkt: "Nāḍī",
-    category: "kalachakra",
-    shortDef:
-      "The subtle pathways within the human body through which vital winds (prāṇa) and creative drops (bindu) circulate.",
-    fullDef:
-      "In Buddhist tantric physiology, nāḍīs are the internal subtle energetic pathways. The system centers around three primary channels: the central channel (avadhūti / dbu ma), flanked by the left lunar channel (lalanā / rkyang ma) and right solar channel (rasanā / ro ma), intersecting at various wheels or centers (cakras). Kālacakra yoga directs all turbulent energy into the central channel.",
-    aliases: ["Subtle Channels", "Energy Channels", "rtsa"],
-    relatedIds: ["prana", "bindu", "kalachakra", "six-branch-yoga"],
-  },
-  {
-    id: "prana",
-    termEn: "Prāṇa (Vital Winds)",
-    termBo: "རླུང་།",
-    wylie: "rlung",
-    termSkt: "Prāṇa / Vāyu",
-    category: "kalachakra",
-    shortDef:
-      "The subtle energetic currents and breath that animate consciousness, mental movements, and physiological life.",
-    fullDef:
-      "Prāṇa (Tibetan: rlung) is the vital wind or subtle life energy. Mind and prāṇa are compared to horse and rider: discursive thought (vikalpa / rnam rtog) is propelled by karmic winds (las kyi rlung). Through the breath-control branch (prāṇāyāma) of the Six-Branch Yoga, these dispersed winds are gathered and dissolved into the wisdom wind (ye shes kyi rlung) within the central channel.",
-    aliases: ["Vital Winds", "Wind Energies", "rlung", "Vayu"],
-    relatedIds: ["nadi", "bindu", "six-branch-yoga", "kalachakra"],
-  },
-  {
-    id: "bindu",
-    termEn: "Bindu (Subtle Drops)",
-    termBo: "ཐིག་ལེ།",
-    wylie: "thig le",
-    termSkt: "Bindu",
-    category: "kalachakra",
-    shortDef:
-      "The subtle quintessential essences stored within the bodily cakras that support physical vitality and the experience of transcendent bliss.",
-    fullDef:
-      "Bindus (Tibetan: thig le) are the subtle drops or essences located in the energy centers of the subtle body, categorized into white bodhicitta (lunar/cooling) and red bodhicitta (solar/warming). In advanced Kālacakra meditation, the melting and immobilization of these drops at the crown and other cakras generates the 21,600 moments of unchanging great bliss.",
-    aliases: ["Subtle Drops", "Drops of Essence", "thig le"],
-    relatedIds: ["nadi", "prana", "kalachakra", "six-branch-yoga"],
-  },
-  {
     id: "shambhala",
     termEn: "Shambhala",
     termBo: "ཤམ་བྷ་ལ།",
@@ -242,7 +199,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The primary transmission lineage of the Kālacakra Tantra in Tibet, founded by translator Dro Lotsāwa Sherab Drak and preserved completely by the Jonang school.",
     fullDef:
-      "The Dro Lineage ('bro lugs) was established in Tibet by the Kashmiri master Somanātha and the great Tibetan translator Dro Lotsāwa Sherab Drak (11th century). It emphasizes the practice tradition of the Six-Branch Yoga and profound philosophical commentaries. Whereas the parallel Ra Lineage (rwa lugs) emphasized ritual recitation and wrathful rites, the Dro Lineage became the primary meditative lineage of the Jonang order.",
+      "The Dro Lineage ('bro lugs) was established in Tibet by the Kashmiri master Somanātha and the great Tibetan translator Dro Lotsāwa Sherab Drak (11th century). It emphasizes the practice tradition of the Six-Branch Yoga and profound philosophical commentaries. Whereas the parallel Ra Lineage (rwa lugs) emphasized ritual practice, the Dro Lineage became the primary meditative lineage of the Jonang order.",
     aliases: ["Dro Tradition", "'bro lugs", "Dro Lotsawa Lineage"],
     relatedIds: ["ra-lineage", "kalachakra", "dolpopa"],
   },
@@ -255,7 +212,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The historical sister lineage of Kālacakra in Tibet, initiated by Ra Lotsāwa Dorje Drak and Nepalese master Samantaśrī.",
     fullDef:
-      "The Ra Lineage (rwa lugs) is one of the two major historical streams of the Kālacakra Tantra in Tibet, brought from Nepal by Ra Lotsāwa Dorje Drak. In contrast to the Dro tradition which emphasizes internal meditative realization and the Six-Branch Yoga, the Ra tradition is noted for its extensive ritual manuals and protective wrathful rites. Jonang masters studied both, but anchored their practice in the Dro lineage.",
+      "The Ra Lineage (rwa lugs) is one of the two major historical streams of the Kālacakra Tantra in Tibet, brought from Nepal by Ra Lotsāwa Dorje Drak. In contrast to the Dro tradition which emphasizes internal meditative realization and the Six-Branch Yoga, the Ra tradition is noted for its extensive ritual manuals. Jonang masters studied both, but anchored their practice in the Dro lineage.",
     aliases: ["Ra Tradition", "rwa lugs", "Ra Lotsawa Lineage"],
     relatedIds: ["dro-lineage", "kalachakra"],
   },
@@ -269,7 +226,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       "The peerless 14th-century Jonang master known as 'The Buddha from Dölpo,' who systematically articulated the Shentong philosophy and built the Great Jonang Stūpa.",
     fullDef:
       "Dölpopa Sherab Gyaltsen (1292–1361) was a formative master of the Jonang tradition. Following studies across Sakya, Kagyu, and Kadam centers, he settled at Jomonang where he practiced the Six-Branch Yoga. He authored the treatise 'Mountain Dharma: Ocean of Definitive Meaning' (Ri chos nges don rgya mtsho) and oversaw the construction of the Great Kumbum Stūpa at Jomonang, establishing the monastery as a prominent center of Tibetan scholasticism and contemplative practice.",
-    aliases: ["Dolpopa", "The Buddha from Dolpo", "Kunmkhyen Dolpopa"],
+    aliases: ["Dolpopa", "The Buddha from Dolpo", "Kunkhyen Dolpopa"],
     relatedIds: ["shentong", "kumbum", "taranatha"],
   },
   {
@@ -281,7 +238,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The renowned 16th/17th-century Jonang historian, polymath, and master who built Takten Damchö Ling and authored definitive histories of Indian Buddhism.",
     fullDef:
-      "Jetsun Tāranātha (1575–1635) was one of Tibet's most prolific scholars, meditators, and historians. He revitalized the Jonang lineage during a turbulent period, founded Takten Phuntsok Choeling (Takten Damchö Ling) in Tsang, and composed classic texts such as the 'History of Buddhism in India' (rgya gar chos 'byung) and extensive commentaries on the Kālacakra Six-Branch Yoga and the Tara tantras.",
+      "Jetsun Tāranātha (1575–1634/35) was one of Tibet's most prolific scholars, meditators, and historians. He revitalized the Jonang lineage during a turbulent period, founded Takten Phuntsok Choeling (Takten Damchö Ling) in Tsang, and composed classic texts such as the 'History of Buddhism in India' (rgya gar chos 'byung) and extensive commentaries on the Kālacakra Six-Branch Yoga and the Tara tantras.",
     aliases: ["Taranatha", "Kunga Nyingpo", "Jetsun Taranatha"],
     relatedIds: ["dolpopa", "kalachakra", "shentong"],
   },
@@ -345,10 +302,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     termBo: "གཅོད།",
     wylie: "gcod",
     category: "practice",
-    shortDef:
-      "The meditative practice of metaphorically severing self-grasping and ego-clinging through the visualization of offering one's body to gods and demons.",
+    shortDef: "A meditative practice for cutting through self-grasping and ego-clinging.",
     fullDef:
-      "Chöd ('severance' or 'cutting through') is a profound meditation system originated by the Indian master Padampa Sangye and the great Tibetan yoginī Machig Labdrön. Practiced in charnel grounds and desolate places using a bell, ḍamaru drum, and thighbone trumpet (kangling), it cuts through root ego-grasping by offering the meditator's visualized body as an ambrosial feast.",
+      "Chöd ('severance' or 'cutting through') is a meditation system associated with the Indian master Padampa Sangye and the great Tibetan yoginī Machig Labdrön. It aims to cut the root of ego-grasping through generosity and fearlessness. The practice itself is taught privately by a qualified teacher.",
     aliases: ["Severance Practice", "Feast Offering of the Body", "gcod"],
     relatedIds: ["bodhicitta", "shentong"],
   },
@@ -507,103 +463,6 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     relatedIds: ["kunzhi", "shentong", "madhyamaka"],
   },
   {
-    id: "avadhuti",
-    termEn: "Avadhūti (Central Channel / Uma)",
-    termBo: "དབུ་མ།",
-    wylie: "dbu ma",
-    termSkt: "Avadhūti",
-    category: "kalachakra",
-    shortDef:
-      "The primary central energetic channel running from the crown to the perineum, through which wisdom winds flow during tantric realization.",
-    fullDef:
-      "The avadhūti (Tibetan: dbu ma) is the central pathway of the subtle energetic body in Anuttarayoga Tantra. Flanked by the left (lalanā) and right (rasanā) channels, it represents the non-dual axis of spiritual transmutation. In Kālacakra practice, the yogi causes the karmic winds to enter, abide, and dissolve into the avadhūti, triggering the dawn of immutable bliss and unhindered empty form.",
-    aliases: ["Central Channel", "dbu ma rtsa", "Uma", "Avadhuti"],
-    relatedIds: ["nadi", "prana", "bindu", "lalana-rasana", "six-branch-yoga"],
-  },
-  {
-    id: "lalana-rasana",
-    termEn: "Lalanā & Rasanā (Left and Right Subtle Channels)",
-    termBo: "རྐྱང་མ་དང་རོ་མ།",
-    wylie: "rkyang ma dang ro ma",
-    termSkt: "Lalanā & Rasanā",
-    category: "kalachakra",
-    shortDef:
-      "The two side channels carrying lunar (cooling/wisdom) and solar (warming/method) karmic energies that constrict the central channel.",
-    fullDef:
-      "In Vajrayāna subtle physiology, the lalanā (left, white, lunar) and rasanā (right, red, solar) channels run parallel to the central channel and knot around the bodily cakras. These side channels govern ordinary dualistic inhalation and exhalation. Through the six yogas of Kālacakra, these dualistic energies are drawn inward and untied, releasing their winds into the central channel.",
-    aliases: ["Side Channels", "Lunar and Solar Channels", "rkyang ma dang ro ma"],
-    relatedIds: ["nadi", "avadhuti", "prana", "six-branch-yoga"],
-  },
-  {
-    id: "tummo",
-    termEn: "Tummo (Inner Heat / Caṇḍālī)",
-    termBo: "གཏུམ་མོ།",
-    wylie: "gtum mo",
-    termSkt: "Caṇḍālī",
-    category: "kalachakra",
-    shortDef:
-      "The yogic practice of generating intense spiritual heat at the navel center to melt subtle drops and experience blissful non-dual awareness.",
-    fullDef:
-      "Tummo (Sanskrit: Caṇḍālī) is a completion-stage practice found across the Anuttarayoga Tantras. By combining breath retention, subtle body postures, and visualization at the navel cakra, inner heat is directed through the central channel to melt the subtle drops, giving rise to the Four Joys (ānanda) and the realization of emptiness.",
-    aliases: ["Inner Heat", "Candali", "gtum mo", "Fierce Fire"],
-    relatedIds: ["prana", "bindu", "avadhuti", "mahasukha", "six-branch-yoga"],
-  },
-  {
-    id: "mahasukha",
-    termEn: "Mahāsukha (Supreme Great Bliss)",
-    termBo: "བདེ་བ་ཆེན་པོ།",
-    wylie: "bde ba chen po",
-    termSkt: "Mahāsukha",
-    category: "kalachakra",
-    shortDef:
-      "The unconditioned, immutable bliss experienced when subtle drops and winds dissolve into the central channel, inseparable from empty form.",
-    fullDef:
-      "Mahāsukha ('Great Bliss') in Kālacakra is not a physical or emotional sensation, but the permanent, unfluctuating realization of the primordial Buddha nature. When the 21,600 karmic winds are transmuted into wisdom winds, the yogi experiences 21,600 moments of immutable bliss (acalasukha), culminating in complete enlightenment.",
-    aliases: ["Great Bliss", "Immutable Bliss", "bde ba chen po"],
-    relatedIds: ["sunyata", "stong-gzugs", "sahajakaya", "kalachakra"],
-  },
-  {
-    id: "stong-gzugs",
-    termEn: "Stong Gzugs (Empty Form / Śūnyatā-bimba)",
-    termBo: "སྟོང་གཟུགས།",
-    wylie: "stong gzugs",
-    termSkt: "Śūnyatā-bimba / Pratibhāsa",
-    category: "kalachakra",
-    shortDef:
-      "The luminous, non-material visionary appearances arising in sensory isolation and completion-stage yoga, devoid of physical atomic particles.",
-    fullDef:
-      "Stong gzugs ('Empty Form') is the hallmark realization of the Kālacakra Six-Branch Yoga. Unlike ordinary mental imagery produced by conceptuality, empty forms arise spontaneously in dark retreat and sky-gazing as reflections of ultimate reality—replete with color, light, and deity forms, yet completely uncompounded by atomic matter (paramāṇu). In union with immutable bliss, empty form constitutes the Sambhogakāya.",
-    aliases: ["Empty Form", "Sunyata-bimba", "Pristine Visions"],
-    relatedIds: ["kalachakra", "mahasukha", "mun-khang", "sahajakaya"],
-  },
-  {
-    id: "mun-khang",
-    termEn: "Mun Khang (Dark Retreat Hermitage)",
-    termBo: "མུན་ཁང་།",
-    wylie: "mun khang",
-    category: "kalachakra",
-    shortDef:
-      "The lightproof, sealed meditation cell designed for strict 50 to 100-day dark retreats in the Kālacakra tradition.",
-    fullDef:
-      "A mun khang ('dark room') is a sealed meditation chamber constructed to exclude all external light. In sensory isolation, the practitioner settles the physical senses (lus dben), speech (ngag dben), and mind (yid dben). With external visual stimuli eliminated, visual consciousness subsides and the ten visionary signs of empty form manifest directly.",
-    aliases: ["Dark Retreat", "Dark Cell", "Yang khang"],
-    relatedIds: ["stong-gzugs", "six-branch-yoga", "kalachakra"],
-  },
-  {
-    id: "sahajakaya",
-    termEn: "Sahajakāya (Co-emergent Body of Fruition)",
-    termBo: "ལྷན་སྐྱེས་ཀྱི་སྐུ།",
-    wylie: "lhan skyes kyi sku",
-    termSkt: "Sahajakāya",
-    category: "kalachakra",
-    shortDef:
-      "The ultimate body of enlightenment in Kālacakra, representing the indivisible union of immutable great bliss and all-pervasive empty form.",
-    fullDef:
-      "Sahajakāya ('Innate Body') is regarded in the Kālacakra tradition as the ultimate body of enlightenment. It transcends ordinary dualisms of saṃsāra and nirvāṇa, embodying the Primordial Buddha (Ādibuddha) Kālacakra endowed with the thirty-two major and eighty minor marks devoid of material particles.",
-    aliases: ["Innate Body", "Body of Co-emergence", "lhan skyes sku"],
-    relatedIds: ["mahasukha", "stong-gzugs", "kalachakra"],
-  },
-  {
     id: "yidam",
     termEn: "Yidam (Meditational Deity / Iṣṭadevatā)",
     termBo: "ཡི་དམ།",
@@ -613,23 +472,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "An enlightened archetype or meditational deity embodying the practitioner's own innate Buddha-nature used for tantric transformation.",
     fullDef:
-      "Yidam (contracted from yid kyi dam tshig, 'mind-bond') is a personal meditational deity such as Kālacakra, Cakrasaṃvara, or Tārā. The practitioner visualizes themselves as the yidam to dissolve mundane ordinary perception and actualize pure awareness. In the Jonang tradition, the primary meditational deity is Kālacakra in union with Viśvamātā.",
+      "Yidam (contracted from yid kyi dam tshig, 'mind-bond') is a personal meditational deity, such as Kālacakra or Tārā, who embodies awakened qualities. In the Jonang tradition, the primary meditational deity is Kālacakra.",
     aliases: ["Meditation Deity", "Tantric Deity", "Istadevata", "yi dam"],
     relatedIds: ["kyerim", "kalachakra", "dbang"],
-  },
-  {
-    id: "trulkhor",
-    termEn: "Trulkhor (Yantra Yoga / Physical Postures)",
-    termBo: "འཁྲུལ་འཁོར།",
-    wylie: "'khrul 'khor",
-    termSkt: "Yantra-yoga",
-    category: "practice",
-    shortDef:
-      "The synchronized physical postures, movements, and breath holds practiced to guide subtle winds into the central channel.",
-    fullDef:
-      "Trulkhor ('magical wheel' or yantrayoga) consists of coordinated physical postures, movements, and breath retentions designed to resolve knots in the subtle channels. In the Jonang Kālacakra retreat curriculum, trulkhor exercises prepare the practitioner for prolonged retreat and the Six-Branch Yoga.",
-    aliases: ["Yantra Yoga", "Tibetan Yoga", "'khrul 'khor"],
-    relatedIds: ["nadi", "prana", "tummo", "six-branch-yoga"],
   },
   {
     id: "ngondro",
@@ -638,9 +483,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     wylie: "sngon 'gro",
     category: "practice",
     shortDef:
-      "The comprehensive preliminary practices undertaken to purify karmic obscurations and accumulate merit prior to advanced tantric initiation.",
+      "The preliminary practices undertaken to purify obscurations and gather merit before advanced tantric practice.",
     fullDef:
-      "Ngöndro ('preliminaries') forms the foundation of Tibetan Vajrayāna practice. It consists of the Common Preliminaries (the Four Mind-Turnings on impermanence, karma, suffering, and precious human rebirth) and the Uncommon Preliminaries: 500,000 accumulations of prostrations with refuge, bodhicitta, Vajrasattva purification, maṇḍala offerings, and Guru Yoga.",
+      "Ngöndro ('preliminaries') forms the foundation of Tibetan Vajrayāna practice. It begins with the Four Mind-Turnings on impermanence, karma, suffering and precious human rebirth, and continues with refuge and prostrations, bodhicitta, Vajrasattva purification, maṇḍala offerings and Guru Yoga.",
     aliases: ["Preliminary Practices", "Ngondro", "Foundational Accumulations", "sngon 'gro"],
     relatedIds: ["bodhicitta", "dbang", "kalachakra"],
   },
@@ -654,7 +499,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The formal ritual initiation through which a qualified master transmits the blessing and authorization to practice Vajrayāna tantras.",
     fullDef:
-      "Dbang (Sanskrit: Abhiṣeka) is the formal ritual empowerment required to practice the tantras. In the Kālacakra tradition, initiation encompasses the Seven Empowerments of Entering Like a Child, the Four High and Highest Empowerments, and the Great Vajra Master Empowerment, purifying the disciple's body, speech, mind, and subtle drops.",
+      "Dbang (Sanskrit: Abhiṣeka) is the formal ritual empowerment required to practise the tantras. It is given by a qualified master, together with the reading transmission and personal guidance.",
     aliases: ["Empowerment", "Abhiseka", "Initiation", "dbang"],
     relatedIds: ["lung", "khrid", "dorje-lopon", "kalachakra"],
   },
@@ -696,7 +541,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "A fully qualified tantric master who holds the complete transmissions, retreats, and spiritual authority to confer empowerments.",
     fullDef:
-      "A Dorje Lopön (Vajra Master) is a highly realized practitioner who has completed rigorous monastic training and multi-year contemplative retreats. They oversee the retreat facility, guide candidates through the subtle completion stages of Kālacakra, and maintain the purity of the samayas.",
+      "A Dorje Lopön (Vajra Master) is a senior practitioner who has completed monastic training and long contemplative retreats. They oversee the retreat facility, guide retreatants and confer empowerments.",
     aliases: ["Vajra Master", "Vajracarya", "rdo rje slob dpon"],
     relatedIds: ["dbang", "khrid", "kalachakra"],
   },
@@ -733,12 +578,11 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     termBo: "སྒྲུབ་གྲྭ།",
     wylie: "sgrub grwa",
     category: "monastic",
-    shortDef:
-      "The enclosed contemplative retreat facility where monks dedicate years to intensive tantric meditation and the Six Yogas.",
+    shortDef: "The retreat centre of a monastery, where monks dedicate years to meditation.",
     fullDef:
-      "A drupdra ('place of practice') is the meditation center of a monastery, distinct from the academic shedra. Monks enter the drupdra to complete the canonical three-year, three-fortnight retreat (lo gsum phyogs gsum) in total seclusion, mastering the subtle wind-channel yogas and dark retreats.",
+      "A drupdra ('place of practice') is the meditation centre of a monastery, distinct from the academic shedra. Monks enter the drupdra for the traditional retreat of three years and three fortnights (lo gsum phyogs gsum).",
     aliases: ["Retreat Facility", "Contemplative Center", "sgrub grwa"],
-    relatedIds: ["shedra", "mun-khang", "six-branch-yoga", "kalachakra"],
+    relatedIds: ["shedra", "six-branch-yoga", "kalachakra"],
   },
   {
     id: "chos-rwa",
@@ -788,7 +632,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     shortDef:
       "The sacred ritual dance performed by ordained monks in ornate brocade robes and deity masks to subdue obstacles.",
     fullDef:
-      "Cham ('cham) is a sacred ritual dance performed by ordained monastics as an integral element of tantric liturgies. Monks visualize themselves as meditational deities and protectors, executing prescribed geometric movements accompanied by cymbals, long horns (dungchen), and drums to purify obstacles and consecrate the sacred environment.",
+      "Cham ('cham) is a sacred ritual dance performed by ordained monastics as an integral element of tantric liturgies. Monks perform prescribed movements accompanied by cymbals, long horns (dungchen), and drums to purify obstacles and consecrate the sacred environment.",
     aliases: ["Masked Dance", "Lama Dance", "Sacred Dance", "'cham"],
     relatedIds: ["kalachakra", "torma"],
   },
@@ -946,9 +790,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     wylie: "bla ma sbyin pa rgya mtsho",
     category: "lineage",
     shortDef:
-      "The Amdo Rebgong meditation master who established Sangye Choeling Monastery in Sanjauli, Shimla in 1962–1963 and offered it to H.H. the 14th Dalai Lama in 1990 as the main Jonang exile seat.",
+      "The Amdo Rebgong meditation master who established Sangye Choeling Monastery in Sanjauli, Shimla in 1963 and offered it to H.H. the 14th Dalai Lama in 1990 as the main Jonang exile seat.",
     fullDef:
-      "Originally from Rebgong (Repkong) in Amdo, Lama Jinpa Gyatso established a mountain hermitage named Sangye Choeling in Sanjauli, Shimla, in 1962–1963. On July 6, 1990—the birthday of His Holiness the 14th Dalai Lama—Lama Jinpa Gyatso formally offered the monastery to His Holiness, who consecrated it under the Jonang lineage and conferred the name Main Jonang Takten Phuntsok Choeling Monastery.",
+      "Originally from Rebgong (Repkong) in Amdo, Lama Jinpa Gyatso established a mountain hermitage named Sangye Choeling in Sanjauli, Shimla, in 1963. On July 6, 1990—the birthday of His Holiness the 14th Dalai Lama—Lama Jinpa Gyatso formally offered the monastery to His Holiness, who consecrated it under the Jonang lineage and conferred the name Main Jonang Takten Phuntsok Choeling Monastery.",
     aliases: ["Lama Jinpa", "Founder of Sangye Choeling"],
     relatedIds: ["jetsun-dampa", "taranatha", "kalachakra"],
   },

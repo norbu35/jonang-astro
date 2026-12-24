@@ -11,7 +11,7 @@ import StickyPageNav from "../../components/ui/StickyPageNav.astro";
 import GlossaryTerm from "../../components/ui/GlossaryTerm.astro";
 import kalachakraEmblem from "../../assets/images/kalachakra-emblem.webp";
 import taranathaThangka from "../../assets/images/taranatha-dzamthang-thangka.webp";
-import raudrantakaThangka from "../../assets/images/raudrantaka-dzamthang-thangka.webp";
+import refugeTreeThangka from "../../assets/images/jonang-refuge-tree.webp";
 import tibetanLandscapeImg from "../../assets/images/landscape_xxl.jpeg";
 import { Image } from "astro:assets";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
@@ -53,7 +53,7 @@ const threeVehicles = [
     subtitle: "The Diamond Vehicle",
     ideal: "Siddha / Fully Awakened Buddha",
     method:
-      "Esoteric empowerments, deity visualization, subtle body yogas (channels, winds, essences)",
+      "Empowerment and tantric meditation, practised under the guidance of a qualified teacher",
     emphasis:
       "Direct, swift transmutation of mundane delusion into primordial luminous wisdom (Jñāna) within a single lifetime.",
   },
@@ -122,8 +122,8 @@ const comparativeFiveSchools = [
   },
   {
     param: "Primary Tantric Specialization",
-    jonang: "Kālacakra Tantra (Drō Lineage) & the Six-fold Vajrayoga of the completion stage.",
-    gelug: "Guhyasamāja, Yamāntaka, Cakrasaṃvara, and Kālacakra (Rwa Lineage).",
+    jonang: "Kālacakra Tantra (Dro Lineage) & the Six-fold Vajrayoga of the completion stage.",
+    gelug: "Guhyasamāja, Yamāntaka, Cakrasaṃvara, and Kālacakra (Ra Lineage).",
     kagyu: "Cakrasaṃvara, Hevajra, Six Yogas of Nāropa, and Mahāmudrā.",
     nyingma: "Guhyagarbha Tantra, Eight Herukas (Kāgyé), and Dzogchen Atiyoga.",
     sakya: "Hevajra Tantra and the Lamdré (Path and Result) esoteric cycle.",
@@ -402,7 +402,7 @@ const comparativeFiveSchools = [
                   Resilience & Resurgence
                 </h3>
                 <p class="text-sm text-muted font-serif leading-relaxed m-0">
-                  Amdo preservation, spiritual continuity & official 5th school recognition.
+                  Amdo preservation, spiritual continuity & official recognition in 2011.
                 </p>
               </div>
               <div
@@ -535,8 +535,8 @@ const comparativeFiveSchools = [
                 </li>
                 <li>
                   <strong>3. Selflessness (Anātman):</strong> All conditioned and unconditioned phenomena
-                  lack an inherent, independent self (<em>ātman</em>) within or apart from the five aggregates
-                  (<em>skandhas</em>).
+                  lack an inherent, independent self (<em>ātman</em>) within or apart from the five
+                  aggregates (<em>skandhas</em>).
                 </li>
                 <li>
                   <strong>4. Peace (Śānta):</strong> Nirvāṇa is peace, the cessation of delusion and suffering.
@@ -566,7 +566,12 @@ const comparativeFiveSchools = [
               >) (Mahāyāna), and the esoteric diamond vehicle of direct transformation (Vajrayāna).
             </p>
 
-            <div class="overflow-x-auto">
+            <div
+              class="overflow-x-auto"
+              tabindex="0"
+              role="region"
+              aria-label="The three vehicles compared"
+            >
               <table class="w-full text-left text-sm sm:text-base border-collapse">
                 <thead>
                   <tr class="border-b border-border bg-surface-subtle">
@@ -829,10 +834,10 @@ const comparativeFiveSchools = [
                 bio="Revered as The Omniscient Buddha from Dölpo. Built the monumental Jonang Kumbum stupa in 1333 and authored the foundational Shentong treatise, Mountain Dharma: Ocean of Definitive Meaning (Ri chos nges don rgya mtsho)."
               />
               <MasterCard
-                dates="1575 – 1635"
+                dates="1575 – 1634/1635"
                 nameEn="Jetsun Tāranātha"
                 nameBo="ཇོ་ནང་རྗེ་བཙུན་ཏཱ་ར་ནཱ་ཐ།"
-                bio="16th throne-holder, master historian (author of History of Buddhism in India, 1608), founder of Takten Damchöling monastery, and author of definitive Kālacakra practice manuals used across lineages today."
+                bio="16th throne-holder, master historian (author of History of Buddhism in India, 1608), founder of Takten Damchö Ling monastery, and author of definitive Kālacakra practice manuals used across lineages today."
               />
             </div>
 
@@ -856,9 +861,9 @@ const comparativeFiveSchools = [
                   > consecrated the monumental <strong
                     ><GlossaryTerm id="kumbum">Jonang Kumbum</GlossaryTerm></strong
                   > (The Great Stupa of 100,000 Images) in Tsang, establishing the architectural and spiritual
-                  capital of Shentong. Two centuries later, the 16th throne-holder <strong
+                  capital of Shentong. Nearly three centuries later, the 16th throne-holder <strong
                     ><GlossaryTerm id="taranatha">Jetsun Tāranātha</GlossaryTerm></strong
-                  > codified the complete Kālacakra practice manuals and built Takten Damchöling monastery,
+                  > codified the complete Kālacakra practice manuals and built Takten Damchö Ling monastery,
                   producing masterworks that remain central to the lineage.
                 </p>
               </div>
@@ -910,7 +915,9 @@ const comparativeFiveSchools = [
           <p class="text-base sm:text-lg text-muted leading-relaxed font-serif m-0">
             The hermeneutical divergence between <GlossaryTerm id="rangtong">Rangtong</GlossaryTerm> and
             <GlossaryTerm id="shentong">Shentong</GlossaryTerm> centers upon the precise scope and ontological
-            status of two classical categories: <em>svabhāva</em> (intrinsic reality) and <em>tathāgatagarbha</em>
+            status of two classical categories: <em>svabhāva</em> (intrinsic reality) and <em
+              >tathāgatagarbha</em
+            >
             (buddha-nature).
           </p>
 
@@ -935,10 +942,10 @@ const comparativeFiveSchools = [
               </h4>
               <p class="text-sm sm:text-base text-muted font-serif leading-relaxed m-0">
                 <GlossaryTerm id="svabhava"><em>Svabhāva</em></GlossaryTerm> literally means "own-being"
-                or "self-nature"—existing independently without depending on causes, parts, or a
-                perceiving mind. <strong>All Buddhist schools agree</strong> that everyday compounded
-                phenomena lack intrinsic self-existence; that universal consensus is the baseline
-                meaning of emptiness (<GlossaryTerm id="sunyata"><em>Śūnyatā</em></GlossaryTerm>).
+                or "self-nature"—existing independently without depending on causes, parts, or a perceiving
+                mind. <strong>All Buddhist schools agree</strong> that everyday compounded phenomena lack
+                intrinsic self-existence; that universal consensus is the baseline meaning of emptiness
+                (<GlossaryTerm id="sunyata"><em>Śūnyatā</em></GlossaryTerm>).
               </p>
             </div>
 
@@ -966,13 +973,11 @@ const comparativeFiveSchools = [
                 >
               </h4>
               <p class="text-sm sm:text-base text-muted font-serif leading-relaxed m-0">
-                <em>Tathāgatagarbha</em> literally means "the womb or seed-essence of the Thus-Gone
-                One"—whatever enables all sentient beings to awaken. The crucial debate asks whether
-                Buddhahood's qualities are newly forged by the path, or primordially present and <em
-                  >revealed</em
-                > once adventitious obscurations (<GlossaryTerm id="agantukamala"
-                  ><em>āgantukamala</em></GlossaryTerm
-                >) are purified.
+                <em>Tathāgatagarbha</em> literally means "the womb or seed-essence of the Thus-Gone One"—whatever
+                enables all sentient beings to awaken. The crucial debate asks whether Buddhahood's qualities
+                are newly forged by the path, or primordially present and <em>revealed</em> once adventitious
+                obscurations (<GlossaryTerm id="agantukamala"><em>āgantukamala</em></GlossaryTerm>)
+                are purified.
               </p>
             </div>
           </div>
@@ -1236,11 +1241,13 @@ const comparativeFiveSchools = [
               </p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border/60">
+          <div
+            class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border/60"
+          >
             <p class="text-sm text-muted leading-relaxed m-0 font-serif">
               Both traditions resolutely reject any personal ego-self (<em>ātman</em>). The Shentong
-              term "True Self" (<em>paramātman</em>) refers strictly to the complete transcendence of
-              conceptual dualism — the indestructible, luminous nature of mind itself.
+              term "True Self" (<em>paramātman</em>) refers strictly to the complete transcendence
+              of conceptual dualism — the indestructible, luminous nature of mind itself.
             </p>
             <a
               href={`${STATIC_PAGE_PATHS.doctrine}#comparative-matrix`}
@@ -1303,13 +1310,8 @@ const comparativeFiveSchools = [
                     Internal Kālacakra
                   </h3>
                   <p class="text-sm text-muted leading-relaxed m-0 font-serif">
-                    The subtle body: central channel (<GlossaryTerm id="avadhuti"
-                      ><em>avadhūti</em></GlossaryTerm
-                    >) flanked by solar and lunar side-channels (<GlossaryTerm id="lalana-rasana"
-                      ><em>lalanā & rasanā</em></GlossaryTerm
-                    >), subtle energy-winds (<GlossaryTerm id="prana"><em>prāṇa</em></GlossaryTerm
-                    >), drops (<GlossaryTerm id="bindu"><em>bindu</em></GlossaryTerm>), and
-                    biological rhythms.
+                    The human being: body, breath and mind, understood as a mirror of the outer
+                    world.
                   </p>
                 </div>
               </div>
@@ -1326,13 +1328,9 @@ const comparativeFiveSchools = [
                     Alternative Kālacakra
                   </h3>
                   <p class="text-sm text-muted leading-relaxed m-0 font-serif">
-                    <GlossaryTerm id="dbang">Empowerments</GlossaryTerm>, meditation upon the
-                    tutelary deity (<GlossaryTerm id="yidam"><em>yidam</em></GlossaryTerm>),
-                    physical yogic exercises (<GlossaryTerm id="trulkhor"
-                      ><em>'khrul 'khor</em></GlossaryTerm
-                    >), inner heat (<GlossaryTerm id="tummo"><em>tummo</em></GlossaryTerm>), and <GlossaryTerm
-                      id="six-branch-yoga">Six Vajra Yogas</GlossaryTerm
-                    > purifying body and mind into the Primordial Buddha (Adibuddha).
+                    <GlossaryTerm id="dbang">Empowerment</GlossaryTerm> and the stages of meditation,
+                    including the <GlossaryTerm id="six-branch-yoga">Six Vajra Yogas</GlossaryTerm>,
+                    that lead to awakening.
                   </p>
                 </div>
               </div>
@@ -1374,19 +1372,15 @@ const comparativeFiveSchools = [
                 >)
               </h3>
               <p class="text-sm sm:text-base text-muted leading-relaxed m-0 font-serif">
-                Practiced intensively inside solitary <GlossaryTerm id="mun-khang"
-                  >dark retreat</GlossaryTerm
-                > across the traditional three-year, three-fortnight cycle, these six branches—from
-                sensory withdrawal (<em>Pratyāhāra</em>) and visionary <GlossaryTerm id="stong-gzugs"
-                  >empty form (<em>stong gzugs</em>)</GlossaryTerm
-                > through Samādhi—guide the yogi directly to unchanging supreme bliss.
+                These six branches of meditation are practised in the traditional retreat of three
+                years and three fortnights, under the guidance of a qualified teacher.
               </p>
             </div>
             <a
               href={`${STATIC_PAGE_PATHS.kalachakra}#six-yogas`}
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-tertiary text-white hover:bg-accent-tertiary-hover text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shrink-0 self-start md:self-center shadow-xs"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#244b6e] text-white hover:bg-[#1b3a56] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shrink-0 self-start md:self-center shadow-xs"
             >
-              <span>Explore All 6 Yogas & Retreat</span>
+              <span>Read About the Six Yogas</span>
               <span>→</span>
             </a>
           </div>
@@ -1456,8 +1450,8 @@ const comparativeFiveSchools = [
                 In September 2011, at the 11th Religious Conference in Dharamshala organized by the
                 CTA's Department of Religion and Culture, H.H. the 14th Dalai Lama and the
                 leadership of all Tibetan spiritual traditions unanimously resolved ecclesiastical
-                recognition of Jonang as the fifth major school of Tibetan Buddhism (while full
-                statutory representation in the Tibetan Parliament-in-Exile remains an ongoing
+                recognition of Jonang as a major school of Tibetan Buddhism in its own right (while
+                full statutory representation in the Tibetan Parliament-in-Exile remains an ongoing
                 legislative aspiration). Today, the tradition flourishes worldwide across more than
                 60 monasteries in Tibet and the Himalayas, with Main Jonang Takten Phuntsok Choeling
                 in Sanjauli, Shimla serving as the supreme seat and guardian of the living Kālacakra
@@ -1493,8 +1487,8 @@ const comparativeFiveSchools = [
                 class="relative group rounded-xl overflow-hidden border-2 border-accent/40 shadow-md max-w-[200px]"
               >
                 <Image
-                  src={raudrantakaThangka}
-                  alt="Dzamthang protective thangka artwork"
+                  src={refugeTreeThangka}
+                  alt="19th-century Jonang lineage refuge tree thangka in Dzamthang style"
                   class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
@@ -1534,7 +1528,12 @@ const comparativeFiveSchools = [
         <div
           class="surface-card p-4 sm:p-6 md:p-8 space-y-6 bg-surface/95 border border-border/80 shadow-md overflow-hidden"
         >
-          <div class="overflow-x-auto">
+          <div
+            class="overflow-x-auto"
+            tabindex="0"
+            role="region"
+            aria-label="The five Tibetan traditions compared"
+          >
             <table class="w-full text-left text-sm sm:text-base border-collapse min-w-[760px]">
               <thead>
                 <tr class="border-b border-border bg-surface-subtle/90">
@@ -1681,10 +1680,11 @@ const comparativeFiveSchools = [
                   Kālacakra Practice →
                 </h3>
                 <p class="text-sm text-muted leading-relaxed m-0 font-serif">
-                  Three-year, three-fortnight (~3.5-year) dark retreat cycle and completion-stage yogas.
+                  An introduction to the Wheel of Time tantra, its six yogas and the three-year
+                  retreat.
                 </p>
               </div>
-              <span class="text-sm font-semibold text-accent">Contemplative Manuals →</span>
+              <span class="text-sm font-semibold text-accent">Overview →</span>
             </a>
 
             <a

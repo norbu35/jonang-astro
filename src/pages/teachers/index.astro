@@ -11,10 +11,7 @@ import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 
 import refugeTreeImage from "../../assets/images/jonang-refuge-tree.webp";
 
-const jetsunDampaBioHtml = [
-  ...LINEAGE_HEAD.narrativeParagraphs.map((p) => `<p>${p}</p>`),
-  `<p><strong>Key Pillars (${LINEAGE_HEAD.dates}):</strong> ${LINEAGE_HEAD.pillars.map((pillar) => `${pillar.kicker} — ${pillar.desc}`).join(" · ")}</p>`,
-].join("");
+const jetsunDampaBioHtml = [...LINEAGE_HEAD.narrativeParagraphs.map((p) => `<p>${p}</p>`)].join("");
 ---
 
 <BaseLayout
@@ -101,12 +98,12 @@ const jetsunDampaBioHtml = [
                 <li class="flex items-start gap-2">
                   <span class="text-gold font-bold">•</span>
                   <span
-                    ><strong>Dro Kālacakra Masters:</strong> Yumo Mikyö Dorje, <GlossaryTerm
+                    ><strong>Dro Kālacakra Masters:</strong> Yumo Mikyö Dorjé, <GlossaryTerm
                       id="kunpang"
-                      class="text-white hover:text-gold border-gold/60">Kunpang Thukje Tsöndrü</GlossaryTerm
-                    >, <GlossaryTerm
-                      id="dolpopa"
-                      class="text-white hover:text-gold border-gold/60">Dölpopa</GlossaryTerm
+                      class="text-white hover:text-gold border-gold/60"
+                      >Kunpang Thukje Tsöndrü</GlossaryTerm
+                    >, <GlossaryTerm id="dolpopa" class="text-white hover:text-gold border-gold/60"
+                      >Dölpopa</GlossaryTerm
                     > & <GlossaryTerm
                       id="taranatha"
                       class="text-white hover:text-gold border-gold/60"
@@ -130,7 +127,7 @@ const jetsunDampaBioHtml = [
             <div class="flex flex-wrap items-center gap-4 pt-1 sm:pt-2">
               <a
                 href="#lineage-leadership"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold hover:bg-accent-secondary-hover text-ink font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-glow hover:-translate-y-1 active:scale-[0.97]"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold hover:bg-accent-secondary-hover text-[#190a0c] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-glow hover:-translate-y-1 active:scale-[0.97]"
               >
                 <span>Historical & Exile Masters</span>
                 <span>↓</span>

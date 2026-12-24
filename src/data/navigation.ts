@@ -3,61 +3,71 @@ import { STATIC_PAGE_PATHS } from "./staticPages";
 export type SiteLink = {
   label: string;
   href: string;
-  shortLabel?: string;
+  description?: string;
 };
 
 export type NavLink = SiteLink & {
+  shortLabel?: string;
   sublinks?: SiteLink[];
 };
 
+const MONASTERY_LINKS: SiteLink[] = [
+  {
+    label: "The Monastery",
+    href: STATIC_PAGE_PATHS.monastery,
+    description: "History, abbots and the prayer calendar",
+  },
+  {
+    label: "Living Tradition",
+    href: STATIC_PAGE_PATHS.livingTradition,
+    description: "Daily life, debate, food and sacred arts",
+  },
+  {
+    label: "Gallery",
+    href: STATIC_PAGE_PATHS.gallery,
+    description: "Photographs of the community",
+  },
+];
+
+const TEACHING_LINKS: SiteLink[] = [
+  {
+    label: "Shentong Doctrine",
+    href: STATIC_PAGE_PATHS.doctrine,
+    description: "The Jonang view of Buddha-nature",
+  },
+  {
+    label: "Kālacakra Practice",
+    href: STATIC_PAGE_PATHS.kalachakra,
+    description: "The tantra and its six yogas",
+  },
+  {
+    label: "18-Year Curriculum",
+    href: STATIC_PAGE_PATHS.curriculum,
+    description: "How monks are trained",
+  },
+  {
+    label: "Glossary",
+    href: STATIC_PAGE_PATHS.glossary,
+    description: "Tibetan and Sanskrit terms explained",
+  },
+];
+
 export const PRIMARY_NAVIGATION: NavLink[] = [
   { label: "Introduction", href: STATIC_PAGE_PATHS.introduction },
-  {
-    label: "Monastery",
-    shortLabel: "Monastery",
-    href: STATIC_PAGE_PATHS.monastery,
-    sublinks: [
-      { label: "The Monastery", href: STATIC_PAGE_PATHS.monastery },
-      { label: "Living Tradition", href: STATIC_PAGE_PATHS.livingTradition },
-    ],
-  },
-  {
-    label: "Teachings",
-    shortLabel: "Teachings",
-    href: STATIC_PAGE_PATHS.doctrine,
-    sublinks: [
-      { label: "Shentong Doctrine", href: STATIC_PAGE_PATHS.doctrine },
-      { label: "Kālacakra Practice", href: STATIC_PAGE_PATHS.kalachakra },
-      { label: "18-Year Curriculum", href: STATIC_PAGE_PATHS.curriculum },
-      { label: "Glossary", href: STATIC_PAGE_PATHS.glossary },
-    ],
-  },
+  { label: "Monastery", href: STATIC_PAGE_PATHS.monastery, sublinks: MONASTERY_LINKS },
+  { label: "Teachings", href: STATIC_PAGE_PATHS.doctrine, sublinks: TEACHING_LINKS },
   { label: "Lineage & Teachers", shortLabel: "Teachers", href: STATIC_PAGE_PATHS.teachers },
-  { label: "Gallery", shortLabel: "Gallery", href: STATIC_PAGE_PATHS.gallery },
   { label: "Contact", href: "/#contact" },
 ];
 
-export const FOOTER_NAVIGATION = [
+export const FOOTER_NAVIGATION: { heading: string; links: SiteLink[] }[] = [
   {
-    heading: "Explore the tradition",
+    heading: "Monastery",
     links: [
-      { label: "Home", href: "/" },
       { label: "Introduction", href: STATIC_PAGE_PATHS.introduction },
-      { label: "The Monastery", href: STATIC_PAGE_PATHS.monastery },
-      { label: "Living Tradition", href: STATIC_PAGE_PATHS.livingTradition },
-      { label: "Shentong Doctrine", href: STATIC_PAGE_PATHS.doctrine },
-      { label: "Kālacakra Practice", href: STATIC_PAGE_PATHS.kalachakra },
-      { label: "18-Year Curriculum", href: STATIC_PAGE_PATHS.curriculum },
-      { label: "Glossary", href: STATIC_PAGE_PATHS.glossary },
-    ],
-  },
-  {
-    heading: "Community & support",
-    links: [
+      ...MONASTERY_LINKS,
       { label: "Lineage & Teachers", href: STATIC_PAGE_PATHS.teachers },
-      { label: "Gallery", href: STATIC_PAGE_PATHS.gallery },
-      { label: "Support & Donate", href: STATIC_PAGE_PATHS.donate },
-      { label: "Sitemap", href: STATIC_PAGE_PATHS.sitemap },
     ],
   },
-] as const;
+  { heading: "Teachings", links: TEACHING_LINKS },
+];

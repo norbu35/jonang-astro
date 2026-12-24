@@ -6,7 +6,7 @@ import { GALLERY_ITEMS } from "../data/gallery";
 import mainEntranceImg from "../assets/images/main-entrance.webp";
 import housingLandscapeImg from "../assets/images/housing-landscape.webp";
 import tibetanLandscapeImg from "../assets/images/landscape_xxl.jpeg";
-import protectorThangkaImg from "../assets/images/raudrantaka-dzamthang-thangka.webp";
+import shakyamuniThangkaImg from "../assets/images/shakyamuni_thangka.jpg";
 import kalachakraEmblemImg from "../assets/images/kalachakra-emblem.webp";
 import taranathaThangkaImg from "../assets/images/taranatha-dzamthang-thangka.webp";
 import refugeTreeImg from "../assets/images/jonang-refuge-tree.webp";
@@ -93,8 +93,8 @@ const entries: SitemapEntry[] = [
     lastmod: LAST_MODIFIED,
     images: [
       {
-        loc: absUrl(protectorThangkaImg.src),
-        title: "19th-Century Thangka of Mahakala Raudrantaka in Jonang Dzamthang Style",
+        loc: absUrl(shakyamuniThangkaImg.src),
+        title: "Thangka of Buddha Śākyamuni",
       },
     ],
   },
@@ -188,7 +188,7 @@ const entries: SitemapEntry[] = [
     images: [
       {
         loc: absUrl(kalachakraBannerImg.src),
-        title: "Panoramic Kalachakra mural painting from Dzamthang Monastery",
+        title: "Kālacakra monogram on an orange ground",
       },
     ],
   },

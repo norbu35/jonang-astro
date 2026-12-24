@@ -1,11 +1,13 @@
 ---
 import { Image } from "astro:assets";
-import { PRIMARY_NAVIGATION } from "../data/navigation";
+import { PRIMARY_NAVIGATION, type NavLink } from "../data/navigation";
 import ThemeToggle from "./ThemeToggle.astro";
 import logoImg from "../assets/icons/logo.webp";
 import { normalizeRoutePath } from "../utils/seo";
 const pathname = normalizeRoutePath(Astro.url.pathname);
 const isActive = (href: string) => pathname === href;
+const isInSection = (item: NavLink) =>
+  isActive(item.href) || Boolean(item.sublinks?.some((link) => isActive(link.href)));
 ---
 
 <header id="site-header" class="site-header">
@@ -21,12 +23,23 @@ const isActive = (href: string) => pathname === href;
             <li>
               {item.sublinks?.length ? (
                 <details class="header-dropdown">
-                  <summary>{item.shortLabel ?? item.label}</summary>
+                  <summary class:list={{ "is-current": isInSection(item) }}>
+                    {item.shortLabel ?? item.label}
+                    <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                      <path
+                        d="M1 1.5 6 6.5l5-5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                    </svg>
+                  </summary>
                   <ul>
                     {item.sublinks.map((link) => (
                       <li>
                         <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
                           {link.label}
+                          <small>{link.description}</small>
                         </a>
                       </li>
                     ))}
@@ -42,7 +55,7 @@ const isActive = (href: string) => pathname === href;
         }
       </ul>
       <ThemeToggle id="themeToggleDesktop" />
-      <a href="/donate" class="header-donate">Support</a>
+      <a href="/donate" class="header-donate">Donate</a>
     </nav>
     <div class="mobile-header-actions">
       <ThemeToggle id="themeToggleMobile" compact={true} />
@@ -78,7 +91,9 @@ const isActive = (href: string) => pathname === href;
                     .filter((link) => link.href !== item.href)
                     .map((link) => (
                       <li>
-                        <a href={link.href}>{link.label}</a>
+                        <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+                          {link.label}
+                        </a>
                       </li>
                     ))}
                 </ul>
@@ -88,7 +103,7 @@ const isActive = (href: string) => pathname === href;
         }
       </ul>
     </nav>
-    <a href="/donate" class="header-donate">Support the monastery</a>
+    <a href="/donate" class="header-donate">Donate to the monastery</a>
   </dialog>
   <noscript>
     <style>
@@ -108,7 +123,7 @@ const isActive = (href: string) => pathname === href;
                 ))}
               </li>
             ))
-          }<li><a href="/donate">Support the monastery</a></li>
+          }<li><a href="/donate">Donate to the monastery</a></li>
         </ul>
       </nav>
     </details>
@@ -147,14 +162,27 @@ const isActive = (href: string) => pathname === href;
     flex-shrink: 0;
   }
   .header-brand span {
-    font-family: var(--font-display, Georgia, serif);
-    font-size: 1.15rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.375rem;
     line-height: 1.15;
+  }
+  @media (max-width: 479px) {
+    .header-brand {
+      gap: 0.6rem;
+    }
+    .header-brand img {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .header-brand span {
+      font-size: 1.0625rem;
+      white-space: nowrap;
+    }
   }
   .desktop-navigation {
     display: none;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
   }
   ul {
     list-style: none;
@@ -164,13 +192,31 @@ const isActive = (href: string) => pathname === href;
   .desktop-navigation > ul {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: clamp(1.1rem, 2vw, 1.75rem);
   }
   .desktop-navigation a,
   summary {
-    font-size: 0.8125rem;
+    font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
+  }
+  .desktop-navigation > ul > li > a,
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    border-block: 2px solid transparent;
+  }
+  .desktop-navigation > ul > li > a[aria-current="page"],
+  summary.is-current {
+    border-bottom-color: #fdbc2d;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] > summary svg {
+    transform: rotate(180deg);
   }
   a {
     color: #fff;
@@ -188,13 +234,13 @@ const isActive = (href: string) => pathname === href;
   }
   summary {
     cursor: pointer;
-    padding-block: 0.75rem;
+    list-style: none;
   }
   .header-dropdown > ul {
     position: absolute;
     top: 100%;
     left: 0;
-    width: 15rem;
+    width: 21rem;
     padding: 0.5rem;
     background: #500c0e;
     border: 1px solid #9e6530;
@@ -203,7 +249,18 @@ const isActive = (href: string) => pathname === href;
   }
   .header-dropdown a {
     display: block;
-    padding: 0.7rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 3px;
+  }
+  .header-dropdown a[aria-current="page"] {
+    box-shadow: inset 3px 0 #fdbc2d;
+  }
+  .header-dropdown small {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #f4dbcf;
   }
   .header-dropdown a:hover {
     background: #6e1416;
@@ -216,7 +273,7 @@ const isActive = (href: string) => pathname === href;
     padding: 0.65rem 1rem;
     background: #fdbc2d;
     color: #190a0c;
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 700;
     border-radius: 4px;
     text-decoration: none;
@@ -234,9 +291,9 @@ const isActive = (href: string) => pathname === href;
   button {
     cursor: pointer;
     min-height: 44px;
-    padding: 0.6rem 0.7rem;
+    padding: 0.6rem 0.8rem;
     color: #fff;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     border: 1px solid #b17956;
     border-radius: 4px;
     background: transparent;
@@ -274,16 +331,21 @@ const isActive = (href: string) => pathname === href;
   }
   dialog nav a {
     display: block;
-    padding: 0.65rem 0;
-    font-size: 1rem;
+    padding: 0.6rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
     text-decoration: none;
   }
   dialog nav ul ul {
     padding-left: 1rem;
   }
   dialog nav ul ul a {
-    font-size: 0.875rem;
+    font-size: 1rem;
+    font-weight: 400;
     color: #f4dbcf;
+  }
+  dialog nav a[aria-current="page"] {
+    color: #fdbc2d;
   }
   dialog nav a:hover {
     text-decoration: underline;
@@ -298,7 +360,7 @@ const isActive = (href: string) => pathname === href;
     display: block;
     padding: 0.5rem;
   }
-  @media (min-width: 1280px) {
+  @media (min-width: 1100px) {
     .desktop-navigation {
       display: flex;
     }
@@ -308,18 +370,18 @@ const isActive = (href: string) => pathname === href;
     }
   }
   @media (max-width: 359px) {
+    .header-inner {
+      width: calc(100% - 1rem);
+      gap: 0.4rem;
+    }
     .header-brand span {
       font-size: 0.9375rem;
     }
-    .header-brand img {
-      width: 2.75rem;
-      height: 2.75rem;
+    .mobile-header-actions button {
+      padding-inline: 0.5rem;
     }
-    .header-brand {
-      gap: 0.5rem;
-    }
-    .header-inner {
-      gap: 0.5rem;
+    .mobile-header-actions button span {
+      display: none;
     }
   }
 </style>
@@ -372,7 +434,7 @@ const isActive = (href: string) => pathname === href;
       document.body.classList.remove("stop-scrolling");
       if (opener.getClientRects().length) opener.focus();
     });
-    window.matchMedia("(min-width: 1280px)").addEventListener("change", (event) => {
+    window.matchMedia("(min-width: 1100px)").addEventListener("change", (event) => {
       if (event.matches) close();
     });
     document.addEventListener("astro:before-swap", close, { once: true });

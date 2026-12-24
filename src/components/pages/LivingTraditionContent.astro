@@ -7,85 +7,13 @@ import EndlessKnot from "../icons/EndlessKnot.astro";
 import LotusFlower from "../icons/LotusFlower.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
+import { DAILY_SCHEDULE } from "../../data/schedule";
 
 // Verified image assets
 import youngStudentsImg from "../../assets/images/young-students.webp";
 import lectureImg from "../../assets/images/lecture.webp";
 import plantingTreesImg from "../../assets/images/planting-trees.webp";
 import taranathaThangka from "../../assets/images/taranatha-dzamthang-thangka.webp";
-
-const dailySchedule = [
-  {
-    time: "05:00",
-    event: "Gaṇḍī Slit-Gong & Horn Call",
-    tibetan: "གཎྜཱི་དང་དུང་ཆེན།",
-    desc: "The morning wakes with the rhythmic, syncopated clack of the wooden gandi slit-gong, building to a rapid crescendo across the deodar pines, answered by the deep reverberation of the brass dungchen horns.",
-    tag: "Dawn Awakening",
-  },
-  {
-    time: "05:30 – 07:00",
-    event: "Morning Liturgical Assembly",
-    tibetan: "ཞོགས་ཚོགས། (ཚོགས་ཆེན།)",
-    desc: "The monastic sangha convenes in the Main Prayer Hall ('du khang) for the Praises to the Twenty-One Tārās (sgrol ma), lineage refuge prayers, and solemn auspicious dedications.",
-    tag: "Assembly Prayer",
-  },
-  {
-    time: "07:00 – 08:30",
-    event: "Morning Tea & Root Recitation",
-    tibetan: "ཞོགས་ཇ་དང་བློ་འཛིན།",
-    desc: "Junior tea servers circulate with steaming butter tea (bod ja) and tsampa. Monks engage in individual memorization (blo 'dzin) of foundational root treatises and philosophical texts.",
-    tag: "Nourishment & Study",
-  },
-  {
-    time: "08:30 – 11:30",
-    event: "Shedra Classes & Novice Calligraphy",
-    tibetan: "དཔེ་ཁྲིད་དང་དག་བྲིས།",
-    desc: "Formal classroom lectures on Buddhist epistemology (pramāṇa), classical Tibetan grammar (sum rtags), and novice penmanship practice on chalk-dusted wooden slates (byang shing).",
-    tag: "Scholastic Shedra",
-  },
-  {
-    time: "11:30 – 13:00",
-    event: "Communal Lunch & Grounds Maintenance",
-    tibetan: "གདུགས་ཚོད་དང་ཕྱག་ལས།",
-    desc: "The primary hot meal in the monastic dining hall (za khang)—tingmo steamed buns, lentils, rice, and fresh vegetables—followed by light chores and personal laundry.",
-    tag: "Midday Meal",
-  },
-  {
-    time: "13:00 – 16:30",
-    event: "Specialized Treatises & Sacred Arts",
-    tibetan: "གཞུང་ཆེན་དང་མཆོད་རྫས་སྦྱོང་བརྡར།",
-    desc: "Advanced Madhyamaka study, Kalachakra liturgical training, ritual music instruction (cymbals, gyaling oboes), and the sculpting of intricate ceremonial butter cakes (torma).",
-    tag: "Ritual & Philosophy",
-  },
-  {
-    time: "16:30 – 18:30",
-    event: "Evening Dharmapāla Protector Assembly",
-    tibetan: "དགོང་མོའི་བསྐང་གསོ།",
-    desc: "Chanting of protector fulfillment rituals (bkang gso) honoring Mahākāla and Palden Lhamo, accompanied by the measured clash of sil snyan cymbals and thunderous bass drums (rnga).",
-    tag: "Protector Liturgy",
-  },
-  {
-    time: "18:30 – 19:30",
-    event: "Evening Nourishment & Tea",
-    tibetan: "དགོང་ཇ་དང་ཐུག་པ།",
-    desc: "A light evening repast of traditional warming noodle soup (thukpa / bag thug) or sweet milk tea with fresh mountain flatbreads.",
-    tag: "Supper",
-  },
-  {
-    time: "19:30 – 22:00",
-    event: "Dialectical Debate Assembly",
-    tibetan: "ཆོས་རྭའི་རྩོད་པ།",
-    desc: "High-energy dialectical debate in the open-air courtyard (chos rwa). Pairs of monks test epistemological definitions and philosophical logic through vocal sparring and kinetic hand-claps.",
-    tag: "Courtyard Debate",
-  },
-  {
-    time: "22:00 – 22:30",
-    event: "Bedside Recitations & Dormitory Lights Out",
-    tibetan: "མཚན་མོའི་ཁ་ཏོན་དང་གཟིམ་ཁང་།",
-    desc: "Quiet individual prayer commitments and mantra recitations in residential quarters before the monastery settles into quiet Himalayan nightfall.",
-    tag: "Nightfall",
-  },
-];
 
 const debateKinetics = [
   {
@@ -193,7 +121,8 @@ const authenticProverbs = [
       "Traditional Tibetan folk axiom against spiritual pride: profound mastery of Buddhist philosophy produces quiet humility, never boastful display.",
   },
   {
-    tibetan: "རིག་པ་ནངས་པར་འཆི་ཡང་བསླབ། །ཚེ་འདིར་མཁས་པར་མ་གྱུར་ཀྱང་། །སྐྱེ་བ་ཕྱི་མར་བཅོལ་བ་ཡི། །ནོར་ལ་རང་ཉིད་ལེན་པ་འདྲ། །",
+    tibetan:
+      "རིག་པ་ནངས་པར་འཆི་ཡང་བསླབ། །ཚེ་འདིར་མཁས་པར་མ་གྱུར་ཀྱང་། །སྐྱེ་བ་ཕྱི་མར་བཅོལ་བ་ཡི། །ནོར་ལ་རང་ཉིད་ལེན་པ་འདྲ། །",
     phonetic:
       "Rikpa nangpar chi yang lab; tsedir khepar magyur kyang; kyewa chimar cholwa yi; nor la rangnyid lenpa dra.",
     english:
@@ -260,7 +189,7 @@ const authenticProverbs = [
 
       <div class="divide-y divide-border">
         {
-          dailySchedule.map((slot, index) => (
+          DAILY_SCHEDULE.map((slot, index) => (
             <div
               id={`time-slot-${index}`}
               class="time-slot-row p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-4 transition-all duration-300 hover:bg-surface-subtle/60"
@@ -318,9 +247,9 @@ const authenticProverbs = [
         </p>
         <p class="m-0">
           The practice is intensely egalitarian. Rank and age vanish on the stone flagstones: a
-          sharp sixteen-year-old novice can cross-examine a senior Geshe. When a logical contradiction
-          appears in an opponent's thesis, the questioner snaps their fingers, strikes left palm to
-          right, and cries <em>"'Di 'khor gsum!"</em> (འདི་འཁོར་གསུམ།—"There go the three spheres!"),
+          sharp sixteen-year-old novice can cross-examine a senior Geshe. When a logical
+          contradiction appears in an opponent's thesis, the questioner snaps their fingers, strikes
+          right palm to left, and cries <em>"'Di 'khor gsum!"</em> (འདི་འཁོར་གསུམ།—"There go the three spheres!"),
           erupting into good-natured laughter that celebrates clarity overcoming confusion.
         </p>
         <p class="m-0 text-muted">
@@ -334,7 +263,7 @@ const authenticProverbs = [
         <div class="surface-card overflow-hidden rounded-2xl border border-border shadow-card">
           <Image
             src={lectureImg}
-            alt="Monks in dialectical discussion and scholastic training"
+            alt="A teacher seated before a statue of the Buddha, addressing monks in the prayer hall"
             class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
             width={640}
             height={480}
@@ -345,11 +274,10 @@ const authenticProverbs = [
             <span
               class="text-xs font-mono uppercase tracking-wider text-accent font-bold block mb-1"
             >
-              Courtyard Epistemology
+              Teaching in the prayer hall
             </span>
             <p class="text-xs text-muted font-serif m-0">
-              Challenging premises through Pramāṇa logic, where every gesture carries centuries of
-              symbolic intent.
+              Monks study the treatises with their teachers before testing them in debate.
             </p>
           </div>
         </div>
@@ -684,9 +612,9 @@ const authenticProverbs = [
         </h3>
         <p class="text-sm text-muted leading-relaxed m-0">
           Young boys entering the monastery—arriving from Himalayan communities such as Mon Tawang
-          in Arunachal Pradesh, Assam, Pemako, Spiti, Dolpo, and Mongolia—begin their education
-          with a planed pine board (<em>byang shing</em>) dusted in white chalk. With split-bamboo
-          pens dipped in soot-ink, they master the thirty Tibetan consonants.
+          in Arunachal Pradesh, Assam, Pemako, Spiti, Dolpo, and Mongolia—begin their education with
+          a planed pine board (<em>byang shing</em>) dusted in white chalk. With split-bamboo pens
+          dipped in soot-ink, they master the thirty Tibetan consonants.
         </p>
         <p class="text-sm text-muted leading-relaxed m-0">
           When an error is made, the boy simply licks his thumb or rubs a smooth river pebble over

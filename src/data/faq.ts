@@ -8,7 +8,7 @@ export const INTRODUCTION_FAQS: FaqEntry[] = [
   {
     question: "What is the Jonang tradition of Tibetan Buddhism?",
     answer:
-      "Jonang is one of the distinct historical schools of Tibetan Buddhism, formally recognized as the fifth tradition alongside Nyingma, Kagyu, Sakya, and Gelug. Founded in the 13th century by Kunpang Thukje Tsöndrü, Jonang is renowned as the primary custodian of the Shentong Madhyamaka philosophical view and the completion-stage Six-fold Vajrayoga of the Kālacakra Tantra.",
+      "Jonang is one of the distinct historical schools of Tibetan Buddhism, recognized as a major tradition in its own right alongside Nyingma, Kagyu, Sakya, and Gelug. Founded in the 13th century by Kunpang Thukje Tsöndrü, Jonang is renowned as the primary custodian of the Shentong Madhyamaka philosophical view and the completion-stage Six-fold Vajrayoga of the Kālacakra Tantra.",
   },
   {
     question: "What is Shentong (Other-Emptiness)?",
@@ -18,7 +18,7 @@ export const INTRODUCTION_FAQS: FaqEntry[] = [
   {
     question: "How does the Jonang Kālacakra transmission differ from other Tibetan schools?",
     answer:
-      "While other Tibetan schools preserved primarily the ritual and explanatory branches of the Ra lineage (rwa lugs), Jonang became the supreme guardian of the contemplative Dro lineage ('bro lugs). Jonang monks undergo intensive solitary three-year retreats practicing the completion-stage Six-fold Vajrayoga (Sbyor drug) in total darkness (mun khang).",
+      "While other Tibetan schools preserved primarily the ritual and explanatory branches of the Ra lineage (rwa lugs), Jonang became the supreme guardian of the contemplative Dro lineage ('bro lugs). Jonang monks practise its Six-fold Vajrayoga (Sbyor drug) in the traditional three-year retreat, under the guidance of a qualified teacher.",
   },
   {
     question: "Where is the main Jonang monastery in exile?",

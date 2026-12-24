@@ -1,274 +1,50 @@
 ---
 import Dharmachakra from "../icons/Dharmachakra.astro";
 import LotusFlower from "../icons/LotusFlower.astro";
-import EndlessKnot from "../icons/EndlessKnot.astro";
 import GlossaryTerm from "../ui/GlossaryTerm.astro";
 
+// Public overview only. Practice instructions, visions, recitation counts and
+// subtle-body detail are left out until the monastery approves publishing them.
 const commonPreliminaries = [
   {
-    order: "I",
     name: "Refuge & Prostrations",
     tibetan: "སྐྱབས་འགྲོ་དང་ཕྱག",
     wylie: "skyabs 'gro dang phyag",
-    target: "100,000 Accumulations",
-    dimension: "Physical Gate (Kāya)",
-    purification:
-      "Purifies physical negative karmic traces and bodily obscurations through complete five-point prostrations before the refuge field.",
-    commentary:
-      "Establishes unwavering conviction in the Three Jewels and the Three Roots as the immutable ground of all spiritual attainment.",
+    desc: "Turning to the Buddha, Dharma and Sangha with trust and humility.",
   },
   {
-    order: "II",
-    name: "Bodhicitta Generation",
+    name: "Bodhicitta",
     tibetan: "སེམས་བསྐྱེད།",
     wylie: "sems bskyed",
-    target: "100,000 Accumulations",
-    dimension: "Mind Gate (Citta)",
-    purification:
-      "Cultivates unconditional altruistic aspiration for the supreme awakening of all sentient beings without exception.",
-    commentary:
-      "Directly counteracts ego-clinging, transforming every subsequent contemplative accumulation into a cause for omniscient Buddhahood.",
+    desc: "Resolving to awaken for the benefit of all beings.",
   },
   {
-    order: "III",
-    name: "Vajrasattva 100-Syllable Mantra",
+    name: "Vajrasattva",
     tibetan: "རྡོར་སེམས་ཡིག་བརྒྱ།",
     wylie: "rdor sems yig brgya",
-    target: "100,000 Recitations",
-    dimension: "Speech Gate (Vāk)",
-    purification:
-      "Cleanses verbal obscurations, broken tantric samayas, and subtle mental stains via the nectar descent of the Hundred Syllables.",
-    commentary:
-      "Utilizes the specific Kālacakra Vajrasattva visualization to restore pristine channel purity prior to subtle wind manipulation.",
+    desc: "Acknowledging and purifying past harm.",
   },
   {
-    order: "IV",
-    name: "Cosmic Mandala Offerings",
+    name: "Mandala Offering",
     tibetan: "མཎྜལ་མཆོད་པ།",
     wylie: "maṇḍal mchod pa",
-    target: "100,000 Offerings",
-    dimension: "Merit Field (Puṇya)",
-    purification:
-      "Amasses vast stores of merit and primordial wisdom through the symbolic offering of the entire Mount Meru universe and its riches.",
-    commentary:
-      "Aligns the practitioner's inner subtle cosmos with the pure outer mandala of the enlightened Buddhas.",
+    desc: "Cultivating generosity and letting go of attachment.",
   },
   {
-    order: "V",
     name: "Guru Yoga",
     tibetan: "བླ་མའི་རྣལ་འབྱོར།",
     wylie: "bla ma'i rnal 'byor",
-    target: "100,000 Supplications",
-    dimension: "Wisdom Union (Jñāna)",
-    purification:
-      "Unifies the practitioner's stream of consciousness with the enlightened wisdom mind of the root master, indivisible from Kālacakra.",
-    commentary:
-      "The crowning preliminary; without the direct transmission and blessing of the Guru, the subtle completion yogas cannot bear fruit.",
+    desc: "Deepening devotion to the teacher and the lineage.",
   },
 ];
 
 const sixYogas = [
-  {
-    num: "01",
-    sanskrit: "Pratyāhāra",
-    tibetan: "སོར་སྡུད།",
-    wylie: "sor sdud",
-    title: "Withdrawal of the Senses",
-    tier: "Tier I: Perception of Empty Form",
-    chakra: "Navel & Sense Organs",
-    mechanic:
-      "Restraining the five sensory faculties from external objects and directing awareness into the void.",
-    experience:
-      "Emergence of the first four Night Signs (smoke, mirage, fireflies, lamp glow) within pitch darkness.",
-    source:
-      "Kālacakratantra IV.115: 'Having completely severed connection with objects, the senses remain within the mind.'",
-  },
-  {
-    num: "02",
-    sanskrit: "Dhyāna",
-    tibetan: "བསམ་གཏན།",
-    wylie: "bsam gtan",
-    title: "Meditative Absorption",
-    tier: "Tier I: Perception of Empty Form",
-    chakra: "Heart Center (Anāhata)",
-    mechanic:
-      "Stabilizing the mind single-pointedly upon the arisen empty forms with five mental factors.",
-    experience:
-      "The six Day Signs (flame, moon, sun, rāhu, lightning, bindu) arise in crystalline clarity and stability.",
-    source:
-      "Vimalaprabhā: 'Dhyāna is the five-fold mental engagement that makes empty form unwavering like a mountain.'",
-  },
-  {
-    num: "03",
-    sanskrit: "Prāṇāyāma",
-    tibetan: "སྲོག་རྩོལ།",
-    wylie: "srog rtsol",
-    title: "Vajra-Breath & Wind Control",
-    tier: "Tier II: Controlling Winds & Channels",
-    chakra: "Throat Center (Viśuddha)",
-    mechanic:
-      "Vajra-recitation (OṂ ĀḤ HŪṂ) and vase-retention breathing arrest coarse respiratory movement.",
-    experience:
-      "Karmic winds from the left (lalanā) and right (rasanā) channels enter and dissolve into the central channel (avadhūti).",
-    source:
-      "Tāranātha's Meaningful to Behold: 'When the winds enter the avadhūti, all dualistic conceptuality naturally subsides.'",
-  },
-  {
-    num: "04",
-    sanskrit: "Dhāraṇā",
-    tibetan: "འཛིན་པ།",
-    wylie: "'dzin pa",
-    title: "Immutable Retention",
-    tier: "Tier II: Controlling Winds & Channels",
-    chakra: "Six Bodily Chakras",
-    mechanic:
-      "Binding the purified prāṇas and essential drops (bindus) firmly at the six primary energy centers.",
-    experience:
-      "Coarse respiration ceases entirely; the practitioner abides in unmoving retention for days.",
-    source:
-      "Sekoddeśa: 'Retention is fixing the prāṇas in the central channel at the crown, forehead, throat, heart, navel, and secret.'",
-  },
-  {
-    num: "05",
-    sanskrit: "Anusmṛti",
-    tibetan: "རྗེས་དྲན།",
-    wylie: "rjes dran",
-    title: "Recollective Inner Blaze",
-    tier: "Tier III: Igniting Great Bliss",
-    chakra: "Navel & Central Channel",
-    mechanic:
-      "Igniting the fierce inner heat (caṇḍālī / tummo) at the navel to melt the white drops at the crown.",
-    experience:
-      "Blissful bodhicitta nectar descends through the chakras, inducing the Four Joys and supreme unchanging bliss.",
-    source:
-      "Kālacakratantra V.124: 'Through the touch of caṇḍālī, the nectar melts and the 21,600 moments of immutable bliss dawn.'",
-  },
-  {
-    num: "06",
-    sanskrit: "Samādhi",
-    tibetan: "ཏིང་ངེ་འཛིན།",
-    wylie: "ting nge 'dzin",
-    title: "Non-Dual Realization",
-    tier: "Tier III: Supreme Awakening",
-    chakra: "Omnipresent Sahajakāya",
-    mechanic:
-      "Complete and irreversible unification of supreme immutable bliss (mahāsukha) and pristine empty form (śūnyatā).",
-    experience:
-      "The physical aggregates transmute into the Sambhogakāya rainbow body endowed with all 112 marks of Buddhahood.",
-    source:
-      "Dölpopa's Mountain Dharma: 'The definitive union of supreme empty form and unchanging bliss is the state of the Primordial Buddha.'",
-  },
-];
-
-const nightSigns = [
-  {
-    no: "01",
-    name: "Smoke",
-    tibetan: "དུ་བ།",
-    sanskrit: "Dhūma",
-    desc: "Wisps of shimmering blue vapor undulating in the pure void of the dark cell.",
-  },
-  {
-    no: "02",
-    name: "Mirage",
-    tibetan: "སྨིག་རྒྱུ།",
-    sanskrit: "Marīci",
-    desc: "Wavelike shimmering streams of clear luminous water glistening in space.",
-  },
-  {
-    no: "03",
-    name: "Fireflies",
-    tibetan: "མཁྱེར་མ།",
-    sanskrit: "Khadyota",
-    desc: "Twinkling golden sparks and luminescent orbs drifting without point of origin.",
-  },
-  {
-    no: "04",
-    name: "Butter Lamp",
-    tibetan: "མར་མེ།",
-    sanskrit: "Pradīpa",
-    desc: "A calm, constant, unflickering golden radiance dispelling all coarse obscurations.",
-  },
-];
-
-const daySigns = [
-  {
-    no: "05",
-    name: "Blazing Flame",
-    tibetan: "འབར་བ།",
-    sanskrit: "Jvālā",
-    desc: "A towering pristine wisdom fire consuming all conceptual proliferation.",
-  },
-  {
-    no: "06",
-    name: "Moon Radiance",
-    tibetan: "ཟླ་བ།",
-    sanskrit: "Candra",
-    desc: "A cool, shimmering full moon disc symbolizing supreme bodhicitta nectar.",
-  },
-  {
-    no: "07",
-    name: "Sun Orb",
-    tibetan: "ཉི་མ།",
-    sanskrit: "Sūrya",
-    desc: "A brilliant solar orb radiating unconditioned luminous heat and clarity.",
-  },
-  {
-    no: "08",
-    name: "Rāhu (Eclipse)",
-    tibetan: "སྒྲ་གཅན།",
-    sanskrit: "Tamas / Rāhu",
-    desc: "A profound black void absorbing all solar and lunar conceptual winds.",
-  },
-  {
-    no: "09",
-    name: "Lightning",
-    tibetan: "གློག",
-    sanskrit: "Vidyut",
-    desc: "A flash of diamond lightning striking through the subtle channels.",
-  },
-  {
-    no: "10",
-    name: "Great Bindu",
-    tibetan: "ཐིག་ལེ་ཆེན་པོ།",
-    sanskrit: "Mahābindu",
-    desc: "The ultimate luminous sphere within which the complete Kālacakra Buddha form arises.",
-  },
-];
-
-const retreatCurriculum = [
-  {
-    stage: "Stage 01",
-    name: "Common Kālacakra Ngöndro",
-    tibetan: "ཐུན་མོང་སྔོན་འགྲོ།",
-    duration: "6 Months",
-    manual: "Sgom rim, Mthong ba don ldan & Lhan thabs",
-    desc: "Complete accumulation of the fivefold 100,000 foundational practices utilizing the root Jonang liturgy.",
-  },
-  {
-    stage: "Stage 02",
-    name: "Extraordinary Kālacakra Ngöndro",
-    tibetan: "ཐུན་མིན་སྔོན་འགྲོ།",
-    duration: "3 Months",
-    manual: "Sgom rim, Mthong ba don ldan & Lhan thabs",
-    desc: "Uncommon physical postures (yantras), subtle body channel purification, and Kālacakra-specific Guru Yoga.",
-  },
-  {
-    stage: "Stage 03",
-    name: "Generation Stage & Dark Retreat",
-    tibetan: "དུས་འཁོར་བསྐྱེད་རིམ་དང་མུན་ཁང་།",
-    duration: "6 Months",
-    manual: "Sgom rim, Mthong ba don ldan & Lhan thabs",
-    desc: "Self-visualization of the deity mandala followed by strict 50–100 day dark retreat in specialized cells.",
-  },
-  {
-    stage: "Stage 04",
-    name: "The Six-fold Vajrayoga",
-    tibetan: "སྦྱོར་བ་ཡན་ལག་དྲུག",
-    duration: "24 Months",
-    manual: "Sgom rim, Mthong ba don ldan & Lhan thabs",
-    desc: "Intensive two-year retreat mastering Pratyāhāra through Samādhi under the personal guidance of the Dorje Lopön.",
-  },
+  { sanskrit: "Pratyāhāra", tibetan: "སོར་སྡུད།", title: "Withdrawal" },
+  { sanskrit: "Dhyāna", tibetan: "བསམ་གཏན།", title: "Meditative Absorption" },
+  { sanskrit: "Prāṇāyāma", tibetan: "སྲོག་རྩོལ།", title: "Breath Control" },
+  { sanskrit: "Dhāraṇā", tibetan: "འཛིན་པ།", title: "Retention" },
+  { sanskrit: "Anusmṛti", tibetan: "རྗེས་དྲན།", title: "Recollection" },
+  { sanskrit: "Samādhi", tibetan: "ཏིང་ངེ་འཛིན།", title: "Meditative Concentration" },
 ];
 ---
 
@@ -309,9 +85,9 @@ const retreatCurriculum = [
       </div>
 
       <p class="text-base sm:text-lg text-white/90 leading-relaxed font-serif m-0">
-        In the Jonang tradition, the Kālacakra (*Wheel of Time*) is expounded as a threefold
-        indivisible reality harmonizing the external cosmos, the inner subtle anatomy, and the
-        transcendent path of liberation.
+        In the Jonang tradition, the Kālacakra (<em>Wheel of Time</em>) is expounded as a threefold
+        indivisible reality harmonizing the external cosmos, the human being, and the transcendent
+        path of liberation.
       </p>
 
       <!-- Threefold Matrix Grid -->
@@ -347,16 +123,7 @@ const retreatCurriculum = [
           </div>
           <h3 class="font-display text-base sm:text-lg font-bold text-white m-0">The Microcosm</h3>
           <p class="text-sm text-white/90 leading-relaxed m-0 font-serif">
-            The psycho-physical human body: the 72,000 subtle channels (<GlossaryTerm
-              id="nadi"
-              class="text-white hover:text-gold border-gold/60"><em>nāḍī</em></GlossaryTerm
-            >), 21,600 daily breaths (<GlossaryTerm
-              id="prana"
-              class="text-white hover:text-gold border-gold/60"><em>prāṇa</em></GlossaryTerm
-            >), and essential drops (<GlossaryTerm
-              id="bindu"
-              class="text-white hover:text-gold border-gold/60"><em>bindu</em></GlossaryTerm
-            >).
+            The human being: body, breath and mind, understood as a mirror of the outer world.
           </p>
         </div>
 
@@ -375,8 +142,7 @@ const retreatCurriculum = [
             The Spiritual Path
           </h3>
           <p class="text-sm text-white/90 leading-relaxed m-0 font-serif">
-            The contemplative method: the empowerments, generation stage deity mandalas, and the
-            definitive Six-fold Vajrayoga <GlossaryTerm
+            The path itself: empowerment, the generation stage and the Six-fold Vajrayoga of the <GlossaryTerm
               id="dzogrim"
               class="text-white hover:text-gold border-gold/60">completion stage</GlossaryTerm
             >.
@@ -392,15 +158,14 @@ const retreatCurriculum = [
           <span>❖ Sacred Transmission Requirement</span>
         </div>
         <p class="m-0 leading-relaxed font-serif">
-          This treatise provides a scholastic overview of the institutional curriculum practiced in
-          traditional Jonang three-year retreats. Authentic practice requires receiving the supreme
-          Kālacakra empowerment (<GlossaryTerm
+          This page is a general introduction, not a practice guide. The practices themselves are
+          taught privately, from teacher to student, and require the Kālacakra empowerment (<GlossaryTerm
             id="dbang"
             class="text-white hover:text-gold border-gold/60"><em>dbang</em></GlossaryTerm
           >), reading transmission (<GlossaryTerm
             id="lung"
             class="text-white hover:text-gold border-gold/60"><em>lung</em></GlossaryTerm
-          >), and experiential guidance (<GlossaryTerm
+          >), and personal guidance (<GlossaryTerm
             id="khrid"
             class="text-white hover:text-gold border-gold/60"><em>khrid</em></GlossaryTerm
           >) from a qualified <GlossaryTerm
@@ -412,7 +177,7 @@ const retreatCurriculum = [
     </div>
   </section>
 
-  <!-- II. Part I: The Foundational Accumulations (Thun mong sngon 'gro) -->
+  <!-- II. Part I: The Foundational Practices (Thun mong sngon 'gro) -->
   <section
     id="foundational-accumulations"
     class="space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]"
@@ -428,7 +193,7 @@ const retreatCurriculum = [
           <span>Part I · Foundational Purification</span>
         </div>
         <h3 class="text-2xl sm:text-3xl font-display font-bold text-ink m-0">
-          The Five Foundational Accumulations
+          The Five Foundational Practices
         </h3>
         <span
           lang="bo"
@@ -437,16 +202,12 @@ const retreatCurriculum = [
           ཐུན་མོང་གི་སྔོན་འགྲོ་རྣམ་པ་ལྔ།
         </span>
       </div>
-      <span
-        class="px-3 py-1 rounded-full bg-surface-subtle border border-border text-xs font-mono text-accent font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto"
-      >
-        500,000 Total Accumulations
-      </span>
     </div>
 
     <p class="text-base sm:text-lg text-muted font-serif leading-relaxed m-0 max-w-3xl">
-      Prior to admission into the Kālacakra retreat facility, candidates complete 500,000
-      foundational accumulations to purify physical, verbal, and mental obscurations.
+      Before entering retreat, practitioners complete five foundational practices (<GlossaryTerm
+        id="ngondro"><em>ngöndro</em></GlossaryTerm
+      >), shared across the Tibetan traditions.
     </p>
 
     <!-- Classical Illuminated Manuscript Cards -->
@@ -459,9 +220,6 @@ const retreatCurriculum = [
               <div class="flex items-baseline justify-between gap-2 border-b border-border/80 pb-2.5">
                 <span class="px-2 py-0.5 rounded bg-accent/10 text-accent font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
                   Practice 0{idx + 1}
-                </span>
-                <span class="text-[11px] font-mono font-bold text-gold shrink-0">
-                  100,000 Target
                 </span>
               </div>
 
@@ -480,19 +238,7 @@ const retreatCurriculum = [
               </div>
 
               {/* Main Explanation Body */}
-              <p class="text-sm text-ink/80 leading-relaxed font-serif m-0 pt-1">
-                {p.purification}
-              </p>
-            </div>
-
-            {/* Domain Footer Pinned to Bottom */}
-            <div class="pt-3 border-t border-border/80 mt-5">
-              <span class="text-[11px] font-mono text-accent uppercase tracking-wider block font-bold mb-0.5">
-                Target Domain
-              </span>
-              <span class="text-xs sm:text-sm text-ink font-sans font-semibold leading-snug block">
-                {p.dimension}
-              </span>
+              <p class="text-sm text-ink/80 leading-relaxed font-serif m-0 pt-1">{p.desc}</p>
             </div>
           </div>
         ))
@@ -500,299 +246,7 @@ const retreatCurriculum = [
     </div>
   </section>
 
-  <!-- III. Part II: The Hermitage of the Three Isolations & Dark Retreat -->
-  <section id="three-isolations" class="space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
-    <div
-      class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-border/80 pb-4"
-    >
-      <div class="space-y-1.5">
-        <div
-          class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-accent"
-        >
-          <Dharmachakra class="w-3.5 h-3.5 text-accent shrink-0" />
-          <span>Part II · The Secret Hermitage</span>
-        </div>
-        <h3 class="text-2xl sm:text-3xl font-display font-bold text-ink m-0">
-          Deity Generation & The Three Isolations
-        </h3>
-        <span
-          lang="bo"
-          class="text-base sm:text-lg text-accent-secondary font-tibetan font-bold block pt-1 leading-[1.6]"
-        >
-          བསྐྱེད་རིམ་དང་དབེན་པ་གསུམ།
-        </span>
-      </div>
-      <span
-        class="px-3 py-1 rounded-full bg-surface-subtle border border-border text-xs font-mono text-accent font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto"
-      >
-        50–100 Day Dark Retreat
-      </span>
-    </div>
-
-    <p class="text-base sm:text-lg text-muted font-serif leading-relaxed m-0 max-w-3xl">
-      Following the foundational accumulations, practitioners undertake the extraordinary
-      preliminaries comprising Generation Stage deity visualization (<GlossaryTerm id="kyerim"
-        ><em>bskyed rim</em></GlossaryTerm
-      >) and sensory withdrawal within dark retreat cells (<GlossaryTerm id="mun-khang"
-        ><em>mun khang</em></GlossaryTerm
-      >).
-    </p>
-
-    <!-- Two-Column Scholastic Exposition -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <!-- Left Column: Generation Stage Tracks -->
-      <div
-        class="lg:col-span-6 surface-card p-6 sm:p-8 rounded-2xl border border-border shadow-xs space-y-5 bg-surface"
-      >
-        <div class="flex items-center justify-between border-b border-border/80 pb-3">
-          <div class="space-y-0.5">
-            <span class="text-xs font-mono text-accent font-bold uppercase tracking-wider block"
-              >Deity Yoga (Bskyed Rim)</span
-            >
-            <h4 class="font-display text-xl sm:text-2xl font-bold text-ink m-0">
-              The Three Generation Tracks
-            </h4>
-          </div>
-          <span
-            class="px-2.5 py-0.5 rounded bg-accent/10 text-accent font-mono text-xs font-bold uppercase tracking-wider"
-            >Mandala Matrix</span
-          >
-        </div>
-
-        <p class="text-sm text-ink/80 leading-relaxed font-serif m-0">
-          Deity visualization is structured into three progressive tracks according to retreat phase
-          and capacity under canonical Jonang meditation manuals.
-        </p>
-
-        <div class="space-y-3 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-surface-subtle border border-border space-y-1">
-            <div class="flex items-center justify-between font-bold text-ink">
-              <span>1. Condensed Track (Lhan skyes)</span>
-              <span class="font-mono text-accent text-xs">1,000,000 Recitations</span>
-            </div>
-            <p class="text-muted text-xs m-0 leading-relaxed font-serif">
-              Single-deity Kālacakra with Consort (two-armed Sahaja form) focused on essential
-              mantra recitation.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-surface-subtle border border-border space-y-1">
-            <div class="flex items-center justify-between font-bold text-ink">
-              <span>2. Medium Track (Lha dgu thugs dkyil)</span>
-              <span class="font-mono text-accent text-xs">1,000,000 Recitations</span>
-            </div>
-            <p class="text-muted text-xs m-0 leading-relaxed font-serif">
-              Nine-Deity Mind Mandala generating the principal retinue deities and directional
-              protectors.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-surface-subtle border border-border space-y-1.5">
-            <div class="flex items-center justify-between font-bold text-ink">
-              <span>3. Extensive Track (Drug brgya so drug)</span>
-              <span class="font-mono text-accent text-xs">10,000,000 Recitations / 1 Year</span>
-            </div>
-            <p class="text-muted text-xs m-0 leading-relaxed font-serif">
-              Complete 636-Deity Mandala of Body, Speech, and Mind, practicing the <strong
-                >Fourfold Approach & Accomplishment (<em>bsnyen sgrub yan lag bzhi</em>)</strong
-              >:
-            </p>
-            <ol
-              class="text-caption-xs text-muted list-decimal list-inside space-y-0.5 pt-1 font-serif m-0"
-            >
-              <li>Supreme Royal Mandala (<em>dkyil 'khor rgyal mchog</em>)</li>
-              <li>Supreme Royal Activity (<em>las rgyal mchog</em>)</li>
-              <li>Essential Sphere Activity (<em>thig le'i rnal 'byor</em>)</li>
-              <li>Subtle Yoga (<em>phra mo'i rnal 'byor</em>)</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: The Three Isolations & Dark Retreat -->
-      <div
-        class="lg:col-span-6 surface-card p-6 sm:p-8 rounded-2xl border border-border shadow-xs space-y-5 bg-surface flex flex-col justify-between"
-      >
-        <div class="space-y-4">
-          <div class="flex items-center justify-between border-b border-border/80 pb-3">
-            <div class="space-y-0.5">
-              <span class="text-xs font-mono text-accent font-bold uppercase tracking-wider block"
-                >Dark Cell Hermitage (Mun Khang)</span
-              >
-              <h4 class="font-display text-xl sm:text-2xl font-bold text-ink m-0">
-                The Three Isolations (Dben Pa Gsum)
-              </h4>
-            </div>
-            <span
-              class="px-2.5 py-0.5 rounded bg-accent/10 text-accent font-mono text-xs font-bold uppercase tracking-wider"
-              >Sensory Void</span
-            >
-          </div>
-
-          <p class="text-sm text-ink/80 leading-relaxed font-serif m-0">
-            Conducted in complete darkness, the practice systematically isolates body, speech, and
-            mind.
-          </p>
-
-          <ul class="text-sm text-ink/80 space-y-2 list-none p-0 m-0 font-serif">
-            <li class="p-3.5 rounded-xl bg-surface-subtle border border-border leading-relaxed">
-              <strong class="text-ink font-sans font-bold">1. Physical Isolation (Lus dben):</strong
-              > Ceasing all ordinary bodily movement, adopting the sevenfold Vairocana or Kālacakra bodhisattva
-              posture.
-            </li>
-            <li class="p-3.5 rounded-xl bg-surface-subtle border border-border leading-relaxed">
-              <strong class="text-ink font-sans font-bold">2. Speech Isolation (Ngag dben):</strong> Complete
-              silence, transitioning from vocal recitation to subtle vajra-breathing in the <GlossaryTerm
-                id="avadhuti">central channel</GlossaryTerm
-              >.
-            </li>
-            <li class="p-3.5 rounded-xl bg-surface-subtle border border-border leading-relaxed">
-              <strong class="text-ink font-sans font-bold">3. Mental Isolation (Yid dben):</strong> Relinquishing
-              conceptual projection, allowing the mind to rest in primordial luminous clarity.
-            </li>
-          </ul>
-
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div class="p-3.5 rounded-xl bg-surface-subtle border border-border text-center">
-              <span class="text-xs uppercase font-mono text-muted block font-semibold mb-1"
-                >Condensed Duration</span
-              >
-              <span class="font-display text-2xl font-bold text-accent block">50 Days</span>
-              <span class="text-xs font-mono text-muted">Strict Dark Retreat</span>
-            </div>
-            <div class="p-3.5 rounded-xl bg-surface-subtle border border-border text-center">
-              <span class="text-xs uppercase font-mono text-muted block font-semibold mb-1"
-                >Extended Duration</span
-              >
-              <span class="font-display text-2xl font-bold text-accent-secondary block"
-                >100 Days</span
-              >
-              <span class="text-xs font-mono text-muted">Full Sensory Isolation</span>
-            </div>
-          </div>
-        </div>
-
-        <p
-          class="text-xs sm:text-sm text-muted italic bg-surface-subtle p-3.5 rounded-xl border border-border m-0 font-serif leading-relaxed"
-        >
-          In total darkness, the coarse ocular consciousness subsides, enabling the pristine
-          visionary signs of empty form (<GlossaryTerm id="stong-gzugs"
-            ><em>stong gzugs</em></GlossaryTerm
-          >) to emerge unhindered.
-        </p>
-      </div>
-    </div>
-
-    <!-- The Ten Visionary Signs of Empty Form Scholastic Table -->
-    <div
-      id="visionary-signs"
-      class="relative w-full rounded-2xl bg-gradient-to-b from-maroon-light via-maroon to-maroon-dark text-white border border-gold/40 p-6 sm:p-8 space-y-6 shadow-xl overflow-hidden scroll-mt-[calc(var(--header-h)+4.5rem)]"
-    >
-      <div
-        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-maroon-border pb-4"
-      >
-        <div class="space-y-1">
-          <span class="text-xs font-mono uppercase font-bold tracking-wider text-gold block">
-            Direct Perception of Empty Form
-          </span>
-          <h4 class="text-xl sm:text-2xl font-display font-bold text-white m-0">
-            The Ten Visionary Signs of Kālacakra (<em>Kālacakratantra IV.115–118</em>)
-          </h4>
-        </div>
-        <span
-          class="text-xs font-mono px-3 py-1 rounded-full bg-maroon-dark border border-gold/40 text-gold shrink-0"
-        >
-          4 Night Signs · 6 Day Signs
-        </span>
-      </div>
-
-      <p class="text-sm sm:text-base text-white/90 leading-relaxed font-serif m-0">
-        During dark retreat and sky-gazing yoga, the practitioner experiences ten sequential signs
-        of empty form arising as direct reflections of primordial
-        <GlossaryTerm id="tathagatagarbha" class="text-white hover:text-gold border-gold/60"
-          >Buddha-nature</GlossaryTerm
-        > rather than ocular phenomena.
-      </p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-        <!-- Four Night Signs (Deep Midnight Lapis / Navy) -->
-        <div
-          class="p-5 rounded-xl bg-gradient-to-b from-accent-tertiary-hover via-accent-tertiary to-accent-tertiary-hover/90 border border-accent-tertiary/60 shadow-lg flex flex-col gap-3"
-        >
-          <div class="flex items-center justify-between border-b border-accent-tertiary/50 pb-2.5">
-            <span
-              class="text-xs font-mono font-bold text-accent-tertiary-subtle uppercase flex items-center gap-2"
-            >
-              <span class="w-2 h-2 rounded-full bg-accent-tertiary"></span>
-              I. The Four Night Signs (Mun Snang)
-            </span>
-            <span
-              lang="bo"
-              class="font-tibetan text-sm sm:text-base text-gold font-bold pt-0.5 leading-[1.6]"
-              >མུན་སྣང་བཞི།</span
-            >
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {
-              nightSigns.map((s) => (
-                <div class="p-3 rounded-lg bg-accent-tertiary-hover/80 border border-accent-tertiary/50 flex flex-col gap-1">
-                  <div class="flex items-center justify-between text-xs font-mono">
-                    <span class="text-accent-tertiary-subtle font-bold">
-                      {s.no} · {s.sanskrit}
-                    </span>
-                    <span lang="bo" class="font-tibetan text-gold text-sm font-bold pt-0.5">
-                      {s.tibetan}
-                    </span>
-                  </div>
-                  <div class="font-display text-base font-bold text-white">{s.name}</div>
-                  <p class="text-xs text-white/80 leading-relaxed m-0 font-serif">{s.desc}</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-
-        <!-- Six Day Signs (Solar Saffron & Sangha Crimson) -->
-        <div
-          class="p-5 rounded-xl bg-gradient-to-b from-maroon via-maroon-dark to-maroon-surface border border-gold/40 shadow-lg flex flex-col gap-3"
-        >
-          <div class="flex items-center justify-between border-b border-maroon-border pb-2.5">
-            <span class="text-xs font-mono font-bold text-gold uppercase flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gold"></span>
-              II. The Six Day Signs (Nyin Snang)
-            </span>
-            <span
-              lang="bo"
-              class="font-tibetan text-sm sm:text-base text-gold font-bold pt-0.5 leading-[1.6]"
-              >ཉིན་སྣང་དྲུག</span
-            >
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {
-              daySigns.map((s) => (
-                <div class="p-3 rounded-lg bg-maroon-surface/90 border border-maroon-border flex flex-col gap-1">
-                  <div class="flex items-center justify-between text-xs font-mono">
-                    <span class="text-gold font-bold">
-                      {s.no} · {s.sanskrit}
-                    </span>
-                    <span lang="bo" class="font-tibetan text-gold text-sm font-bold pt-0.5">
-                      {s.tibetan}
-                    </span>
-                  </div>
-                  <div class="font-display text-base font-bold text-white">{s.name}</div>
-                  <p class="text-xs text-white/85 leading-relaxed m-0 font-serif">{s.desc}</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- IV. Part III: The Six-fold Vajrayoga (Sbyor ba yan lag drug) -->
+  <!-- III. Part II: The Six-fold Vajrayoga (Sbyor ba yan lag drug) -->
   <section id="six-yogas" class="space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
     <div
       class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-border/80 pb-4"
@@ -802,7 +256,7 @@ const retreatCurriculum = [
           class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-accent"
         >
           <Dharmachakra class="w-3.5 h-3.5 text-accent shrink-0" />
-          <span>Part III · The Supreme Completion Stage</span>
+          <span>Part II · The Completion Stage</span>
         </div>
         <h3 class="text-2xl sm:text-3xl font-display font-bold text-ink m-0">
           The Six-fold Vajrayoga
@@ -817,191 +271,37 @@ const retreatCurriculum = [
           >
         </span>
       </div>
-      <span
-        class="px-3 py-1 rounded-full bg-surface-subtle border border-border text-xs font-mono text-accent font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto"
-      >
-        Avadhūti Transmutation
-      </span>
     </div>
 
     <p class="text-base sm:text-lg text-muted font-serif leading-relaxed m-0 max-w-3xl">
-      The definitive completion stage of the Kālacakra Tantra comprises six progressive branches
-      that transmute coarse karmic winds into the indestructible wisdom body.
+      The <GlossaryTerm id="dzogrim">completion stage</GlossaryTerm> of the Kālacakra Tantra has six branches,
+      practised in order. The Jonang tradition is known for preserving them in an unbroken line. They
+      are named here for reference; the instructions are given only by a qualified teacher.
     </p>
 
-    <!-- Six Yogas Detailed Scholastic Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch pt-2">
+    <ol
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 pt-2 m-0 p-0 list-none"
+    >
       {
-        sixYogas.map((yoga) => (
-          <div class="surface-card p-6 sm:p-7 rounded-2xl border border-border border-t-4 border-t-accent hover-lift flex flex-col justify-between h-full bg-surface shadow-xs">
-            <div class="flex flex-col gap-3">
-              {/* Top Metadata Header */}
-              <div class="flex flex-col gap-1.5 border-b border-border/80 pb-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded bg-accent/10 text-accent font-mono text-xs font-bold uppercase tracking-wider shrink-0">
-                    Branch {yoga.num} · {yoga.sanskrit}
-                  </span>
-                </div>
-                <span class="text-[11px] font-mono text-muted uppercase tracking-wider block">
-                  {yoga.tier}
-                </span>
-              </div>
-
-              {/* Titles & Tibetan */}
-              <div class="space-y-1">
-                <span
-                  lang="bo"
-                  class="text-lg sm:text-xl font-tibetan font-bold text-accent-secondary block pt-1 leading-[1.6]"
-                >
-                  {yoga.tibetan}
-                </span>
-                <h4 class="font-display text-xl sm:text-2xl font-bold text-ink leading-snug m-0">
-                  {yoga.title}
-                </h4>
-              </div>
-
-              {/* Mechanics & Realization */}
-              <div class="space-y-2 pt-1 text-sm font-serif">
-                <p class="text-ink/85 leading-relaxed m-0">
-                  <strong class="font-sans font-semibold text-accent text-xs uppercase tracking-wide block mb-0.5">
-                    Mechanic:
-                  </strong>
-                  {yoga.mechanic}
-                </p>
-                <p class="text-ink/80 leading-relaxed m-0 pt-1">
-                  <strong class="font-sans font-semibold text-gold text-xs uppercase tracking-wide block mb-0.5">
-                    Realization:
-                  </strong>
-                  {yoga.experience}
-                </p>
-              </div>
-            </div>
-
-            {/* Footer Pinned to Bottom */}
-            <div class="pt-3.5 border-t border-border/80 mt-5 space-y-2">
-              <div class="flex items-center justify-between text-xs font-mono">
-                <span class="text-muted font-semibold uppercase tracking-wider">Chakra Matrix</span>
-                <span class="font-bold text-accent">{yoga.chakra}</span>
-              </div>
-              <blockquote class="text-xs italic text-muted font-serif m-0 border-l-2 border-accent/40 pl-2.5 leading-relaxed">
-                {yoga.source}
-              </blockquote>
-            </div>
-          </div>
+        sixYogas.map((yoga, idx) => (
+          <li class="surface-card p-5 sm:p-6 rounded-2xl border border-border border-t-4 border-t-accent bg-surface shadow-xs flex flex-col gap-1">
+            <span
+              lang="bo"
+              class="text-lg sm:text-xl font-tibetan font-bold text-accent-secondary block pt-1 leading-[1.6]"
+            >
+              {yoga.tibetan}
+            </span>
+            <h4 class="font-display text-xl sm:text-2xl font-bold text-ink leading-snug m-0">
+              {idx + 1}. {yoga.title}
+            </h4>
+            <em class="text-sm text-muted">{yoga.sanskrit}</em>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </section>
 
-  <!-- V. Part IV: The Ten-Fold Powerful One & Sahajakāya Fruition -->
-  <section
-    id="sahajakaya"
-    class="relative rounded-2xl sm:rounded-3xl p-6 sm:p-12 bg-gradient-to-b from-maroon-light via-maroon to-maroon-dark border border-gold/40 text-white shadow-2xl overflow-hidden scroll-mt-[calc(var(--header-h)+4.5rem)]"
-  >
-    <div
-      class="pointer-events-none absolute -top-40 right-1/4 w-[500px] h-[500px] bg-gold/15 blur-[140px] rounded-full"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="pointer-events-none absolute -bottom-40 left-1/4 w-[500px] h-[500px] bg-accent/30 blur-[140px] rounded-full"
-      aria-hidden="true"
-    >
-    </div>
-
-    <div class="relative z-10 max-w-4xl mx-auto space-y-6">
-      <div
-        class="inline-flex items-center gap-2 rounded-full bg-maroon-dark border border-gold/50 px-3.5 py-1.5 text-xs font-mono font-bold tracking-wider text-gold uppercase"
-      >
-        <Dharmachakra class="w-4 h-4 text-gold" />
-        Part IV · Sahajakāya Realization
-      </div>
-
-      <div class="space-y-2">
-        <h3
-          class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white leading-tight m-0"
-        >
-          The Ultimate Fruition: Sahajakāya
-        </h3>
-        <p
-          lang="bo"
-          class="text-base sm:text-lg text-gold font-tibetan font-bold m-0 pt-1 leading-[1.6]"
-        >
-          དཔལ་དུས་ཀྱི་འཁོར་ལོ་ལྷན་ཅིག་སྐྱེས་པའི་སྐུ་མངོན་དུ་བྱེད་པ།
-        </p>
-      </div>
-
-      <p class="text-base sm:text-lg text-white/95 leading-relaxed font-serif m-0">
-        When the 21,600 karmic winds permanently dissolve into the central channel, dualistic
-        conceptuality subsides into primordial wisdom (ye shes). The yogi actualizes the <strong
-          >Inseparable Union of Immutable Great Bliss (<GlossaryTerm
-            id="mahasukha"
-            class="text-white hover:text-gold border-gold/60"><em>Mahāsukha</em></GlossaryTerm
-          >) and All-Pervasive Empty Form (<GlossaryTerm
-            id="sunyata"
-            class="text-white hover:text-gold border-gold/60"><em>Śūnyatā</em></GlossaryTerm
-          >)</strong
-        >—attaining the Sambhogakāya rainbow body and the state of the Primordial Buddha Kālacakra
-        in a single lifetime, realizing the ultimate <GlossaryTerm
-          id="sahajakaya"
-          class="text-white hover:text-gold border-gold/60">Sahajakāya</GlossaryTerm
-        >.
-      </p>
-
-      <!-- Two Attribute Folios -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-2">
-        <div
-          class="p-5 rounded-2xl bg-maroon/90 border border-maroon-border space-y-2 shadow-inner"
-        >
-          <div class="flex items-center justify-between border-b border-maroon-border pb-2">
-            <span class="text-xs font-mono uppercase font-bold text-gold tracking-wider">
-              The Body of Empty Form
-            </span>
-            <span
-              lang="bo"
-              class="text-base sm:text-lg font-tibetan text-gold font-bold pt-1 leading-[1.6]"
-              >སྟོང་གཟུགས་ཀྱི་སྐུ།</span
-            >
-          </div>
-          <p class="text-sm text-white/90 m-0 leading-relaxed font-serif">
-            Free from coarse physical atoms; replete with the 32 major and 80 minor marks of perfect
-            Buddhahood.
-          </p>
-        </div>
-
-        <div
-          class="p-5 rounded-2xl bg-maroon/90 border border-maroon-border space-y-2 shadow-inner"
-        >
-          <div class="flex items-center justify-between border-b border-maroon-border pb-2">
-            <span class="text-xs font-mono uppercase font-bold text-gold tracking-wider">
-              Immutable Great Bliss
-            </span>
-            <span
-              lang="bo"
-              class="text-base sm:text-lg font-tibetan text-gold font-bold pt-1 leading-[1.6]"
-              >འགྱུར་མེད་ཀྱི་བདེ་ཆེན།</span
-            >
-          </div>
-          <p class="text-sm text-white/90 m-0 leading-relaxed font-serif">
-            Permanent, unconditioned realization of <GlossaryTerm
-              id="jnana"
-              class="text-white hover:text-gold border-gold/60">primordial awareness</GlossaryTerm
-            > (<em>ye shes</em>), the definitive Dharmakāya.
-          </p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 pt-3 text-sm text-white/85 border-t border-maroon-border">
-        <EndlessKnot class="w-5 h-5 text-gold shrink-0" />
-        <span
-          >Continuous lineage preservation at Main Jonang Takten Phuntsok Choeling, Sanjauli,
-          Shimla.</span
-        >
-      </div>
-    </div>
-  </section>
-
-  <!-- VI. Part V: Canonical Three-Year Retreat Curriculum -->
+  <!-- IV. Part III: The Three-Year Retreat -->
   <section id="retreat-curriculum" class="space-y-6 scroll-mt-[calc(var(--header-h)+4.5rem)]">
     <div
       class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-border/80 pb-4"
@@ -1011,10 +311,10 @@ const retreatCurriculum = [
           class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-accent"
         >
           <LotusFlower class="w-3.5 h-3.5 text-accent shrink-0" />
-          <span>Part V · Monastic Discipline</span>
+          <span>Part III · Monastic Discipline</span>
         </div>
         <h3 class="text-2xl sm:text-3xl font-display font-bold text-ink m-0">
-          The Three-Year Contemplative Retreat Curriculum
+          The Three-Year Retreat
         </h3>
         <span
           lang="bo"
@@ -1023,55 +323,13 @@ const retreatCurriculum = [
           ལོ་གསུམ་ཕྱོགས་གསུམ་གྱི་སྒྲུབ་མཚམས།
         </span>
       </div>
-      <span
-        class="px-3 py-1 rounded-full bg-surface-subtle border border-border text-xs font-mono text-accent font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto"
-      >
-        3 Years, 3 Fortnights
-      </span>
     </div>
 
     <p class="text-base sm:text-lg text-muted font-serif leading-relaxed m-0 max-w-3xl">
-      Monks of the Jonang tradition follow the canonical three-year, three-fortnight cycle (<em
-        >lo gsum phyogs gsum</em
-      >, approximately 37.5 to 39 months including preparatory and concluding intervals—often
-      termed the 3.5-year retreat), structured across four sequential stages totaling 39 months
-      under the practice manuals of Jetsun Tāranātha and Bamda Gelek Gyatso.
+      The traditional retreat lasts three years and three fortnights (<em>lo gsum phyogs gsum</em>).
+      Under the guidance of a retreat master, monks move from the foundational practices to the
+      generation stage and then the Six-fold Vajrayoga, following the manuals of Jetsun Tāranātha
+      and Bamda Gelek Gyatso.
     </p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2 items-stretch">
-      {
-        retreatCurriculum.map((r) => (
-          <div class="surface-card p-5 sm:p-6 rounded-2xl border border-border border-t-4 border-t-accent hover-lift flex flex-col justify-between h-full bg-surface shadow-xs">
-            <div class="flex flex-col gap-3">
-              <div class="flex justify-between items-baseline text-xs font-mono border-b border-border/80 pb-2">
-                <span class="px-2 py-0.5 rounded bg-accent/10 text-accent font-bold uppercase tracking-wider shrink-0">
-                  {r.stage}
-                </span>
-                <span class="text-gold font-bold shrink-0">{r.duration}</span>
-              </div>
-              <div class="space-y-1">
-                <span
-                  lang="bo"
-                  class="text-base sm:text-lg font-tibetan text-accent-secondary block font-bold pt-1 leading-[1.6]"
-                >
-                  {r.tibetan}
-                </span>
-                <h4 class="font-display text-lg sm:text-xl font-bold text-ink leading-snug m-0">
-                  {r.name}
-                </h4>
-              </div>
-              <p class="text-sm text-ink/80 leading-relaxed font-serif m-0">{r.desc}</p>
-            </div>
-
-            <div class="pt-3 border-t border-border/80 text-xs mt-4">
-              <span class="font-mono text-accent uppercase block font-bold text-[11px] tracking-wider mb-0.5">
-                Root Commentary
-              </span>
-              <span class="font-serif italic text-ink/90 block leading-snug">{r.manual}</span>
-            </div>
-          </div>
-        ))
-      }
-    </div>
   </section>
 </div>

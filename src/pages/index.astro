@@ -4,53 +4,135 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../layouts/HeroSection.astro";
 import ChapterHeader from "../components/ui/ChapterHeader.astro";
 import { SITE_METADATA } from "../data/site";
+import { STATIC_PAGE_PATHS } from "../data/staticPages";
+import { DAILY_SCHEDULE } from "../data/schedule";
+import { LINEAGE_HEAD } from "../data/lineage";
+import { SACRED_QUOTES } from "../data/quotes";
+import { TEACHERS } from "../data/teachers";
 import mainEntranceImg from "../assets/images/main-entrance.webp";
-import studentsImage from "../assets/images/young-students.webp";
+import shakyamuniImg from "../assets/images/shakyamuni_thangka.jpg";
+import ridgeImg from "../assets/images/housing-landscape.webp";
+import vajraBellImg from "../assets/images/vajra-bell.webp";
+import taranathaImg from "../assets/images/taranatha-dzamthang-thangka.webp";
+import lectureImg from "../assets/images/lecture.webp";
+import butterLampImg from "../assets/images/butter-lamp.webp";
+import yardRitualImg from "../assets/images/yard-ritual.webp";
+import studentsImg from "../assets/images/young-students.webp";
 import "../styles/homepage.css";
 
 const routes = [
   {
-    href: "/introduction",
-    title: "New to Jonang?",
-    body: "Begin with a guide to the tradition, its teachings and the words you’ll encounter.",
-    label: "Read the introduction",
+    href: STATIC_PAGE_PATHS.introduction,
+    image: shakyamuniImg,
+    title: "Introduction",
+    body: "New to Jonang? Begin here, with the tradition and the words you’ll meet.",
   },
   {
-    href: "/doctrine",
-    title: "View & philosophy",
-    body: "Explore Shentong, or ‘other-emptiness’: the Jonang understanding of Buddha-nature as free of passing obscurations.",
+    href: STATIC_PAGE_PATHS.monastery,
+    image: ridgeImg,
+    title: "The Monastery",
+    body: "Its history in Shimla, its abbots, and the calendar of prayers.",
+  },
+  {
+    href: STATIC_PAGE_PATHS.doctrine,
+    image: vajraBellImg,
+    title: "Teachings",
+    body: "Shentong, the Jonang understanding of Buddha-nature.",
+  },
+  {
+    href: STATIC_PAGE_PATHS.teachers,
+    image: taranathaImg,
+    title: "Lineage & Teachers",
+    body: "The masters who carried the tradition, and those who teach today.",
+  },
+];
+
+const seatHistory = [
+  {
+    date: "1963",
+    body: "Lama Jinpa Gyatso founds the monastery as Sangye Choeling, on the Sanjauli ridge.",
+  },
+  {
+    date: "1990",
+    body: "He offers it to His Holiness the 14th Dalai Lama, who gives it its present name.",
+  },
+  {
+    date: "1997",
+    body: "The 9th Khalkha Jetsun Dampa is appointed head of the Jonang tradition in exile.",
+  },
+  {
+    date: "2011",
+    body: "The 11th Tibetan Religious Conference recognises Jonang as a major school of Tibetan Buddhism in its own right.",
+  },
+];
+
+const teachings = [
+  {
+    href: STATIC_PAGE_PATHS.doctrine,
+    title: "Shentong",
+    body: "‘Other-emptiness’: Buddha-nature is empty of passing obscurations, but not of its own enlightened qualities.",
     label: "Explore Shentong",
   },
   {
-    href: "/kalachakra",
-    title: "Meditation & practice",
-    body: "Learn about Kālacakra and its completion-stage yoga, a guided path of meditation within the Jonang tradition.",
+    href: STATIC_PAGE_PATHS.kalachakra,
+    title: "Kālacakra",
+    body: "The ‘Wheel of Time’ tantra and its six yogas, a guided path of meditation passed from teacher to student.",
     label: "Learn about Kālacakra",
   },
+  {
+    href: STATIC_PAGE_PATHS.curriculum,
+    title: "Monastic education",
+    body: "Eighteen years of study, from Tibetan grammar and debate to the great treatises and long retreat.",
+    label: "See the curriculum",
+  },
 ];
+
 const milestones = [
   {
-    date: "13th century",
-    title: "A home at Jonang",
-    body: "Kunpang Thukje Tsöndrü unified seventeen Kālacakra lineages and established the Jonang hermitage in Tsang in 1294.",
+    date: "1243–1313",
+    title: "Kunpang Thukje Tsöndrü",
+    body: "Unified seventeen Kālacakra lineages and established the hermitage at Jonang, in Tsang, in 1294.",
     source: "/teachers#kunpang",
-    label: "Kunpang’s lineage profile",
   },
   {
-    date: "14th century",
-    title: "Dölpopa’s contribution",
-    body: "Dölpopa Sherab Gyaltsen formulated the Shentong view and constructed the Great Kumbum Stupa of Jomonang.",
+    date: "1292–1361",
+    title: "Dölpopa Sherab Gyaltsen",
+    body: "Formulated the Shentong view and built the Great Stupa of Jomonang.",
     source: "/teachers#dolpopa",
-    label: "Dölpopa & Shentong view",
   },
   {
-    date: "17th century",
-    title: "Tāranātha’s legacy",
-    body: "The scholar and historian Jetsun Tāranātha founded Takten Damchö Ling (1615) and initiated the Mongolian transmission.",
+    date: "1575–1634/35",
+    title: "Jetsun Tāranātha",
+    body: "Scholar and historian. Founded Takten Damchö Ling in 1615 and began the link with Mongolia.",
     source: "/teachers#taranatha",
-    label: "Tāranātha’s biography",
   },
 ];
+
+// Shentong's own proof text: empty of the adventitious, not empty of its qualities.
+const verse = SACRED_QUOTES.find((quote) => quote.source.endsWith("I.155"))!;
+
+const day = DAILY_SCHEDULE.filter(({ time }) =>
+  ["05:00", "05:30", "08:30", "13:00", "16:30", "19:30"].some((start) => time.startsWith(start))
+);
+
+const teacher = (slug: string) => TEACHERS.find((entry) => entry.slug === slug)!;
+const gyaltsab = teacher("choekyi-nangpa-rinpoche");
+const abbot = teacher("kunga-choephel-rinpoche");
+const leaders = [
+  {
+    href: "/teachers#jetsun-dampa",
+    name: LINEAGE_HEAD.name,
+    tibetanName: LINEAGE_HEAD.tibetanName,
+    role: "Head of the Jonang tradition in exile, 1997–2012",
+    portrait: LINEAGE_HEAD.portrait,
+  },
+  { ...gyaltsab, href: `/teachers#${gyaltsab.id}`, role: "Jonang Gyaltsab and Dorje Lopön" },
+  { ...abbot, href: `/teachers#${abbot.id}`, role: "Current abbot" },
+];
+
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  "Jonang Takten Phuntsok Choeling, Sanjauli, Shimla"
+)}`;
 ---
 
 <BaseLayout
@@ -60,77 +142,169 @@ const milestones = [
   imageAlt="Monks gathered in front of Main Jonang Takten Phuntsok Choeling in Sanjauli, Shimla"
   lcpImage={{
     src: mainEntranceImg,
-    width: 1120,
-    widths: [480, 800, 1120],
-    sizes: "(min-width: 900px) 50vw, 100vw",
+    width: 1600,
+    widths: [480, 800, 1200, 1600],
+    sizes: "(min-width: 1000px) 60vw, 100vw",
     quality: 78,
   }}
 >
   <main id="main-content" tabindex="-1" class="homepage focus:outline-none">
     <HeroSection />
 
-    <section class="home-section home-community" aria-labelledby="community-heading" id="community">
-      <div class="home-container home-split">
-        <figure class="home-photo">
-          <Image
-            src={studentsImage}
-            alt="Young monks studying together at a table"
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 900px) 45vw, 100vw"
-            loading="lazy"
-          />
-          <figcaption>Faces of the monastic community</figcaption>
-        </figure>
-        <div class="home-copy">
-          <ChapterHeader
-            chapter="The living monastery"
-            title="A place to study, practise and belong"
-            id="community-heading"
-          />
-          <p>
-            Welcome to Main Jonang Takten Phuntsok Choeling, a Tibetan Buddhist monastery in
-            Sanjauli, Shimla. Here, monastic life brings together learning, prayer and meditation in
-            the Jonang tradition.
-          </p>
-          <p>
-            Meet the community, explore the monastery’s story, or take a closer look at daily life.
-          </p>
-          <div class="home-links">
-            <a href="/monastery">Meet the monastery <span aria-hidden="true">↗</span></a><a
-              href="/living-tradition">Discover daily life <span aria-hidden="true">↗</span></a
-            >
-          </div>
-        </div>
+    <section class="home-section home-start" aria-labelledby="learning-heading">
+      <div class="home-container home-stack">
+        <h2 id="learning-heading">Where to begin</h2>
+        <ul class="home-routes">
+          {
+            routes.map((route) => (
+              <li>
+                <a href={route.href} class="home-route">
+                  <Image
+                    src={route.image}
+                    alt=""
+                    width={560}
+                    height={420}
+                    widths={[280, 560]}
+                    sizes="(min-width: 1000px) 270px, (min-width: 600px) 45vw, 7rem"
+                    loading="lazy"
+                  />
+                  <span class="home-route-text">
+                    <span class="home-route-title">{route.title}</span>
+                    <span class="home-route-body">{route.body}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
-    <section class="home-section home-learning" aria-labelledby="learning-heading">
-      <div class="home-container home-stack">
-        <ChapterHeader
-          chapter="Explore the tradition"
-          title="Start with curiosity"
-          lede="An introduction is all you need to begin. Follow the path that interests you."
-          id="learning-heading"
+    <section class="home-section home-tint" aria-labelledby="community-heading" id="community">
+      <div class="home-container home-split">
+        <div class="home-copy">
+          <ChapterHeader
+            title="The seat of the Jonang school in exile"
+            tibetanTitle="དགོན་གནས་བྱུང་རབས་དང་འཛིན་སྐྱོང་།"
+            id="community-heading"
+          />
+          <p>
+            Jonang began in the mountains of central Tibet more than seven centuries ago. In exile,
+            its teachings and practice are kept alive here in Shimla.
+          </p>
+          <dl class="home-register">
+            {
+              seatHistory.map((entry) => (
+                <div>
+                  <dt>{entry.date}</dt>
+                  <dd>{entry.body}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <a class="home-button home-button--outline" href="/monastery"
+            >Read the monastery’s history</a
+          >
+        </div>
+        <Image
+          class="home-photo"
+          src={lectureImg}
+          alt="A teacher seated before a statue of the Buddha, addressing monks in the prayer hall"
+          width={1200}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1000px) 45vw, 100vw"
+          loading="lazy"
         />
-        <div class="home-routes">
+      </div>
+    </section>
+
+    <section class="home-verse" aria-label="A verse on Buddha-nature">
+      <Image
+        class="home-verse-photo"
+        src={butterLampImg}
+        alt=""
+        width={1600}
+        widths={[640, 1024, 1600]}
+        sizes="100vw"
+        quality={60}
+        loading="lazy"
+      />
+      <figure class="home-container">
+        <blockquote>
+          <div lang="bo" class="font-tibetan" set:html={verse.originalQuoteHtml} />
+          <div class="font-display" set:html={verse.quoteHtml} />
+        </blockquote>
+        <figcaption>{verse.source.replace(" Root Verse", ", verse")}</figcaption>
+      </figure>
+    </section>
+
+    <section class="home-section" aria-labelledby="teachings-heading">
+      <div class="home-container home-stack">
+        <ChapterHeader title="What is taught and practised" id="teachings-heading" />
+        <div class="home-columns">
           {
-            routes.map((route) => (
-              <a href={route.href} class="home-route">
-                <>
-                  <h3>{route.title}</h3>
-                  <p>{route.body}</p>
-                  <span class="home-route-link">
-                    {route.label} <span aria-hidden="true">→</span>
-                  </span>
-                </>
-              </a>
+            teachings.map((item) => (
+              <div class="home-entry">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <a href={item.href}>{item.label}</a>
+              </div>
             ))
           }
         </div>
-        <div class="home-links">
-          <a href="/curriculum">Explore monastic education <span aria-hidden="true">↗</span></a><a
-            href="/glossary">Browse the glossary <span aria-hidden="true">↗</span></a
-          >
+        <p class="home-aside">
+          Unfamiliar word? <a href="/glossary">Look it up in the glossary</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="home-section home-tint" aria-labelledby="day-heading">
+      <div class="home-container home-split">
+        <div class="home-photos">
+          <Image
+            class="home-photo"
+            src={yardRitualImg}
+            alt="Monks in red ceremonial hats seated in rows in the courtyard, sounding hand drums"
+            width={1200}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1000px) 45vw, 100vw"
+            loading="lazy"
+          />
+          <Image
+            class="home-photo"
+            src={studentsImg}
+            alt="Two young monks writing in their notebooks in class"
+            width={1200}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1000px) 45vw, 100vw"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-copy">
+          <ChapterHeader
+            title="A day at the monastery"
+            tibetanTitle="ཉིན་རེའི་དུས་ཚོད་དང་འཚོ་བའི་རིམ་པ།"
+            id="day-heading"
+          />
+          <ol class="home-day">
+            {
+              day.map((slot) => (
+                <li>
+                  <time datetime={slot.time.slice(0, 5)}>{slot.time.slice(0, 5)}</time>
+                  <span>
+                    {slot.event}
+                    <span lang="bo" class="font-tibetan">
+                      {slot.tibetan}
+                    </span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="home-links">
+            <a class="home-button home-button--outline" href="/living-tradition">See daily life</a>
+            <a class="home-secondary" href="/gallery">View the photo gallery</a>
+          </div>
         </div>
       </div>
     </section>
@@ -138,52 +312,68 @@ const milestones = [
     <section class="home-section" aria-labelledby="history-heading">
       <div class="home-container home-stack">
         <ChapterHeader
-          chapter="Roots & lineage"
-          title="A tradition handed from teacher to student"
+          title="A lineage handed from teacher to student"
+          tibetanTitle="སྔོན་བྱོན་རྒྱལ་བ་གོང་མ་དང་བཙན་བྱོལ་བསྟན་བདག"
           id="history-heading"
         />
-        <ol class="home-history">
+        <ol class="home-columns home-history">
           {
             milestones.map((milestone) => (
-              <li>
-                <>
-                  <span class="home-date">{milestone.date}</span>
-                  <h3>{milestone.title}</h3>
-                  <p>{milestone.body}</p>
-                  <a href={milestone.source}>
-                    {milestone.label} <span aria-hidden="true">↗</span>
-                  </a>
-                </>
+              <li class="home-entry">
+                <span class="home-date">{milestone.date}</span>
+                <h3>
+                  <a href={milestone.source}>{milestone.title}</a>
+                </h3>
+                <p>{milestone.body}</p>
               </li>
             ))
           }
         </ol>
-        <div class="home-links">
-          <a href="/teachers#jetsun-dampa">H.H. 9th Jetsun Dampa & Shimla seat <span aria-hidden="true">↗</span></a><a
-            href="/teachers">Meet all masters & abbots <span aria-hidden="true">↗</span></a
-          ><a href="/monastery">Read the monastery’s history <span aria-hidden="true">↗</span></a>
-        </div>
+        <ul class="home-leaders">
+          {
+            leaders.map((leader) => (
+              <li>
+                <Image
+                  src={leader.portrait}
+                  alt=""
+                  width={480}
+                  height={600}
+                  widths={[240, 480]}
+                  sizes="(min-width: 700px) 350px, 7rem"
+                  loading="lazy"
+                />
+                <div>
+                  <h3>
+                    <a href={leader.href}>{leader.name}</a>
+                  </h3>
+                  <span lang="bo" class="font-tibetan">
+                    {leader.tibetanName}
+                  </span>
+                  <p>{leader.role}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="home-button home-button--outline" href="/teachers">Meet all the teachers</a>
       </div>
     </section>
 
-    <section class="home-section home-contact" id="contact" aria-labelledby="contact-heading">
+    <section class="home-section home-tint" id="contact" aria-labelledby="contact-heading">
       <div class="home-container home-split">
         <div class="home-copy">
-          <ChapterHeader
-            chapter="Sanjauli, Shimla · India"
-            title="Get in touch"
-            id="contact-heading"
-          />
+          <ChapterHeader title="Visit or get in touch" id="contact-heading" />
           <p>
-            For questions about the monastery or visiting, contact the office before making plans.
+            Planning a visit, or have a question about the monastery? Please contact the office
+            before making plans.
           </p>
           <a class="home-button" href={`mailto:${SITE_METADATA.contact.email}`}
-            >Email the monastery <span aria-hidden="true">↗</span></a
+            >Email the monastery</a
           >
         </div>
         <address class="home-address">
-          <span class="home-date">Monastery office</span>
           {SITE_METADATA.contact.addressLines.map((line) => <span>{line}</span>)}
+          <a href={mapUrl}>Find us on Google Maps</a>
           <a href={`mailto:${SITE_METADATA.contact.email}`}>{SITE_METADATA.contact.email}</a>
           <a href={`tel:${SITE_METADATA.contact.phone.replace(/\s+/g, "")}`}
             >{SITE_METADATA.contact.phone}</a
@@ -195,19 +385,13 @@ const milestones = [
     <section class="home-section home-support" aria-labelledby="support-heading">
       <div class="home-container home-support-inner">
         <div class="home-copy">
-          <ChapterHeader
-            chapter="Support"
-            title="Help sustain monastic life"
-            id="support-heading"
-          />
+          <ChapterHeader title="Help sustain monastic life" id="support-heading" />
           <p>
-            Your generosity supports the monastery and its community. Our giving page explains how
-            to offer general support and contact the office with donation questions.
+            Your generosity supports the monastery and its community. The giving page explains how
+            to offer general support, and how to reach the office with questions.
           </p>
         </div>
-        <a class="home-button" href="/donate"
-          >Support the monastery <span aria-hidden="true">→</span></a
-        >
+        <a class="home-button" href="/donate">Donate to the monastery</a>
       </div>
     </section>
   </main>

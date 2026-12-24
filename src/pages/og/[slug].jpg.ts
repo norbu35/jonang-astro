@@ -4,7 +4,7 @@ import path from "path";
 import sharp from "sharp";
 import housingLandscapeImg from "../../assets/images/housing-landscape.webp";
 import landscapeXxlImg from "../../assets/images/landscape_xxl.jpeg";
-import protectorThangkaImg from "../../assets/images/raudrantaka-dzamthang-thangka.webp";
+import shakyamuniThangkaImg from "../../assets/images/shakyamuni_thangka.jpg";
 import kalachakraEmblemImg from "../../assets/images/kalachakra-emblem.webp";
 import taranathaThangkaImg from "../../assets/images/taranatha-dzamthang-thangka.webp";
 import refugeTreeImg from "../../assets/images/jonang-refuge-tree.webp";
@@ -20,8 +20,8 @@ export const PORTRAIT_OG_SOURCES: Record<string, { image: ImageMetadata; filePat
     filePath: "src/assets/images/landscape_xxl.jpeg",
   },
   doctrine: {
-    image: protectorThangkaImg,
-    filePath: "src/assets/images/raudrantaka-dzamthang-thangka.webp",
+    image: shakyamuniThangkaImg,
+    filePath: "src/assets/images/shakyamuni_thangka.jpg",
   },
   kalachakra: {
     image: kalachakraEmblemImg,

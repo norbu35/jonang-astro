@@ -5,16 +5,15 @@ import { FOOTER_NAVIGATION } from "../data/navigation";
 import { STATIC_PAGE_PATHS } from "../data/staticPages";
 
 import kalachakraIcon from "../assets/icons/kalachakra-icon.webp";
-import kalachakraMantra from "../assets/icons/kalachakra-mantra.svg";
 ---
 
 <footer
-  class="relative flex flex-col items-center gap-10 bg-gradient-to-b from-accent-hover via-maroon-light to-maroon px-6 pb-8 pt-12 text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-gold/60 before:to-transparent before:content-['']"
+  class="relative flex flex-col items-center gap-10 bg-gradient-to-b from-maroon-light to-maroon px-6 pb-8 pt-12 text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-gold/60 before:to-transparent before:content-['']"
 >
   <div
     class="mx-auto grid w-full max-w-6xl gap-10 text-sm text-white/90 md:grid-cols-[1.1fr_1fr_0.95fr] md:items-start"
   >
-    <!-- Left Column: Blessing & Kalachakra Mantra -->
+    <!-- Left Column: Blessing -->
     <div class="flex flex-col items-center gap-4 md:items-start">
       <div class="text-xs font-bold uppercase tracking-wider text-gold">Blessing</div>
       <div class="flex flex-row gap-4 items-center">
@@ -24,38 +23,10 @@ import kalachakraMantra from "../assets/icons/kalachakra-mantra.svg";
           alt="Kālacakra emblem"
           width={125}
         />
-        <Image
-          class="mx-auto invert brightness-125 drop-shadow-md"
-          src={kalachakraMantra}
-          alt="Kālacakra Tenfold Sovereign Mantra calligraphy (Oṃ Hkṣmlvryaṃ Svāhā)"
-          height={150}
-        />
       </div>
       <div
         class="max-w-[440px] space-y-2.5 text-center text-sm italic text-white/90 md:text-left font-serif leading-relaxed"
       >
-        <div class="space-y-0.5 not-italic">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-white/70">
-            Tenfold Sovereign Monogram
-          </div>
-          <div class="pt-0.5 text-sm font-bold text-gold font-tibetan tracking-normal leading-[1.6]" lang="bo">
-            {SITE_METADATA.blessing.monogramTibetanMantra}
-          </div>
-          <div class="text-xs font-bold text-gold/90 font-mono tracking-wider">
-            {SITE_METADATA.blessing.monogramMantra}
-          </div>
-        </div>
-        <div class="space-y-0.5 not-italic">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-white/70">
-            Kālacakra Heart Mantra
-          </div>
-          <div class="pt-0.5 text-sm font-bold text-gold/95 font-tibetan tracking-normal leading-[1.6]" lang="bo">
-            {SITE_METADATA.blessing.heartTibetanMantra}
-          </div>
-          <div class="text-xs font-bold text-gold/85 font-mono tracking-wider">
-            {SITE_METADATA.blessing.heartMantra}
-          </div>
-        </div>
         <p class="m-0 pt-0.5">{SITE_METADATA.blessing.text}</p>
       </div>
     </div>
@@ -69,11 +40,11 @@ import kalachakraMantra from "../assets/icons/kalachakra-mantra.svg";
               {section.heading}
             </div>
             <nav aria-label={section.heading} class="w-full">
-              <ul class="m-0 flex list-none flex-col gap-3 text-sm">
+              <ul class="m-0 flex list-none flex-col gap-1 text-base">
                 {section.links.map((link) => (
                   <li class="m-0 list-none">
                     <a
-                      class="text-white/85 transition-colors hover:text-gold font-medium py-0.5 inline-block"
+                      class="text-white/85 transition-colors hover:text-gold font-medium py-1.5 inline-block"
                       href={link.href}
                     >
                       {link.label}
@@ -125,18 +96,13 @@ import kalachakraMantra from "../assets/icons/kalachakra-mantra.svg";
     <div
       class="flex items-center justify-center gap-4 text-xs font-semibold uppercase tracking-wider text-gold"
     >
-      <a href={STATIC_PAGE_PATHS.sitemap} class="transition-colors hover:text-white">Sitemap</a>
-      <span>·</span>
-      <a href={STATIC_PAGE_PATHS.donate} class="transition-colors hover:text-white">Support Monks</a
-      >
-      <span>·</span>
-      <a href={STATIC_PAGE_PATHS.monastery} class="transition-colors hover:text-white"
-        >About Sanjauli</a
+      <a href={STATIC_PAGE_PATHS.sitemap} class="py-2 transition-colors hover:text-white">Sitemap</a
       >
     </div>
     <div class="mt-4 text-xs text-white/70 space-y-1">
       <div>
-        &copy; {new Date().getFullYear()} {SITE_METADATA.name}. All rights reserved.
+        &copy; {new Date().getFullYear()}
+        {SITE_METADATA.name}. All rights reserved.
       </div>
     </div>
   </div>

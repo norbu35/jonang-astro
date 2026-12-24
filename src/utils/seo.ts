@@ -236,20 +236,14 @@ export function getPageSpecificSchema(
         "@id": `${SITE_URL}/kalachakra#article`,
         headline: "The Kālacakra Six-fold Vajrayoga in the Jonang Dro Transmission",
         description:
-          "Doctrinal and contemplative manual of the Dro lineage completion stage: dark retreat three isolations and the Six-fold Vajrayoga (Sbyor drug).",
+          "An introduction to the Kālacakra Tantra in the Dro lineage, the Six-fold Vajrayoga (Sbyor drug) and the three-year retreat.",
         inLanguage: "en",
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
         ...(meta?.imageUrl ? { image: meta.imageUrl } : {}),
         ...(meta?.modifiedTime ? { dateModified: meta.modifiedTime } : {}),
         author: { "@id": MONASTERY_ID },
         publisher: { "@id": MONASTERY_ID },
-        about: [
-          "Kālacakra Tantra",
-          "Six-fold Vajrayoga",
-          "Dro Lineage",
-          "Three Isolations (Mun khang)",
-          "Sahajakāya",
-        ],
+        about: ["Kālacakra Tantra", "Six-fold Vajrayoga", "Dro Lineage"],
         url: `${SITE_URL}/kalachakra`,
       },
     ];
@@ -314,7 +308,7 @@ export function getPageSpecificSchema(
         alternateName: "བླ་མ་སྦྱིན་པ་རྒྱ་མཚོ།",
         url: `${SITE_URL}/teachers#lama-jinpa`,
         description:
-          "Established Sangye Choeling Monastery in Sanjauli, Shimla (1962–1963) and offered it to H.H. the 14th Dalai Lama in 1990.",
+          "Established Sangye Choeling Monastery in Sanjauli, Shimla (1963) and offered it to H.H. the 14th Dalai Lama in 1990.",
       },
     ];
 

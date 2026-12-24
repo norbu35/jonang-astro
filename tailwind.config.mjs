@@ -32,6 +32,11 @@ export default {
         button: ["Plus Jakarta Sans Variable", "Plus Jakarta Sans", "sans-serif"],
         quote: ["Cormorant Garamond", "Georgia", "serif"],
       },
+      // Text needs more contrast than fills, so the accents have separate text tokens.
+      textColor: {
+        accent: "var(--accent-text)",
+        "accent-secondary": "var(--accent-secondary-text)",
+      },
       colors: {
         bg: "var(--bg)",
         ink: "var(--fg)",

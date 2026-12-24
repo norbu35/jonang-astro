@@ -77,10 +77,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "lecture-debate",
     image: lectureImg,
-    title: "Philosophical Debate",
-    titleBo: "ཆོས་རྭའི་རྩོད་པ།",
+    title: "Teaching in the Prayer Hall",
     category: "Study",
-    alt: "Monastic students participating in Pramāṇa debate and lecture classes",
+    alt: "A teacher seated before a statue of the Buddha, addressing monks in the prayer hall",
   },
   {
     id: "young-students",

@@ -18,6 +18,9 @@ export default defineConfig({
   site: "https://jonang.in",
   output: "static",
   trailingSlash: "never",
+  // Astro 7's default ("jsx") drops the space where a line break sits next to an
+  // inline element, which ran words together throughout the prose ("theKalachakra").
+  compressHTML: true,
   build: {
     format: "file",
   },

@@ -6,12 +6,12 @@ import StickyPageNav from "../../components/ui/StickyPageNav.astro";
 import GlossaryTerm from "../../components/ui/GlossaryTerm.astro";
 import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 
-import protectorThangka from "../../assets/images/raudrantaka-dzamthang-thangka.webp";
+import shakyamuniThangka from "../../assets/images/shakyamuni_thangka.jpg";
 
 const doctrineNavItems = [
   { id: "shentong-view", label: "01 · Shentong View", short: "01 · Shentong" },
   { id: "three-turnings", label: "02 · Three Turnings", short: "02 · Turnings" },
-  { id: "dolpopa-documentary", label: "03 · Dolpopa Film", short: "03 · Film" },
+  { id: "dolpopa-documentary", label: "03 · Dölpopa Film", short: "03 · Film" },
   { id: "comparative-matrix", label: "04 · Rangtong & Shentong", short: "04 · Matrix" },
   { id: "scriptural-verses", label: "05 · Root Verses", short: "05 · Verses" },
   { id: "lineage-masters", label: "06 · Lineage Masters", short: "06 · Masters" },
@@ -23,8 +23,8 @@ const doctrineNavItems = [
 <BaseLayout
   title="The Jonang Doctrine & Shentong View | Jonang Monastery"
   description="Comprehensive study of Jonang Shentong Madhyamaka philosophy: the definitive Third Turning, Tathāgatagarbha Buddha-nature, and Dölpopa Sherab Gyaltsen's Mountain Doctrine."
-  image={protectorThangka}
-  imageAlt="19th-Century Jonang Dzamthang Style Thangka of Mahākāla Raudrāntaka"
+  image={shakyamuniThangka}
+  imageAlt="Thangka of Buddha Śākyamuni"
   type="article"
   preloadTibetanBold={true}
   breadcrumbs={[{ name: "The Jonang Doctrine", path: STATIC_PAGE_PATHS.doctrine }]}
@@ -148,7 +148,7 @@ const doctrineNavItems = [
             <div class="flex flex-wrap items-center gap-4 pt-1 sm:pt-2">
               <a
                 href="#doctrine-content"
-                class="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-gold hover:bg-accent-secondary-hover text-ink font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-gold/40 hover:-translate-y-1 active:scale-[0.97]"
+                class="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-gold hover:bg-accent-secondary-hover text-[#190a0c] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-gold/40 hover:-translate-y-1 active:scale-[0.97]"
               >
                 <span>Explore Shentong Matrix</span>
                 <span>↓</span>
@@ -175,8 +175,8 @@ const doctrineNavItems = [
                   class="relative aspect-[3/4] sm:aspect-[4/5] lg:aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-maroon-dark shadow-inner"
                 >
                   <Image
-                    src={protectorThangka}
-                    alt="19th-Century Thangka of Mahakala Raudrantaka (Killer of Rudra / Gonpo Trakshe) in Jonang Dzamthang Style"
+                    src={shakyamuniThangka}
+                    alt="Thangka of Buddha Śākyamuni seated in meditation"
                     width={800}
                     height={1200}
                     class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover/thangka:scale-105"
@@ -194,32 +194,10 @@ const doctrineNavItems = [
                     <span
                       class="text-caption uppercase tracking-wider text-gold font-mono font-bold block"
                     >
-                      Jonang Dzamthang Style Thangka
-                    </span>
-                    <span class="text-xs text-white/80 leading-snug block">
-                      Mahākāla Raudrāntaka (Killer of Rudra) · 19th Century Mineral Pigment · Garuda
-                      Virtual Museum
+                      Buddha Śākyamuni
                     </span>
                   </div>
-
-                  <!-- Zoom Trigger Badge -->
-                  <a
-                    href="https://www.himalayanart.org/items/81449/images/primary#-634,-1687,1867,-436"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="absolute top-3 right-3 bg-black/80 backdrop-blur-md rounded-full px-3 py-1.5 text-xs font-mono text-gold border border-gold/50 opacity-90 sm:opacity-0 sm:group-hover/thangka:opacity-100 transition-all flex items-center gap-1.5 shadow-lg hover:scale-105 min-h-[36px]"
-                    aria-label="Zoom into high-resolution painting on Himalayan Art Resources"
-                  >
-                    <span>Zoom Protector Artwork</span>
-                    <span>⚲</span>
-                  </a>
                 </div>
-              </div>
-
-              <!-- Caption Metadata Footer -->
-              <div class="flex items-center justify-between text-caption text-white/70 pt-3 px-2">
-                <span>Garuda Virtual Museum Collection</span>
-                <span class="font-mono text-gold">HAR Item 81449</span>
               </div>
             </div>
           </div>

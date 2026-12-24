@@ -90,11 +90,15 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     await fs.mkdir("docs/homepage-followup", { recursive: true });
     await page.evaluate(async () => {
       scrollTo({ top: 0, behavior: "instant" });
+      // Off-screen lazy images never settle decode() until they start loading.
+      for (const img of document.images) img.loading = "eager";
       await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
     });
     await page.screenshot({ path: `docs/homepage-followup/${name}-desktop.png`, fullPage: true });
     await page.setViewportSize({ width: 375, height: 900 });
     await page.evaluate(async () => {
+      // Off-screen lazy images never settle decode() until they start loading.
+      for (const img of document.images) img.loading = "eager";
       await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
     });
     await page.screenshot({ path: `docs/homepage-followup/${name}-mobile.png`, fullPage: true });

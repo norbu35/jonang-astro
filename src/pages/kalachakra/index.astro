@@ -9,23 +9,20 @@ import { STATIC_PAGE_PATHS } from "../../data/staticPages";
 import kalachakraEmblem from "../../assets/images/kalachakra-emblem.webp";
 
 const kalachakraNavItems = [
-  { id: "three-kalacakras", label: "01 · Three Kālacakras", short: "01 · Matrix" },
+  { id: "three-kalacakras", label: "01 · Three Kālacakras", short: "01 · Overview" },
   {
     id: "foundational-accumulations",
-    label: "02 · Preliminaries (Ngöndro)",
+    label: "02 · Foundational Practices",
     short: "02 · Ngöndro",
   },
-  { id: "three-isolations", label: "03 · Dark Retreat", short: "03 · Retreat" },
-  { id: "visionary-signs", label: "04 · Ten Signs", short: "04 · Signs" },
-  { id: "six-yogas", label: "05 · Six-fold Vajrayoga", short: "05 · 6 Yogas" },
-  { id: "sahajakaya", label: "06 · Sahajakāya Fruition", short: "06 · Fruition" },
-  { id: "retreat-curriculum", label: "07 · 3-Year Retreat", short: "07 · Retreat" },
+  { id: "six-yogas", label: "03 · Six-fold Vajrayoga", short: "03 · 6 Yogas" },
+  { id: "retreat-curriculum", label: "04 · Three-Year Retreat", short: "04 · Retreat" },
 ];
 ---
 
 <BaseLayout
   title="Kalachakra Practice & Six Yogas | Jonang Monastery"
-  description="The unbroken Dro lineage of Kalachakra Tantra preserved at Jonang Monastery: dark retreat three isolations (mun khang) and completion-stage Six-fold Vajrayoga (Sbyor drug)."
+  description="The unbroken Dro lineage of Kalachakra Tantra preserved at Jonang Monastery: an introduction to the three Kālacakras, the foundational practices, the Six-fold Vajrayoga and the three-year retreat."
   image={kalachakraEmblem}
   imageAlt="The Ten-Fold Powerful Monogram of Kālacakra (Rnam bcu dbang ldan)"
   type="article"
@@ -80,15 +77,7 @@ const kalachakraNavItems = [
                 >—the definitive completion-stage practice of the <GlossaryTerm
                   id="kalachakra"
                   class="text-white hover:text-gold border-gold/60">Kālacakra Tantra</GlossaryTerm
-                >, uniting
-                <GlossaryTerm id="mahasukha" class="text-white hover:text-gold border-gold/60"
-                  >immutable great bliss</GlossaryTerm
-                > (<em>mahāsukha</em>) with all-pervasive <GlossaryTerm
-                  id="stong-gzugs"
-                  class="text-white hover:text-gold border-gold/60">empty form</GlossaryTerm
-                > (<GlossaryTerm id="sunyata" class="text-white hover:text-gold border-gold/60"
-                  ><em>śūnyatā</em></GlossaryTerm
-                >). While Tibetan history saw dual transmissions through the ritual-focused <GlossaryTerm
+                >. While Tibetan history saw dual transmissions through the ritual-focused <GlossaryTerm
                   id="ra-lineage"
                   class="text-white hover:text-gold border-gold/60"
                   >Ra Lineage (<em>rwa lugs</em>)</GlossaryTerm
@@ -118,7 +107,7 @@ const kalachakraNavItems = [
                 <li class="flex items-start gap-2">
                   <span class="text-gold font-bold">•</span>
                   <span
-                    ><strong>The Foundational Accumulations:</strong> 500,000 preliminary practices (<GlossaryTerm
+                    ><strong>The Foundational Practices:</strong> five preliminary practices (<GlossaryTerm
                       id="ngondro"
                       class="text-white hover:text-gold border-gold/60"
                       ><em>ngöndro</em></GlossaryTerm
@@ -128,21 +117,14 @@ const kalachakraNavItems = [
                 <li class="flex items-start gap-2">
                   <span class="text-gold font-bold">•</span>
                   <span
-                    ><strong>Dark Retreat & Sensory Deprivation:</strong> 50–100 days in dark cells (<GlossaryTerm
-                      id="mun-khang"
-                      class="text-white hover:text-gold border-gold/60"
-                      ><em>mun khang</em></GlossaryTerm
-                    >) giving rise to the ten visionary signs of empty form.</span
+                    ><strong>The Six-fold Vajrayoga:</strong> the completion stage, taught privately by
+                    a qualified teacher.</span
                   >
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="text-gold font-bold">•</span>
                   <span
-                    ><strong>The Six Branches of Completion:</strong> Pratyāhāra through Samādhi, transmuting
-                    coarse energies into the <GlossaryTerm
-                      id="sahajakaya"
-                      class="text-white hover:text-gold border-gold/60">Sahaja</GlossaryTerm
-                    > rainbow body.</span
+                    ><strong>The Three-Year Retreat:</strong> the traditional setting for this practice.</span
                   >
                 </li>
               </ul>
@@ -152,9 +134,9 @@ const kalachakraNavItems = [
             <div class="flex flex-wrap items-center gap-4 pt-1 sm:pt-2">
               <a
                 href="#curriculum-content"
-                class="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-gold hover:bg-accent-secondary-hover text-ink font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                class="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-gold hover:bg-accent-secondary-hover text-[#190a0c] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
               >
-                <span>Read Contemplative Treatise</span>
+                <span>Read the Overview</span>
                 <span>↓</span>
               </a>
 

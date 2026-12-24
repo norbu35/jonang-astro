@@ -45,6 +45,8 @@
 
     /* Primary Accent — Sangha Red & Crimson */
     --accent: #992224;
+    --accent-text: #992224;
+    --accent-secondary-text: #855008;
     --accent-oklch: oklch(44% 0.165 28);
     --accent-hover: #7f1b1d;
     --accent-soft: #7f1b1d;
@@ -144,6 +146,8 @@
 
       /* Primary Accent (Lifted Crimson for Night Contrast) */
       --accent: #bf2e31;
+      --accent-text: #f2938f;
+      --accent-secondary-text: #fdbc2d;
       --accent-oklch: oklch(52% 0.18 28);
       --accent-hover: #d93c40;
       --accent-soft: #d93c40;
@@ -218,6 +222,8 @@
 
     /* Primary Accent (Lifted Crimson for Night Contrast) */
     --accent: #bf2e31;
+    --accent-text: #f2938f;
+    --accent-secondary-text: #fdbc2d;
     --accent-oklch: oklch(52% 0.18 28);
     --accent-hover: #d93c40;
     --accent-soft: #d93c40;
@@ -420,7 +426,7 @@
 
   .btn-text {
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-text);
     padding: 8px 12px;
     min-height: auto;
   }
@@ -445,13 +451,13 @@
 
   .badge-crimson {
     background: var(--accent-subtle);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: rgba(153, 34, 36, 0.2);
   }
 
   .badge-saffron {
     background: var(--accent-secondary-subtle);
-    color: #8c5307;
+    color: var(--accent-secondary-text);
     border-color: rgba(198, 127, 27, 0.25);
   }
 
@@ -950,7 +956,7 @@
     font-family: "Cormorant Garamond", serif;
     font-size: 3.2rem;
     line-height: 0.9;
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .rich-text blockquote {
@@ -1079,7 +1085,7 @@
     font-family: "Cormorant Garamond", serif;
     font-size: 3.2rem;
     line-height: 0.9;
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .drop-cap--light::first-letter {
@@ -1226,4 +1232,19 @@
     width: 0;
     height: 0;
   }
+}
+
+/* Cormorant Garamond has a small x-height: at 14px it reads like 11px. Body copy
+   set in it is stepped up here so every page gets a comfortable reading size. */
+main .font-serif.text-xs {
+  font-size: 1rem;
+}
+main .font-serif.text-sm {
+  font-size: 1.0625rem;
+}
+main .font-serif:is(.text-base, .sm\:text-base) {
+  font-size: 1.125rem;
+}
+main .font-serif.sm\:text-lg {
+  font-size: 1.25rem;
 }

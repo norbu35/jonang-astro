@@ -28,9 +28,9 @@ export const HISTORICAL_TIMELINE: HistoricalEpoch[] = [
     desc: "Following the 1650–1658 conversion of Takten Damchö Ling into Ganden Phuntsok Ling in Ü-Tsang, the Jonang contemplative lineages, scholastic commentaries, and woodblock archives endured intact in Eastern Tibet (Amdo and Kham), centered at Dzamthang Tsangwa Monastery under Khedrup Lodrö Namgyal and affiliated hermitages in Ngawa and Golok.",
   },
   {
-    era: "1962 – Present",
+    era: "1963 – Present",
     title: "Exile Re-establishment in Shimla",
-    desc: "Lama Jinpa Gyatso establishes Sangye Choeling in Sanjauli, Shimla (1962–1963) and offers it on July 6, 1990 to the 14th Dalai Lama, who names it Main Jonang Takten Phuntsok Choeling, appoints the 9th Khalkha Jetsun Dampa in 1997, and oversees the school's September 2011 CTA ecclesiastical recognition.",
+    desc: "Lama Jinpa Gyatso establishes Sangye Choeling in Sanjauli, Shimla (1963) and offers it on July 6, 1990 to the 14th Dalai Lama, who names it Main Jonang Takten Phuntsok Choeling, appoints the 9th Khalkha Jetsun Dampa in 1997, and oversees the school's September 2011 CTA ecclesiastical recognition.",
   },
 ];
 
@@ -49,22 +49,7 @@ export const LINEAGE_HEAD = {
   narrativeParagraphs: [
     "Jetsun Dampa Jampal Namdrol linked the Jonang tradition in exile with the revival of Buddhism in Mongolia. The Jebtsundamba Khutuktu incarnation line shares deep historical ties with Jonang through its founder, Jetsun Tāranātha, whose works on the Kālacakra Tantra and Shentong Madhyamaka were transmitted to Mongolia.",
     "As the 9th Jebtsundamba, Jampal Namdrol worked to restore Buddhist monastic education in Mongolia following the communist era. In 1997, the 14th Dalai Lama appointed him formal head of the Jonang tradition in exile, providing crucial institutional stewardship ahead of the school's formal ecclesiastical recognition in September 2011 at the 11th Tibetan Religious Conference.",
-    "Through this appointment, he oversaw the consecration of the Main Jonang Takten Phuntsok Choeling monastery in Shimla and supported the transmission of Kālacakra practice cycles across Tibetan and Mongolian monastic communities.",
-  ],
-
-  pillars: [
-    {
-      kicker: "1997 Recognition",
-      desc: "Appointed head of the Jonang tradition in exile by the 14th Dalai Lama.",
-    },
-    {
-      kicker: "Mongolian Line",
-      desc: "9th Bogd Gegeen, maintaining the lineage bridge founded by Zanabazar.",
-    },
-    {
-      kicker: "Doctrinal Seat",
-      desc: "Preserved Shentong Madhyamaka and Kālacakra Six Yogas transmission.",
-    },
+    "Through this appointment, he guided the Main Jonang Takten Phuntsok Choeling monastery in Shimla through its 1998 inauguration and supported the transmission of Kālacakra practice cycles across Tibetan and Mongolian monastic communities.",
   ],
 } as const;
 
@@ -123,10 +108,10 @@ export const HISTORICAL_PROGENITORS: HistoricalMasterSummary[] = [
   },
   {
     id: "lama-jinpa",
-    dates: "Est. 1962–1963 · Offered 1990",
+    dates: "Est. 1963 · Offered 1990",
     nameEn: "Lama Jinpa Gyatso",
     nameBo: "བླ་མ་སྦྱིན་པ་རྒྱ་མཚོ།",
     role: "Founder of Sangye Choeling (Sanjauli, Shimla)",
-    bio: "Meditation master from Rebgong (Amdo) who built Sangye Choeling in Sanjauli in 1962–1963 and formally offered it to H.H. the 14th Dalai Lama on July 6, 1990.",
+    bio: "Meditation master from Rebgong (Amdo) who built Sangye Choeling in Sanjauli in 1963 and formally offered it to H.H. the 14th Dalai Lama on July 6, 1990.",
   },
 ];
