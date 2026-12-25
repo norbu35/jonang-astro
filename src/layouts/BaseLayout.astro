@@ -310,6 +310,20 @@ const jsonLdGraph = noindex
       }
 
       document.addEventListener("astro:page-load", initGlobalUI);
+
+      // Before 2026-12-22 the host redirected /page -> /page/; now it is the reverse. Browsers that
+      // cached both 301s loop (ERR_TOO_MANY_REDIRECTS). When the router's fetch fails, refresh the
+      // cached entry before Astro falls back to a full page load.
+      document.addEventListener("astro:before-preparation", (event) => {
+        if (event.formData) return;
+        const load = event.loader;
+        event.loader = async () => {
+          await load();
+          if (event.defaultPrevented && !event.signal.aborted) {
+            await fetch(event.to.href, { cache: "reload", signal: event.signal }).catch(() => {});
+          }
+        };
+      });
     </script>
     <!-- Observability & Real User Monitoring (Free-tier Netlify Telemetry) -->
     <script>
