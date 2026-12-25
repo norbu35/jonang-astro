@@ -50,6 +50,75 @@
   status = 301
   force = true
 
+# Serve pages at both /page and /page/ (no trailing-slash 301). Browsers may still hold a permanently
+# cached /page -> /page/ redirect from before 2026-12-22; redirecting back would loop.
+# Keep in sync with src/data/staticPages.ts.
+[[redirects]]
+  from = "/curriculum"
+  to = "/curriculum.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/doctrine"
+  to = "/doctrine.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/donate"
+  to = "/donate.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/glossary"
+  to = "/glossary.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/introduction"
+  to = "/introduction.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/kalachakra"
+  to = "/kalachakra.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/living-tradition"
+  to = "/living-tradition.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/monastery"
+  to = "/monastery.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/sitemap"
+  to = "/sitemap.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/teachers"
+  to = "/teachers.html"
+  status = 200
+  force = true
+
 # HTML pages: browsers revalidate for deploy freshness, while Netlify Edge caches until next atomic deploy
 [[headers]]
   for = "/*"
